@@ -705,8 +705,11 @@ export function createApi(deps = {}) {
       if (email === ownerEmail || email === actorEmail) {
         throw new Error("You cannot add the workspace owner/admin email as a sub-user. Please use a different email address for Accountant or Viewer access.");
       }
-      const existingUser = store.listUsers().find((entry) => String(entry.email || "").trim().toLowerCase() === email);
-      if (existingUser?.role === "admin") {
+      const matchingUsers = store.getUsersByEmail(email);
+      if (matchingUsers.length > 1) {
+        throw new Error("This email matches multiple user identities. Resolve the identity conflict before adding workspace access.");
+      }
+      if (matchingUsers.some((entry) => entry.role === "admin" || entry.isAdmin === true)) {
         throw new Error("Admin email addresses cannot be added as Accountant or Viewer sub-users.");
       }
       const existingMember = store.listTeamMembersForWorkspace(access.ownerUserId).find((member) => (
@@ -1884,6 +1887,10 @@ export function createApi(deps = {}) {
 
     getUserByEmail(email) {
       return store.getUserByEmail(email);
+    },
+
+    getUsersByEmail(email) {
+      return store.getUsersByEmail(email);
     },
 
     updateUserAuthDetails(userId, updates) {

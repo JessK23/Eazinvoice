@@ -1182,6 +1182,17 @@ function adminRoleForEmail(email) {
   return getAdminEmails().has(String(email || "").trim().toLowerCase());
 }
 
+function getUniqueUserByEmail(api, email) {
+  const matches = api.getUsersByEmail(String(email || ""));
+  if (matches.length > 1) {
+    const error = new Error("Multiple accounts match this email. Use the account's verified sign-in identity.");
+    error.code = "AMBIGUOUS_IDENTITY";
+    error.statusCode = 409;
+    throw error;
+  }
+  return matches[0] || null;
+}
+
 function adminPermissionsForEmail(email) {
   return adminRoleForEmail(email)
     ? ["admin", "subscriptions", "kyc-review", "account-control"]
@@ -2544,6 +2555,9 @@ export function createServer(options = {}) {
     assertE2eAuthRequest(req);
     const ownerEmail = String(body.email || e2eEmail("owner")).trim().toLowerCase();
     const betaOwnerEmail = String(body.betaOwnerEmail || e2eEmail("beta-owner")).trim().toLowerCase();
+    if (api.getUsersByEmail(ownerEmail).length > 1 || api.getUsersByEmail(betaOwnerEmail).length > 1) {
+      throw new Error("E2E identity resolution is ambiguous.");
+    }
     const passwordHash = hashPassword(String(body.password || "EazInvoice-E2E-Only-Password-2026"));
     const owner = await api.createUser({
       name: String(body.name || "P2C Alpha Books"),
@@ -2895,7 +2909,7 @@ export function createServer(options = {}) {
       try {
         const body = await readBody(req);
         const mode = body.mode || "login";
-        const existing = api.getUserByEmail(body.email ?? "");
+        const existing = getUniqueUserByEmail(api, body.email ?? "");
         if (mode === "signup" && existing) {
           sendJson(res, 409, {
             error: "You have already registered. Please login.",
@@ -2999,7 +3013,7 @@ export function createServer(options = {}) {
         sendJson(res, 401, { error: error.message });
         return;
       }
-      const existing = api.getUserByEmail(body.email ?? "");
+      const existing = getUniqueUserByEmail(api, body.email ?? "");
       let passwordHash;
       let registrant;
       const normalizedPhone = normalizePhone(body.phone);
@@ -3045,7 +3059,7 @@ export function createServer(options = {}) {
 
     if (url.pathname === "/auth/login" && req.method === "POST") {
       const body = await readBody(req);
-      const existing = api.getUserByEmail(body.email ?? "");
+      const existing = getUniqueUserByEmail(api, body.email ?? "");
       if (!existing) {
         sendJson(res, 401, { error: "Invalid email, password, or OTP" });
         return;
@@ -3092,7 +3106,7 @@ export function createServer(options = {}) {
 
     if (url.pathname === "/auth/password-reset" && req.method === "POST") {
       const body = await readBody(req);
-      const existing = api.getUserByEmail(body.email ?? "");
+      const existing = getUniqueUserByEmail(api, body.email ?? "");
       if (!existing) {
         sendJson(res, 400, { error: "Unable to reset password. Check the email and OTP, then try again." });
         return;
@@ -3259,7 +3273,7 @@ export function createServer(options = {}) {
         return;
       }
 
-      const existing = api.getUserByEmail(profile.email || "");
+      const existing = getUniqueUserByEmail(api, profile.email || "");
       const user = existing
         ? promoteAdmin(await api.updateUserAuthDetails(existing.id, { emailVerified: true }))
         : promoteAdmin(await api.createUser({

@@ -872,8 +872,16 @@ export function createStore(seed = {}, options = {}) {
 
   function getUserByEmail(email) {
     const normalized = canonicalEmail(email);
-    const user = state.users.find((entry) => canonicalEmail(entry.canonicalEmail || entry.email) === normalized);
-    return user ? clone(user) : null;
+    const matches = getUsersByEmail(normalized);
+    return matches.length === 1 ? matches[0] : null;
+  }
+
+  function getUsersByEmail(email) {
+    const normalized = canonicalEmail(email);
+    if (!normalized) return [];
+    return state.users
+      .filter((entry) => canonicalEmail(entry.canonicalEmail || entry.email) === normalized)
+      .map(clone);
   }
 
   function updateUserAuthDetails(userId, updates) {
@@ -8200,6 +8208,7 @@ export function createStore(seed = {}, options = {}) {
     listUsers,
     getUserById,
     getUserByEmail,
+    getUsersByEmail,
     updateUserAuthDetails,
     updateUserProfile,
     createCompany,
