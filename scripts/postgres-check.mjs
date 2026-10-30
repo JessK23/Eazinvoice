@@ -3,15 +3,13 @@ import path from "node:path";
 import os from "node:os";
 import { spawnSync } from "node:child_process";
 import { loadLocalEnv } from "./postgres-env.mjs";
+import { safeDatabaseMetadata } from "./postgres-check-helpers.mjs";
 
 const ROOT = process.cwd();
 const MIGRATIONS_DIR = path.join(ROOT, "database", "migrations");
-const REQUIRED_SCHEMA_MIGRATION_DEFAULT = "024_document_registry_foundation";
+const MIGRATION_MANIFEST = path.join(ROOT, "database", "migration-manifest-026-034.json");
+const REQUIRED_SCHEMA_MIGRATION_DEFAULT = "025_accounting_authority_alignment";
 const MIGRATION_LOCK_KEY = "852004021";
-
-function maskDatabaseUrl(value) {
-  return String(value || "").replace(/postgres:\/\/([^:]+):([^@]+)@/, "postgres://$1:***@");
-}
 
 function candidatePsqlPaths() {
   return [
@@ -53,11 +51,21 @@ function runPsql(psql, args, label) {
 }
 
 function listMigrationFiles() {
-  if (!fs.existsSync(MIGRATIONS_DIR)) return [];
-  return fs.readdirSync(MIGRATIONS_DIR)
-    .filter((file) => file.endsWith(".sql"))
-    .sort()
-    .map((file) => path.join(MIGRATIONS_DIR, file));
+  if (!fs.existsSync(MIGRATION_MANIFEST)) throw new Error(`Migration manifest is missing: ${MIGRATION_MANIFEST}`);
+  const manifest = JSON.parse(fs.readFileSync(MIGRATION_MANIFEST, "utf8"));
+  const names = Array.isArray(manifest.migrations) ? manifest.migrations : [];
+  if (!names.length) throw new Error("Migration manifest contains no migrations.");
+  const excluded = new Set(Array.isArray(manifest.excluded) ? manifest.excluded : []);
+  const seen = new Set();
+  return names.map((file) => {
+    if (!String(file).endsWith(".sql") || path.basename(file) !== file) throw new Error(`Invalid migration manifest entry: ${file}`);
+    if (seen.has(file)) throw new Error(`Duplicate migration manifest entry: ${file}`);
+    if (excluded.has(file)) throw new Error(`Excluded migration is present in manifest: ${file}`);
+    seen.add(file);
+    const resolved = path.join(MIGRATIONS_DIR, file);
+    if (!fs.existsSync(resolved)) throw new Error(`Manifest migration is missing: ${file}`);
+    return resolved;
+  });
 }
 
 function migrationNameFromFile(filePath) {
@@ -163,7 +171,14 @@ function toPsqlPath(filePath) {
   return String(filePath || "").replace(/\\/g, "/");
 }
 
+function readMigrationManifest() {
+  if (!fs.existsSync(MIGRATION_MANIFEST)) throw new Error(`Migration manifest is missing: ${MIGRATION_MANIFEST}`);
+  return JSON.parse(fs.readFileSync(MIGRATION_MANIFEST, "utf8"));
+}
+
 function writeMigrationPlanFile(migrationFiles) {
+  const manifest = readMigrationManifest();
+  const ledgerNames = manifest.ledgerNames && typeof manifest.ledgerNames === "object" ? manifest.ledgerNames : {};
   const lines = [
     "\\set ON_ERROR_STOP on",
     "select case when pg_try_advisory_lock(" + MIGRATION_LOCK_KEY + ") then 'on' else 'off' end as migration_lock_acquired \\gset",
@@ -174,12 +189,13 @@ function writeMigrationPlanFile(migrationFiles) {
 
   for (const migrationFile of migrationFiles) {
     const migrationName = migrationNameFromFile(migrationFile);
-    const escapedName = migrationName.replace(/'/g, "''");
+    const ledgerName = String(ledgerNames[path.basename(migrationFile)] || migrationName);
+    const escapedName = ledgerName.replace(/'/g, "''");
     lines.push(`select case when exists (select 1 from eazinvoice_migrations where migration_name = '${escapedName}') then 1 else 0 end as migration_applied \\gset`);
     lines.push("\\if :migration_applied");
-    lines.push(`\\echo Skipping applied migration: ${migrationName}`);
+    lines.push(`\\echo Skipping applied migration: ${migrationName} (${ledgerName})`);
     lines.push("\\else");
-    lines.push(`\\echo Applying migration: ${migrationName}`);
+    lines.push(`\\echo Applying migration: ${migrationName} (${ledgerName})`);
     lines.push(`\\i ${toPsqlPath(migrationFile)}`);
     lines.push("\\endif");
   }
@@ -214,7 +230,8 @@ if (!databaseUrl) {
 
 const psql = findPsql();
 console.log(`psql: ${psql.version}`);
-console.log(`database: ${maskDatabaseUrl(databaseUrl)}`);
+const databaseMetadata = safeDatabaseMetadata(databaseUrl);
+console.log(`database: ${databaseMetadata.database} on ${databaseMetadata.host}:${databaseMetadata.port} (${databaseMetadata.scheme})`);
 
 const checkOutput = runPsql(psql, [
   databaseUrl,

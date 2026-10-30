@@ -1,0 +1,55 @@
+{
+  "purpose": "EazInvoice database integration candidate",
+  "status": "candidate-not-production-approved",
+  "migrations": [
+    "001_postgres_foundation.sql",
+    "002_postgres_state_document.sql",
+    "003_core_business_tables.sql",
+    "004_preserve_duplicate_user_emails.sql",
+    "005_business_workspace_tables.sql",
+    "006_business_audit_events.sql",
+    "006_compliance_engine_foundation.sql",
+    "007_purchase_order_payables.sql",
+    "008_accounting_foundation.sql",
+    "009_accounting_journals_and_books.sql",
+    "010_api_key_hash_hardening.sql",
+    "011_identity_membership_tenant_hardening.sql",
+    "012_canonical_business_identity.sql",
+    "013_financial_events_accounting_posting.sql",
+    "014_reporting_reconciliation_indexes.sql",
+    "015_vendor_bills_purchase_accounting.sql",
+    "016_credit_notes_vendor_credits_reversals.sql",
+    "017_payment_reversals_refunds_settlement.sql",
+    "018_bank_cash_accounts_reconciliation.sql",
+    "019_india_gst_tds_compliance_integrity.sql",
+    "020_accounting_periods_balance_sheet_readiness.sql",
+    "021_year_end_close_retained_earnings_roll_forward.sql",
+    "022_production_data_integrity_rls.sql",
+    "023_transactional_financial_persistence.sql",
+    "024_document_registry_foundation.sql",
+    "025_accounting_authority_alignment.sql",
+    "026_company_provisioning.sql",
+    "027_company_bootstrap_authority.sql",
+    "028_fix_bootstrap_provisioning_lookup.sql",
+    "029_fix_bootstrap_missing_row.sql",
+    "030_fix_bootstrap_update_ambiguity.sql",
+    "031_fix_bootstrap_period_conflict.sql",
+    "032_tenant_authorization_isolated_candidate.sql",
+    "033_team_member_invitations_isolated_candidate.sql",
+    "034_authoritative_sessions.sql"
+  ],
+  "ledgerNames": {
+    "032_tenant_authorization_isolated_candidate.sql": "032_tenant_authorization_capability",
+    "033_team_member_invitations_isolated_candidate.sql": "033_team_member_invitations_capability"
+  },
+  "excluded": [
+    "032_tenant_authorization_hardening_candidate.sql",
+    "033_team_member_invitations.sql"
+  ],
+  "requires": [
+    "fresh disposable PostgreSQL 17 validation",
+    "historical-data compatibility review",
+    "least-privilege role and RLS verification",
+    "separate production migration approval"
+  ]
+}
