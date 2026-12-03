@@ -1,0 +1,15 @@
+Repository archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-U05-R4A-R2-SOURCE-REVIEW.zip
+Desktop archive: C:\Users\Jess\Desktop\EAZINVOICE-WP01-U05-R4A-R2-SOURCE-REVIEW.zip
+Entries: 175
+Bytes: 219355
+Repository SHA-256: 1C1AA3D47E78F4AD544E850919BE3BD18D90DFE90E5411111E8B079E0059B1FD
+Desktop SHA-256: 1C1AA3D47E78F4AD544E850919BE3BD18D90DFE90E5411111E8B079E0059B1FD
+Copies identical: True
+Duplicate paths: 0
+ZIP integrity: PASS
+Required R4A-R2 audit: present
+Operator contract: present
+Residual register: present
+Unit05 offline tests: 26/26 PASS
+Unit06 test in current checkout: NOT PRESENT; prior R4A-R1 evidence 39/39
+Live PostgreSQL: NOT PERFORMED

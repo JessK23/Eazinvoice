@@ -48,16 +48,55 @@ export function normalizeEntityType(value) {
 }
 
 export function isIndividualEntity(value) {
-  return ["individual", "freelancer", "consultant", "sole proprietorship", "sole proprietor", "proprietor"]
+  return ["individual", "freelancer", "consultant", "contractor", "sole proprietorship", "sole proprietor", "proprietor"]
     .includes(normalizeEntityType(value));
 }
 
 export function normalizeKycStatus(business = {}) {
   const value = String(business.kycStatus || business.reviewStatus || "not_started").trim().toLowerCase();
   if (["verified", "approved"].includes(value)) return "verified";
-  if (["pending", "submitted", "under_review", "kyc_pending"].includes(value)) return "submitted";
+  if (["pending", "submitted", "pending_review", "additional_documents_required", "under_review", "kyc_pending"].includes(value)) return "submitted";
   if (value === "rejected") return "rejected";
   return "not_started";
+}
+
+export function resolveBusinessRegistrationRequirements(business = {}) {
+  const entityType = normalizeEntityType(business.entityType || business.businessType);
+  const legalStructure = String(business.legalStructure || "").trim().toLowerCase();
+  const professional = ["freelancer", "consultant", "contractor"].includes(entityType);
+  const requirements = professional ? ["personalPan", "aadhaarLast4"] : ["legalStructure", "entityPan"];
+  if (legalStructure === "proprietorship") requirements.push("udyamNumber");
+  if (["private_limited", "public_limited", "section_8"].includes(legalStructure)) requirements.push("cin");
+  if (legalStructure === "llp") requirements.push("llpin");
+  if (legalStructure === "trust") requirements.push("trustRegistrationNumber");
+  if (legalStructure === "society") requirements.push("societyRegistrationNumber");
+  if (["proprietorship", "private_limited", "public_limited", "llp", "section_8", "trust", "society"].includes(legalStructure)) requirements.push("gstNumber");
+  return Object.freeze({ entityType, legalStructure, requiredIdentifiers: Object.freeze(requirements) });
+}
+
+function hasRequiredBusinessIdentifier(business = {}, user = {}, identifier) {
+  if (identifier === "personalPan") return hasValue(user.panNumber) || hasValue(business.panNumber);
+  if (identifier === "aadhaarLast4") return /^\d{4}$/.test(String(user.aadhaarLast4 || business.aadhaarLast4 || ""));
+  if (identifier === "entityPan") return hasValue(business.panNumber);
+  if (["cin", "llpin", "trustRegistrationNumber", "societyRegistrationNumber"].includes(identifier)) return hasValue(business.registrationNumber);
+  return hasValue(business[identifier]);
+}
+
+// Legacy company status is descriptive history only. Feature eligibility must
+// require an explicit server-produced online-verification result with current
+// evidence; a manually entered verified/approved status is never sufficient.
+export function hasAuthoritativeOnlineKycVerification(business = {}) {
+  const verification = business.authoritativeKycVerification || business.currentKycVerification || null;
+  if (!verification || typeof verification !== "object") return false;
+  const state = String(verification.currentState || verification.state || verification.status || "").trim().toLowerCase();
+  const source = String(verification.source || verification.provenance || verification.decisionSource || "").trim().toLowerCase();
+  const evidenceValid = verification.evidenceValid === true || verification.currentEvidenceValid === true;
+  const consentValid = verification.consentValid === true;
+  return state === "verified"
+    && ["online_provider", "authoritative_online", "provider"].includes(source)
+    && evidenceValid
+    && consentValid
+    && verification.manualOverride !== true;
 }
 
 function kycRequirement(country, entityType) {
@@ -181,6 +220,7 @@ export function resolveFeatureEligibility({
     ? resolveProfileRequirements({ business, purpose: REQUIREMENT_PURPOSES.DOCUMENT, documentType })
     : null;
   const kyc = resolveProfileRequirements({ business, purpose: REQUIREMENT_PURPOSES.KYC_PAID_FEATURE });
+  kyc.verified = hasAuthoritativeOnlineKycVerification(business);
 
   let reason = "eligible";
   if (document && !document.complete) reason = "document_profile_incomplete";
@@ -196,5 +236,34 @@ export function resolveFeatureEligibility({
     plan: normalizedPlan,
     subscriptionStatus: normalizedSubscription,
     paidEntitlement,
+  };
+}
+
+export function resolveAccountActivationRequirements({ user = {}, companies = [] } = {}) {
+  const companyList = Array.isArray(companies) ? companies : [];
+  const core = resolveProfileRequirements({ user, business: companyList[0] || {}, purpose: REQUIREMENT_PURPOSES.CORE_PROFILE });
+  const personalKyc = {
+    authoritativeVerified: hasAuthoritativeOnlineKycVerification(user),
+    complete: hasAuthoritativeOnlineKycVerification(user),
+  };
+  const companyRequirements = companyList.map((company) => {
+    const profile = resolveProfileRequirements({ user, business: company, purpose: REQUIREMENT_PURPOSES.CORE_PROFILE });
+    const kyc = resolveProfileRequirements({ business: company, purpose: REQUIREMENT_PURPOSES.KYC_PAID_FEATURE });
+    const authoritative = hasAuthoritativeOnlineKycVerification(company);
+    const registration = resolveBusinessRegistrationRequirements(company);
+    const missingIdentifiers = registration.requiredIdentifiers.filter((identifier) => !hasRequiredBusinessIdentifier(company, user, identifier));
+    return { businessId: company.businessId || company.id || null, profile, kyc: { ...kyc, authoritativeVerified: authoritative }, registration, missingIdentifiers, complete: profile.complete && missingIdentifiers.length === 0 && authoritative };
+  });
+  const applicableKycComplete = companyRequirements.length > 0
+    ? companyRequirements.every((entry) => entry.complete)
+    : personalKyc.complete;
+  const complete = core.complete && applicableKycComplete;
+  return {
+    complete,
+    account: core,
+    personalKyc,
+    companies: companyRequirements,
+    status: complete ? "active" : "activation_required",
+    policy: "universal_no_exemption",
   };
 }

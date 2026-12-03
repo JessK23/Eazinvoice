@@ -1,0 +1,226 @@
+[
+  {
+    "id": "FIN-01",
+    "policy": "Hybrid financial balance architecture with safeguards.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 11,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-02",
+    "policy": "Authoritative financial transaction records.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 12,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-03",
+    "policy": "Stored balances are calculated projections.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 13,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-04",
+    "policy": "Advance and unallocated customer payments.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 14,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-05",
+    "policy": "Single payment allocation across multiple invoices.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 15,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-06",
+    "policy": "Full and partial allocation reversals.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 16,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-07",
+    "policy": "Full and partial payment refunds with safeguards.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 17,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-08",
+    "policy": "Pending refund reservations.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 18,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-09",
+    "policy": "Payment reversal independent of refund.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 19,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-10",
+    "policy": "Credit notes independent of refunds.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 20,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-11",
+    "policy": "Posted financial record immutability.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 21,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-12",
+    "policy": "Atomic internal financial transactions.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 22,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-13",
+    "policy": "Financial operation idempotency.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 23,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-14",
+    "policy": "Double-entry accounting integrity where applicable.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 24,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-15",
+    "policy": "Accounting period locking.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 25,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-16",
+    "policy": "Exact monetary precision.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 26,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-17",
+    "policy": "Independent company accounting and ledgers.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 27,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-18",
+    "policy": "Controlled inter-company transactions with safeguards.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 28,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-19",
+    "policy": "Auditable financial reconciliation.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 29,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-20",
+    "policy": "No automatic historical balance correction.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 30,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-21",
+    "policy": "Financial audit trail and transaction traceability.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 31,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-22",
+    "policy": "Customer and vendor subledger integrity.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 32,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-23",
+    "policy": "Company-specific financial document numbering with statutory safeguards.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 33,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-24",
+    "policy": "Controlled and auditable opening balances.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 34,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-25",
+    "policy": "Maker-checker financial approval controls.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 35,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-26",
+    "policy": "Multi-currency accounting architecture with safeguards.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 36,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-27",
+    "policy": "Consolidated financial reporting architecture for future implementation.",
+    "source": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "line": 37,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-28",
+    "policy": "Original invoices, payments, allocations, refunds, credits and reversals remain authoritative commercial transactions. Financial events are authoritative posting identity, status, idempotency and lineage. Journal entries and lines are authoritative accounting recognition. Ledger accounts are the company chart of accounts. Ledger transactions and entries are derived or compatibility representations and must not independently recognize the same event. Divergence checks are reconciliation evidence. Historical authority transition requires separate verification.",
+    "source": "docs/EAZINVOICE-FINANCIAL-POSTING-AUTHORITY-AND-RECOGNITION-ADDENDUM-V1.0.md",
+    "line": 10,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-29",
+    "policy": "Validate authorization, company ownership, source, period and eligibility; create a pending event; create the journal and balanced lines; complete reciprocal event/journal linkage; maintain derived representations without duplicate recognition; verify integrity; finalize and commit atomically. Pending events may lack journals temporarily. Posted automatic events may not remain incomplete. Manual, opening, exceptional and corrective paths are explicitly classified. External provider operations are reconciled, not assumed atomically committed with PostgreSQL.",
+    "source": "docs/EAZINVOICE-FINANCIAL-POSTING-AUTHORITY-AND-RECOGNITION-ADDENDUM-V1.0.md",
+    "line": 14,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-30",
+    "policy": "Each company has independent charts, events, journals, lines, ledgers, reporting and idempotency identities. `business_id` and `company_id` remain distinct. Equal account codes across companies are allowed; duplicates within one company are rejected. Cross-company financial ownership references and cross-company ledger access are prohibited. Inter-company commercial transactions are permitted only as independently authorized transactions recorded separately within the respective company workspaces; they do not authorize cross-company financial foreign keys, shared ledger ownership or access to another company's financial records. No blanket `source_type/source_id` uniqueness is introduced.",
+    "source": "docs/EAZINVOICE-FINANCIAL-POSTING-AUTHORITY-AND-RECOGNITION-ADDENDUM-V1.0.md",
+    "line": 18,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-31",
+    "policy": "Posted authoritative records are not deleted, silently rewritten or replaced. Draft edits, reversals, corrective entries and controlled rebuilding of derived projections are permitted under authorization and audit. The existing delete-and-reinsert synchronization path is a mandatory Checkpoint 2 operational blocker and is not changed in R4-B.",
+    "source": "docs/EAZINVOICE-FINANCIAL-POSTING-AUTHORITY-AND-RECOGNITION-ADDENDUM-V1.0.md",
+    "line": 22,
+    "status": "policy mapped; implementation evidence not independently closed"
+  },
+  {
+    "id": "FIN-32",
+    "policy": "Every structural requirement and fixture uses actual historical schema, actual application source and approved policy. Offline evidence is distinct from PostgreSQL behavior. Fixtures must use complete real columns and isolated expected failures.",
+    "source": "docs/EAZINVOICE-FINANCIAL-POSTING-AUTHORITY-AND-RECOGNITION-ADDENDUM-V1.0.md",
+    "line": 26,
+    "status": "policy mapped; implementation evidence not independently closed"
+  }
+]

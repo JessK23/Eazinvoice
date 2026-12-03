@@ -1,0 +1,11 @@
+Archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-MASTER-ARCHITECTURE-BASELINE-ADOPTION-SOURCE-REVIEW.zip
+Entries: 39
+Bytes: 45014
+SHA-256: 580EB210DF12B0DDFA57E55DF983D17BB7DD818F09D82AF3FBD498985E59ACF9
+ZIP integrity: PASS
+Duplicate paths: 0
+Missing required entries: 0
+Target architecture documents: 25
+Approved baseline SHA-256: 66ED0EBEF2AB4AF26BF5BDF302953C13FA6137E1389D64DA8620F3E70BD55EF9
+Owner approval record SHA-256: BAE3CDF4105D74BFCB78D57988FE9C2747A317229AAB3BD1F1F683B8D1AD06D7
+No nested archive, credentials, secrets, dumps or personal records included.

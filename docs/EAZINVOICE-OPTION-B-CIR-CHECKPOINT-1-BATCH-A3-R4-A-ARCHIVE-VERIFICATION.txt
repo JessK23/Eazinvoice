@@ -1,0 +1,13 @@
+EAZINVOICE Batch A3 R4-A archive verification
+Archive: 
+C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-A-SOURCE-REVIEW.zip
+Entries: 
+143
+SizeBytes: 
+201872
+SHA256: 
+6EE650F8D3843D5C66BCF5F6F5C24D4066C24DA1F3DD2FB71512563F43A7C9A6
+ZIP integrity: OpenRead succeeded
+R2 to R3 inventory change: historical cause not available in current evidence; R4-A does not infer it.
+Excluded: credentials, private keys, environment secrets, database dumps and personal/KYC records.
+Source-only package; no PostgreSQL or SQL execution performed.

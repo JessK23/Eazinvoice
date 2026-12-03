@@ -15,6 +15,13 @@ const verifiedBusiness = {
   addressProof: "address-proof.pdf",
   panNumber: "ABCDE1234F",
   kycStatus: "verified",
+  authoritativeKycVerification: {
+    currentState: "verified",
+    source: "online_provider",
+    evidenceValid: true,
+    consentValid: true,
+    manualOverride: false,
+  },
 };
 
 test("1. Free + core complete + KYC absent keeps normal Free access", () => {

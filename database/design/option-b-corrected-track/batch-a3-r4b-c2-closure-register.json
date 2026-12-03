@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "batch": "A3-R4-B-C2",
+  "status": "PARTIAL",
+  "integratedAcceptance": "blocked",
+  "entries": [
+    {"id":"C1-R01","source":"database/design/option-b-corrected-track/implementation/group-a3-gate-canonical-company-catalog-CANDIDATE-NOT-APPROVED.sql","status":"partial","blocking":true,"implementationEvidence":"Exact id/text primary-key and ordered (id,business_id) checks are implemented; complete backing-index and parent-type compatibility remains open."},
+    {"id":"C1-R02","source":"database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql","status":"partial","blocking":true,"implementationEvidence":"Composite FKs exist; MATCH SIMPLE and nullable business semantics remain unresolved."},
+    {"id":"C1-R03","source":"database/design/option-b-corrected-track/implementation/group-a3-gate-unique-target-catalog-CANDIDATE-NOT-APPROVED.sql","status":"partial","blocking":true,"implementationEvidence":"Core target checks exist; opclass/collation/order/null semantics remain incomplete."},
+    {"id":"C1-R04","source":"scripts/a3-descriptor-validator.mjs","status":"partial","blocking":true,"implementationEvidence":"Graph and hashes checked; mandatory supplemental inventory remains incomplete."},
+    {"id":"C1-R05","source":"database/design/option-b-corrected-track/implementation/group-a3-04-historical-financial-integrity-audit-CANDIDATE-NOT-APPROVED.sql","status":"implemented-offline","blocking":true,"implementationEvidence":"Six resource ownership and canonical parent checks."},
+    {"id":"C1-R06","source":"database/design/option-b-corrected-track/implementation/group-a3-04-historical-financial-integrity-audit-CANDIDATE-NOT-APPROVED.sql","status":"partial","blocking":true,"implementationEvidence":"Divergence evidence classification is not established."},
+    {"id":"C1-R07","source":"database/design/option-b-corrected-track/implementation/group-a3-gate-resource-column-catalog-CANDIDATE-NOT-APPROVED.sql","status":"partial","blocking":true,"implementationEvidence":"Stage-specific catalog checks remain incomplete."},
+    {"id":"C1-R08","source":"database/design/option-b-corrected-track/implementation/group-a3-gate-pre-uniqueness-audit-CANDIDATE-NOT-APPROVED.sql","status":"partial","blocking":true,"implementationEvidence":"Historical uniqueness and empty-key semantics remain unresolved."},
+    {"id":"C1-R09","source":"tests/fixtures/option-b-a3-r4b-c1-foundation.sql","status":"partial","blocking":true,"implementationEvidence":"Foundational diagnostics exist; full negative corpus is absent."},
+    {"id":"C1-R10","source":"tests/a3-structural.test.js","status":"partial","blocking":true,"implementationEvidence":"Some mutation tests exist; complete mandatory matrix is absent."},
+    {"id":"C2-01","source":"database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql;database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql","status":"partial","blocking":true,"implementationEvidence":"Nonpartial reciprocal targets and deferred exact reciprocal FKs are implemented; PostgreSQL catalog compilation and behavioral fixture acceptance remain open."},
+    {"id":"C2-02","source":"database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql;database/design/option-b-corrected-track/implementation/group-a3-04-historical-financial-integrity-audit-CANDIDATE-NOT-APPROVED.sql","status":"partial","blocking":true,"implementationEvidence":"Deferred posted-automatic trigger and audit checks are implemented; live catalog and concurrency/behavioral acceptance remain open."},
+    {"id":"C2-03","source":"database/design/option-b-corrected-track/implementation/group-a3-04-historical-financial-integrity-audit-CANDIDATE-NOT-APPROVED.sql","status":"open","blocking":true,"implementationEvidence":"Only paired source presence is checked."},
+    {"id":"C2-04","source":"database/design/option-b-corrected-track/implementation/group-a3-05-restrictive-dependency-reconciliation-CANDIDATE-NOT-APPROVED.sql","status":"partial","blocking":true,"implementationEvidence":"Expected arrays are not comprehensively compared to independent catalog identities."},
+    {"id":"C2-05","source":"tests/fixtures/option-b-a3-r4b-c1-foundation.sql","status":"partial","blocking":true,"implementationEvidence":"Foundational fixture exists; complete event-first financial corpus is absent."}
+  ]
+}

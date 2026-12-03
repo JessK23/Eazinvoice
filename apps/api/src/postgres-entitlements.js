@@ -68,9 +68,6 @@ export async function listPostgresSubscriptionsForUser(userId, options = {}) {
     };
   }
   return withPostgresClient(async (client) => {
-    if (options.rlsBypass) {
-      await client.query("select set_config('app.rls_bypass', 'true', true)");
-    }
     const result = await client.query(
       `select *
        from eazinvoice_subscriptions
@@ -155,9 +152,6 @@ export async function summarizePostgresEntitlements(user, options = {}) {
     };
   }
   return withPostgresClient(async (client) => {
-    if (options.rlsBypass) {
-      await client.query("select set_config('app.rls_bypass', 'true', true)");
-    }
     const subscriptionsResult = user
       ? await client.query(
         `select *
@@ -172,6 +166,12 @@ export async function summarizePostgresEntitlements(user, options = {}) {
     const activeSubscription = getActiveSubscription(subscriptions);
     const previewPlan = options.previewPlan ? getPlanDefinition(options.previewPlan) : null;
     const activePlan = previewPlan || getActivePlanDefinition(subscriptions);
+    let authoritativeVerification = false;
+    if (activePlan.plan === "free" && options.businessId && options.authoritativeFreeEntitlements === true) {
+      if (!options.kycReader || typeof options.kycReader.getEffectiveVerification !== "function") throw new Error("Authoritative KYC entitlement reader is unavailable.");
+      const decision = await options.kycReader.getEffectiveVerification({ businessId: options.businessId, subjectUserId: user?.id });
+      authoritativeVerification = Boolean(decision && decision.decision === "approved");
+    }
     return {
       available: true,
       source: "postgres",
@@ -193,6 +193,7 @@ export async function summarizePostgresEntitlements(user, options = {}) {
       catalog: listPlans(),
       usage,
       status: resolvePlanUsageStatus(usage, activePlan.limits),
+      verification: { authoritative: authoritativeVerification },
     };
   });
 }

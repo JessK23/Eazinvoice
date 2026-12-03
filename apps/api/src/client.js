@@ -154,6 +154,15 @@ export const apiClient = {
   reverseExpense(token, expenseId, body = {}) {
     return request(`/expenses/${expenseId}/reverse`, { method: "POST", token, body });
   },
+  listExpenseCategories(token, options = {}) {
+    return request(`/expense-categories${queryString(options)}`, { token });
+  },
+  createExpenseCategory(token, body) {
+    return request("/expense-categories", { method: "POST", token, body });
+  },
+  updateExpenseCategory(token, categoryId, body) {
+    return request(`/expense-categories/${encodeURIComponent(categoryId)}`, { method: "PATCH", token, body });
+  },
   listInvoices(token, options = {}) {
     return request(`/invoices${queryString(options)}`, { token });
   },
@@ -406,11 +415,11 @@ export const apiClient = {
       contentDisposition: response.headers.get("content-disposition") || "",
     };
   },
-  reviewKyc(token, companyId, action, reason) {
+  reviewKyc(token, companyId, action, reason, submissionRevision = "") {
     return request(`/admin/kyc-review/${companyId}?action=${encodeURIComponent(action)}`, {
       method: "PATCH",
       token,
-      body: { reason },
+      body: { reason, submissionRevision },
     });
   },
   getReportSummary(token, filters = {}) {

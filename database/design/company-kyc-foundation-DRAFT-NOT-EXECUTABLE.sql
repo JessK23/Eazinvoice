@@ -1,0 +1,12 @@
+-- EAZINVOICE DESIGN ARTIFACT ONLY. NOT AN EXECUTABLE MIGRATION.
+-- Future Company KYC authority is company_id-scoped with a validated
+-- (business_id, company_id) parent relationship. Never infer ownership from
+-- email, equal IDs, shared representative, shared owner or sibling status.
+
+-- Future constraints must bind company submissions, documents, evidence,
+-- decisions and provider requests/events to the same company. Company A
+-- verification cannot satisfy Company B. The main company is not a proxy for
+-- siblings. User KYC is not Company KYC.
+-- Sensitive retrieval requires purpose-bound, short-lived authorization;
+-- public predictable object paths are prohibited. No destructive cascade of
+-- KYC history and no automatic historical copying/backfill are authorized.

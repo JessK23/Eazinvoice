@@ -1,0 +1,356 @@
+{
+  "manifestSha256": "57b349848567e4d7b3831578bf50e809be740678ca89e4114f15cd84f0c54a75",
+  "manifestEntries": [
+    {
+      "position": 1,
+      "file": "001_postgres_foundation.sql",
+      "sha256": "51bbb7ed5508faa30e16bc1fe2ea249d142628c9af25024b8b81e6c3ceed9b2b",
+      "ledger": "001_postgres_foundation",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 2,
+      "file": "002_postgres_state_document.sql",
+      "sha256": "4bbe19d017d2d4f2e8aec4bf26d506e10a20a0a4ae790d6791c2be04cb3e8ad2",
+      "ledger": "002_postgres_state_document",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 3,
+      "file": "003_core_business_tables.sql",
+      "sha256": "39ab733541333500eed3276f9aa2e018310a2898b299cc108e1d684f16d458c6",
+      "ledger": "003_core_business_tables",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 4,
+      "file": "004_preserve_duplicate_user_emails.sql",
+      "sha256": "07a6b2f0fdc5051303b53abb2d5309f0560e074ce3523d0c5315b51e3505f312",
+      "ledger": "004_preserve_duplicate_user_emails",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 5,
+      "file": "005_business_workspace_tables.sql",
+      "sha256": "8eefaefb89b5b1bff32b0fe27eb2a89d81872bd29123897114cb8bededb662ed",
+      "ledger": "005_business_workspace_tables",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 6,
+      "file": "006_business_audit_events.sql",
+      "sha256": "b23ab54e1a77fda299b5bec0c30db41053a657c7d93d31e49219f792da446c52",
+      "ledger": "006_business_audit_events",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 7,
+      "file": "006_compliance_engine_foundation.sql",
+      "sha256": "bdcddf4942458b1f6cf3ef0ec3d20c55577783c8d961dc8d76c700891eac88d6",
+      "ledger": "006_compliance_engine_foundation",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 8,
+      "file": "007_purchase_order_payables.sql",
+      "sha256": "4584d8e88c8f0edbdc7981a7e8dbf5e61b92fa59d96748c2057c9f9d7524ab68",
+      "ledger": "007_purchase_order_payables",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 9,
+      "file": "008_accounting_foundation.sql",
+      "sha256": "1aaf96c0c995838b177c6b71692e20b53f8407e03ee061f22b2e0097a61dbea5",
+      "ledger": "008_accounting_foundation",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 10,
+      "file": "009_accounting_journals_and_books.sql",
+      "sha256": "08390dbf0c31ecdd26bce23b3fa3d371f09cb18d0250c8a33d3035ab76b80c54",
+      "ledger": "009_accounting_journals_and_books",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 11,
+      "file": "010_api_key_hash_hardening.sql",
+      "sha256": "b7a0beda93b1133d713967948e8b9f411c25f603907f4b78b70f419e25a14db8",
+      "ledger": "010_api_key_hash_hardening",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 12,
+      "file": "011_identity_membership_tenant_hardening.sql",
+      "sha256": "b9aa8d47c9be182149872cf3b4bd683bddd87a2ef617c3eaa59afcaa51c3d31c",
+      "ledger": "011_identity_membership_tenant_hardening",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 13,
+      "file": "012_canonical_business_identity.sql",
+      "sha256": "9ca9dc9af854ec51e669606b7df9f6b67e9f7cb485d8fd58c3557237c76643b9",
+      "ledger": "012_canonical_business_identity",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 14,
+      "file": "013_financial_events_accounting_posting.sql",
+      "sha256": "651b605d00f27b98e5e7a94f2bed1142e05ae44052ab649b49a84c569e708f40",
+      "ledger": "013_financial_events_accounting_posting",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 15,
+      "file": "014_reporting_reconciliation_indexes.sql",
+      "sha256": "01a42db3f397b646542d2f80640881eb2746189fe4020ba2363f0d9ed962e78e",
+      "ledger": "014_reporting_reconciliation_indexes",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 16,
+      "file": "015_vendor_bills_purchase_accounting.sql",
+      "sha256": "c4470b7c58cd874a3700c5cf0a298b651c870e5fb5b8362a9fee99ff91e40fe7",
+      "ledger": "015_vendor_bills_purchase_accounting",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 17,
+      "file": "016_credit_notes_vendor_credits_reversals.sql",
+      "sha256": "9a3c9455ae57961963055a9317a23a10027f2dbc146734d126ead21cca4d1e40",
+      "ledger": "016_credit_notes_vendor_credits_reversals",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 18,
+      "file": "017_payment_reversals_refunds_settlement.sql",
+      "sha256": "91303042fe1952185161a2034c69b374fe19b652c3ce321ec5c1e728e394de9e",
+      "ledger": "017_payment_reversals_refunds_settlement",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 19,
+      "file": "018_bank_cash_accounts_reconciliation.sql",
+      "sha256": "c706fc53c19f86e7634cd24052440cf61fbe9c0cc44516e817cb7532b0143560",
+      "ledger": "018_bank_cash_accounts_reconciliation",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 20,
+      "file": "019_india_gst_tds_compliance_integrity.sql",
+      "sha256": "8af298493441d2c53ad5a4c2e3f4398ae2d9bb483332cc2aa1c6e04cd91d2726",
+      "ledger": "019_india_gst_tds_compliance_integrity",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 21,
+      "file": "020_accounting_periods_balance_sheet_readiness.sql",
+      "sha256": "8f94ba17d9d677f9d04474f5b73a0bb24a2d5a4b38c9511185b3d86b68ee372b",
+      "ledger": "020_accounting_periods_balance_sheet_readiness",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 22,
+      "file": "021_year_end_close_retained_earnings_roll_forward.sql",
+      "sha256": "66ec7eec9c21987dfd3f3dd04cfeceeeafd8343af4e4615524076c1b128389ab",
+      "ledger": "021_year_end_close_retained_earnings_roll_forward",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 23,
+      "file": "022_production_data_integrity_rls.sql",
+      "sha256": "76f32952c587b754e841cafa3870d1288e32af21e5cd292f286ed0f17fa804c9",
+      "ledger": "022_production_data_integrity_rls",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 24,
+      "file": "023_transactional_financial_persistence.sql",
+      "sha256": "9db8ec2dd7377e799c03d2edd15c608f70a7887d90557548888e857b758eef8d",
+      "ledger": "023_transactional_financial_persistence",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 25,
+      "file": "024_document_registry_foundation.sql",
+      "sha256": "7c50617932e4dfff7554c5a50e68be2110463da9189d1728f1760d48eea419ba",
+      "ledger": "024_document_registry_foundation",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 26,
+      "file": "025_accounting_authority_alignment.sql",
+      "sha256": "2741a8007aa73ae6b149c93e9d6897817ca0213c0721b7af756c052f95318426",
+      "ledger": "025_accounting_authority_alignment",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 27,
+      "file": "026_company_provisioning.sql",
+      "sha256": "fd8ff9be518b4f9aec30215e4589ef6beb1e0ad19420982a4d2c06b20de8d046",
+      "ledger": "026_company_provisioning",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 28,
+      "file": "027_company_bootstrap_authority.sql",
+      "sha256": "cb852fc6d45bd7ee2010f263d9290a09b69256234bada2dc333dc964728a93a4",
+      "ledger": "027_company_bootstrap_authority",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 29,
+      "file": "028_fix_bootstrap_provisioning_lookup.sql",
+      "sha256": "a9463cd78a54671fb713db6bf6e687581be218d0298a25b91e8cd226407c8cfa",
+      "ledger": "028_fix_bootstrap_provisioning_lookup",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 30,
+      "file": "029_fix_bootstrap_missing_row.sql",
+      "sha256": "07cf6d539d3bc3a0611d8b6edbc1e247d73467d836e727287266597e2e9df642",
+      "ledger": "029_fix_bootstrap_missing_row",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 31,
+      "file": "030_fix_bootstrap_update_ambiguity.sql",
+      "sha256": "fe37804a790e733762a5e0e2aa2ba6219da263cc26f0076c16f17fdffafa836e",
+      "ledger": "030_fix_bootstrap_update_ambiguity",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 32,
+      "file": "031_fix_bootstrap_period_conflict.sql",
+      "sha256": "3c53202d6ca8dbe7be9e1fa45911659bda818c0302d5f045f42fe8f1f7f6c2b0",
+      "ledger": "031_fix_bootstrap_period_conflict",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 33,
+      "file": "032_tenant_authorization_isolated_candidate.sql",
+      "sha256": "4fe905b8545c5828b206aa114261811da46c4930454cc21fa2a2334bf9621219",
+      "ledger": "032_tenant_authorization_capability",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 34,
+      "file": "033_team_member_invitations_isolated_candidate.sql",
+      "sha256": "5905ca4f62364f33279a3931f15ea46179b687cb9cb0326a74848911151a4e8c",
+      "ledger": "033_team_member_invitations_capability",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 35,
+      "file": "034_authoritative_sessions.sql",
+      "sha256": "c9dc0a1b004faf573cf6ee896637f3bff71848723623d0b502a95d991359f81e",
+      "ledger": "034_authoritative_sessions",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 36,
+      "file": "035_global_security_audit.sql",
+      "sha256": "86245879c01f968f1e36267cd14d241bdcefec2c2cbee8ed1280b26e40bd313e",
+      "ledger": "035_global_security_audit",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 37,
+      "file": "036_razorpay_provider_events.sql",
+      "sha256": "9945d884b2d79b3ca1c12726c34ac6f5b959095b7fb6c286d52304bb240c5a1e",
+      "ledger": "036_razorpay_provider_events",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 38,
+      "file": "037_razorpay_provider_event_outcomes.sql",
+      "sha256": "cc01ba43209d01b54107e09615a92ee14c69ea724393c698eb5ca447364dce01",
+      "ledger": "037_razorpay_provider_event_outcomes",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 39,
+      "file": "038_payment_allocations.sql",
+      "sha256": "bf9f89b88cc1ac16ccf6df04e9329adf8899e7a77d93b7d7cd90dcec498a6554",
+      "ledger": "038_payment_allocations",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 40,
+      "file": "039_payment_allocation_company_integrity.sql",
+      "sha256": "a14a3e1c0bff8ffde7c3908dfea9ceaed985eda502e4bc9580a65f4d114b8af8",
+      "ledger": "039_payment_allocation_company_integrity",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 41,
+      "file": "040_payment_allocation_nonnull_ownership.sql",
+      "sha256": "7cf00686411c613f0b8adcf839d995b29bc5d9ae0838ee84b095d81be4b91055",
+      "ledger": "040_payment_allocation_nonnull_ownership",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 42,
+      "file": "041_payment_allocations_runtime_grants.sql",
+      "sha256": "a4e10a20d4ff3a2e843b858075cae139bc651276e7bcf7b6923a7e23670fa534",
+      "ledger": "041_payment_allocations_runtime_grants",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 43,
+      "file": "042_kyc_authoritative_verification.sql",
+      "sha256": "c8d8872e3c70fde4f8a94260836f1056c24979a9db417cd071e3c4536f439d4b",
+      "ledger": "042_kyc_authoritative_verification",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 44,
+      "file": "043_global_state_service_role.sql",
+      "sha256": "887b3d72d3fb6992e79be358c0ed553042284423ca529136616dc0d15d031cc0",
+      "ledger": "043_global_state_service_role",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 45,
+      "file": "044_accounting_integrity_reversals_reconciliation.sql",
+      "sha256": "411fdcf96b1181f9e296bd1446d7ec0f00649fb603e7d196acd3ca9e818bfc7e",
+      "ledger": "044_accounting_integrity_reversals_reconciliation",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "position": 46,
+      "file": "053_startup_read_role.sql",
+      "sha256": "6951d2c460619a1a8b6e7f6cb4a3f2b0af1c81bac91649b5771a76b35a14fe39",
+      "ledger": "053_startup_read_role",
+      "authorization": "NOT AUTHORIZED"
+    }
+  ],
+  "candidates": [
+    {
+      "file": "database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql",
+      "sha256": "277c6212a8c8d7c92e5c1dc429e93acc3728a7f3cbec41696fe2e3a7e547e5a5",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "file": "database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql",
+      "sha256": "6d07b97e9a27f5dedc837088677ad34b5bfc21dc707e875aaa4eb11497520a2d",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "file": "database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql",
+      "sha256": "6cdfae0dccba94aab134e2c0b5d5d29d0f0cffab8fb412bcefc8b3b1af4b7711",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "file": "database/design/option-b-corrected-track/implementation/group-a3-04-historical-financial-integrity-audit-CANDIDATE-NOT-APPROVED.sql",
+      "sha256": "cc5e0ee5f6bedd87e925790ac227b603fd0ccd4507d60b25f497cc5c18abaaa3",
+      "authorization": "NOT AUTHORIZED"
+    },
+    {
+      "file": "database/design/option-b-corrected-track/implementation/group-a3-05-restrictive-dependency-reconciliation-CANDIDATE-NOT-APPROVED.sql",
+      "sha256": "68a08a32e651ae6a8751386150a8b6c1c5558c290302ca369417a1aed385606f",
+      "authorization": "NOT AUTHORIZED"
+    }
+  ],
+  "executionApproved": false,
+  "cutoff": "UNRESOLVED"
+}

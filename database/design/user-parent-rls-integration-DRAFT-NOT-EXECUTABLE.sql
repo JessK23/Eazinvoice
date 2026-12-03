@@ -1,0 +1,4 @@
+-- EAZINVOICE DESIGN ARTIFACT ONLY. NOT AN EXECUTABLE MIGRATION.
+-- User-owned records require user-scoped authority. Parent-owned records
+-- require parent-business authority. Neither scope may expose company ledgers
+-- or unrelated personal KYC. No policy is activated by this file.

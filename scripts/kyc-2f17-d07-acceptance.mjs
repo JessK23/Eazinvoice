@@ -1,0 +1,22 @@
+import { createKycAcceptanceHarness } from "./lib/kyc-postgres-acceptance-harness.mjs";
+
+const results = [];
+const check = async (id, fn) => { try { await fn(); results.push({ id, status: "PASS" }); } catch (error) { results.push({ id, status: "FAIL", error: String(error?.message || error).replace(/password|secret|token|Kyc\w+_[^\s]+/gi, "[REDACTED]") }); } };
+let h;
+try {
+  h = await createKycAcceptanceHarness({ prefix: "eazinvoice-kyc-2f17" });
+  const { service, runtime, sql, context } = h; const a = context("user-a", "biz-a"); const b = context("user-b", "biz-b");
+  await service.recordConsent(a, { id: "f17-cons", caseId: "case-a", provider: "mock", purpose: "identity", version: "1" });
+  await service.recordEvidence(a, { id: "f17-ev", caseId: "case-a", provider: "mock", evidenceType: "identity", evidenceHash: "f17", expiresAt: new Date(Date.now() + 3600000).toISOString() });
+  await service.finalizeDecision(a, { id: "f17-decision", caseId: "case-a", decision: "approved", reasonCode: "complete" });
+  await service.recordEvidence(a, { id: "f17-ev-race", caseId: "case-a", provider: "mock", evidenceType: "identity", evidenceHash: "f17-race", expiresAt: new Date(Date.now() + 3600000).toISOString() });
+
+  await check("D07 independent connections", async () => { const c1 = await runtime.connect(); const c2 = await runtime.connect(); try { if (c1 === c2) throw new Error("pool returned same client"); await Promise.all([c1.query("SELECT 1"), c2.query("SELECT 1")]); } finally { c1.release(); c2.release(); } });
+  await check("D07 simultaneous finalization and invalidation", async () => { const outcomes = await Promise.allSettled([service.invalidateEvidence(a, "f17-ev-race", "concurrent_recheck"), service.finalizeDecision(a, { id: "f17-race-decision", caseId: "case-a", decision: "approved", reasonCode: "race" })]); const state = await service.getCurrentVerificationState(a, "case-a"); const history = await service.getDecisionHistory(a, "case-a"); if (!["verified", "reevaluation_required"].includes(state.current_verification_state)) throw new Error("invalid serialized state"); if (history.length < 1) throw new Error("historical decision missing"); if (outcomes.every((x) => x.status === "rejected")) throw new Error("both concurrent operations failed"); });
+  await check("D07 repeated invalidation idempotency", async () => { await service.recordEvidence(a, { id: "f17-repeat", caseId: "case-a", provider: "mock", evidenceType: "identity", evidenceHash: "repeat" }); const outcomes = await Promise.allSettled([service.invalidateEvidence(a, "f17-repeat", "repeat-a"), service.invalidateEvidence(a, "f17-repeat", "repeat-b")]); if (outcomes.filter((x) => x.status === "fulfilled").length !== 1) throw new Error("repeated invalidation was not idempotent"); });
+  await check("D07 cross-company isolation", async () => { try { await service.invalidateEvidence(b, "f17-ev", "cross-company"); throw new Error("cross-company invalidation accepted"); } catch (error) { if (/cross-company invalidation accepted/.test(error.message)) throw error; } const row = await sql("SELECT business_id, current_verification_state FROM kyc_verification_cases WHERE id='case-a'"); if (row.rows[0].business_id !== "biz-a") throw new Error("company ownership changed"); });
+  await check("D07 lock serialization", async () => { const c1 = await runtime.connect(); const c2 = await runtime.connect(); try { await c1.query("BEGIN"); await c1.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", ["case-a"]); await c2.query("BEGIN"); const probe = await c2.query("SELECT pg_try_advisory_xact_lock(hashtextextended($1, 0)) AS acquired", ["case-a"]); if (probe.rows[0].acquired) throw new Error("case lock was not held across connections"); await c1.query("COMMIT"); await c2.query("ROLLBACK"); } finally { c1.release(); c2.release(); } });
+} catch (error) { results.push({ id: "SETUP", status: "FAIL", error: String(error?.message || error) }); } finally { await h?.cleanup().catch((error) => results.push({ id: "CLEANUP", status: "FAIL", error: String(error?.message || error) })); }
+const summary = { results, pass: results.filter((x) => x.status === "PASS").length, fail: results.filter((x) => x.status === "FAIL").length, blocked: ["D07-controlled-invalidation-first", "D07-controlled-finalization-first", "D07-restoration-race"].length };
+console.log(JSON.stringify(summary, null, 2));
+if (summary.fail) process.exitCode = 1;

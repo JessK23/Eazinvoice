@@ -92,6 +92,21 @@ function accountingOwnerUser(user, options = {}) {
   return { ...user, id: accountingOwnerId(user, options) };
 }
 
+function requiredBusinessId(options = {}) {
+  const businessId = text(options.companyId, options.businessId);
+  if (!businessId) throw new Error("Authorized business context is required for accounting operations.");
+  return businessId;
+}
+
+function accountingTransaction(options, operation, context = {}) {
+  const businessId = requiredBusinessId({ ...options, ...context });
+  const actorUserId = String(context.actorUserId || options.actorUserId || options.workspaceOwnerUserId || "").trim();
+  if (options.companyDataPlane) {
+    return options.companyDataPlane.transaction({ businessId, userId: actorUserId, permission: context.permission }, operation);
+  }
+  throw new Error("Authorized company data plane is required for accounting transactions.");
+}
+
 function dateRange(options = {}) {
   const params = [];
   const where = [];
@@ -124,9 +139,10 @@ async function ensureDefaultAccounts(client, ownerUserId, companyId = null) {
     const id = accountId(ownerUserId, companyId, code);
     const result = await client.query(
       `insert into eazinvoice_ledger_accounts
-        (id, owner_user_id, company_id, account_code, account_name, account_type, normal_balance, system_account, account_role, balance_sheet_category, record, updated_at)
-       values ($1, $2, $3, $4, $5, $6, $7, true, $8, $9, $10::jsonb, now())
+        (id, owner_user_id, company_id, business_id, account_code, account_name, account_type, normal_balance, system_account, account_role, balance_sheet_category, record, updated_at)
+       values ($1, $2, $3, $3, $4, $5, $6, $7, true, $8, $9, $10::jsonb, now())
        on conflict (id) do update set
+        business_id = coalesce(eazinvoice_ledger_accounts.business_id, excluded.business_id),
         account_role = coalesce(eazinvoice_ledger_accounts.account_role, excluded.account_role),
         balance_sheet_category = coalesce(eazinvoice_ledger_accounts.balance_sheet_category, excluded.balance_sheet_category),
         record = eazinvoice_ledger_accounts.record || excluded.record,
@@ -158,7 +174,7 @@ async function classifyPostgresAccount(client, account, ownerUserId, companyId) 
       count(*) filter (where lower(coalesce(t.source_type, '')) in ('payment', 'customer_payment', 'customer_payment_reversal', 'customer_refund', 'provider_payment'))::int as clearing_count
      from eazinvoice_ledger_entries e
      join eazinvoice_ledger_transactions t on t.id = e.transaction_id
-     where e.owner_user_id = $1 and e.account_id = $2 and ($3::text is null or e.company_id = $3)`,
+     where e.owner_user_id = $1 and e.account_id = $2 and ($3::text is null or e.business_id = $3)`,
     [ownerUserId, account.id, companyId || null],
   );
   const openingBalance = await client.query(
@@ -203,10 +219,10 @@ async function migrateAccountingAuthority(client, ownerUserId, companyId = null)
     [migrationId, businessId, ACCOUNTING_AUTHORITY_MIGRATION, chartFingerprint()],
   );
   const accounts = await client.query(
-    `select id, account_code as "accountCode", account_name as "accountName", account_type as "accountType",
+      `select id, account_code as "accountCode", account_name as "accountName", account_type as "accountType",
       normal_balance as "normalBalance", account_role as "accountRole"
      from eazinvoice_ledger_accounts
-     where owner_user_id = $1 and ($2::text is null or company_id = $2) and status <> 'deleted'
+     where owner_user_id = $1 and ($2::text is null or business_id = $2) and status <> 'deleted'
      for update`,
     [ownerUserId, companyId || null],
   );
@@ -244,8 +260,8 @@ async function migrateAccountingAuthority(client, ownerUserId, companyId = null)
     const id = accountId(ownerUserId, companyId, definition.code);
     await client.query(
       `insert into eazinvoice_ledger_accounts
-        (id, owner_user_id, company_id, account_code, account_name, account_type, normal_balance, system_account, account_role, balance_sheet_category, record, updated_at)
-       values ($1, $2, $3, $4, $5, $6, $7, true, $8, $9, $10::jsonb, now())
+        (id, owner_user_id, company_id, business_id, account_code, account_name, account_type, normal_balance, system_account, account_role, balance_sheet_category, record, updated_at)
+       values ($1, $2, $3, $3, $4, $5, $6, $7, true, $8, $9, $10::jsonb, now())
        on conflict (id) do update set
         account_role = coalesce(eazinvoice_ledger_accounts.account_role, excluded.account_role),
         balance_sheet_category = coalesce(eazinvoice_ledger_accounts.balance_sheet_category, excluded.balance_sheet_category),
@@ -288,21 +304,61 @@ async function migrateAccountingAuthority(client, ownerUserId, companyId = null)
   return { status: "completed", replay: false, migrationId, classifications };
 }
 
-async function runAccountingAuthorityMigration(ownerUserId, companyId = null) {
-  return withPostgresTransaction((client) => migrateAccountingAuthority(client, ownerUserId, companyId), {
-    businessId: companyId || undefined,
-    actorUserId: ownerUserId,
-  });
+async function runAccountingAuthorityMigration(ownerUserId, companyId = null, options = {}) {
+  if (options.companyDataPlane) {
+    return options.companyDataPlane.transaction(
+      { businessId: companyId, userId: options.actorUserId || ownerUserId, permission: "accounting:write" },
+      (client) => migrateAccountingAuthority(client, ownerUserId, companyId),
+    );
+  }
+  throw new Error("Authorized company data plane is required for accounting authority migration.");
 }
 
-async function requireAccountingAuthority(ownerUserId, companyId = null) {
-  const result = await runAccountingAuthorityMigration(ownerUserId, companyId);
+async function requireAccountingAuthority(ownerUserId, companyId = null, options = {}) {
+  const actorUserId = String(options.actorUserId || ownerUserId || "").trim();
+  if (options.identityRepository) {
+    const authorized = await options.identityRepository.resolveAuthorizedBusiness(actorUserId, companyId);
+    if (!authorized) {
+      const error = new Error("Company access denied.");
+      error.code = "TENANT_ACCESS_DENIED";
+      throw error;
+    }
+  }
+  const result = await runAccountingAuthorityMigration(ownerUserId, companyId, options);
   if (result.status === "manual_review") {
     throw new Error(`Accounting authority migration requires manual review: ${(result.reasonCodes || []).join(", ")}`);
   }
   return result;
 }
 
+export async function requireReadOnlyAccountingAuthority(client, businessId) {
+  if (!client || typeof client.query !== "function" || !businessId) {
+    throw new Error("Durable read-only accounting authority validation is required.");
+  }
+
+  const result = await client.query(
+    `select business_id, migration_version, status, fingerprint
+     from eazinvoice_accounting_authority_migrations
+     where business_id = $1 and migration_version = $2`,
+    [businessId, ACCOUNTING_AUTHORITY_MIGRATION],
+  );
+
+  const row = result.rows[0];
+
+  if (!row || row.business_id !== businessId || row.migration_version !== ACCOUNTING_AUTHORITY_MIGRATION) {
+    throw new Error("Accounting authority migration is missing.");
+  }
+
+  if (row.status !== "completed") {
+    throw new Error(`Accounting authority migration is ${row.status || "invalid"}.`);
+  }
+
+  if (!row.fingerprint || row.fingerprint !== chartFingerprint()) {
+    throw new Error("Accounting authority migration chart fingerprint is stale or invalid.");
+  }
+
+  return row;
+}
 export async function requireCompletedAccountingAuthority(client, businessId) {
   if (!client || typeof client.query !== "function" || !businessId) {
     throw new Error("Durable accounting authority validation is required before settlement posting.");
@@ -331,9 +387,9 @@ async function listAccounts(client, ownerUserId, companyId = null) {
   const where = ["owner_user_id = $1", "status <> 'deleted'"];
   if (companyId) {
     params.push(companyId);
-    where.push(`company_id = $${params.length}`);
+    where.push(`business_id = $${params.length}`);
   } else {
-    where.push("company_id is null");
+    where.push("business_id is null");
   }
   const result = await client.query(
     `select id, account_code, account_name, account_type, normal_balance, system_account, status
@@ -350,7 +406,7 @@ async function requireAccount(client, ownerUserId, accountIdValue, companyId = n
   const where = ["owner_user_id = $1", "id = $2", "status <> 'deleted'"];
   if (companyId) {
     params.push(companyId);
-    where.push(`company_id = $${params.length}`);
+    where.push(`business_id = $${params.length}`);
   }
   const result = await client.query(
     `select id, account_code, account_name, account_type, normal_balance
@@ -367,8 +423,8 @@ async function replaceDerivedTransaction(client, transaction, entries) {
   await client.query("delete from eazinvoice_ledger_entries where transaction_id = $1", [transaction.id]);
   await client.query(
     `insert into eazinvoice_ledger_transactions
-      (id, owner_user_id, company_id, transaction_date, source_type, source_id, reference_number, narration, status, record, updated_at)
-     values ($1, $2, $3, $4, $5, $6, $7, $8, 'posted', $9::jsonb, now())
+      (id, owner_user_id, company_id, business_id, transaction_date, source_type, source_id, reference_number, narration, status, record, updated_at)
+     values ($1, $2, $3, $3, $4, $5, $6, $7, $8, 'posted', $9::jsonb, now())
      on conflict (id) do update set
       transaction_date = excluded.transaction_date,
       reference_number = excluded.reference_number,
@@ -394,8 +450,8 @@ async function replaceDerivedTransaction(client, transaction, entries) {
     if (num(entry.debit) === 0 && num(entry.credit) === 0) continue;
     await client.query(
       `insert into eazinvoice_ledger_entries
-        (id, transaction_id, owner_user_id, company_id, account_id, debit, credit, currency, record, updated_at)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, now())
+        (id, transaction_id, owner_user_id, company_id, business_id, account_id, debit, credit, currency, record, updated_at)
+       values ($1, $2, $3, $4, $4, $5, $6, $7, $8, $9::jsonb, now())
        on conflict (id) do update set
         debit = excluded.debit,
         credit = excluded.credit,
@@ -423,10 +479,10 @@ async function syncInvoices(client, user, companyId, accounts) {
   const where = [`i.owner_user_id = $1`, createdStatus("i")];
   if (companyId) {
     params.push(companyId);
-    where.push(`i.company_id = $${params.length}`);
+    where.push(`i.business_id = $${params.length}`);
   }
   const result = await client.query(
-    `select id, owner_user_id, company_id, invoice_number, invoice_date, currency, subtotal, discount, tax_amount, total, paid_amount, record
+    `select id, owner_user_id, company_id, business_id, invoice_number, invoice_date, currency, subtotal, discount, tax_amount, total, paid_amount, record
      from eazinvoice_invoices i
      where ${where.join(" and ")}`,
     params,
@@ -440,7 +496,7 @@ async function syncInvoices(client, user, companyId, accounts) {
     await replaceDerivedTransaction(client, {
       id: `invoice:${row.id}`,
       ownerUserId: row.owner_user_id,
-      companyId: row.company_id,
+      companyId: row.business_id || row.company_id,
       transactionDate: dateOnly(row.invoice_date),
       sourceType: "invoice",
       sourceId: row.id,
@@ -458,7 +514,7 @@ async function syncInvoices(client, user, companyId, accounts) {
       await replaceDerivedTransaction(client, {
         id: `invoice-payment:${row.id}`,
         ownerUserId: row.owner_user_id,
-        companyId: row.company_id,
+        companyId: row.business_id || row.company_id,
         transactionDate: dateOnly(row.invoice_date),
         sourceType: "invoice_payment",
         sourceId: row.id,
@@ -480,10 +536,10 @@ async function syncPurchaseOrders(client, user, companyId, accounts) {
   const where = [`p.owner_user_id = $1`, createdStatus("p")];
   if (companyId) {
     params.push(companyId);
-    where.push(`p.company_id = $${params.length}`);
+    where.push(`p.business_id = $${params.length}`);
   }
   const result = await client.query(
-    `select id, owner_user_id, company_id, po_number, po_date, currency, subtotal, discount, tax_amount, total, paid_amount, record
+    `select id, owner_user_id, company_id, business_id, po_number, po_date, currency, subtotal, discount, tax_amount, total, paid_amount, record
      from eazinvoice_purchase_orders p
      where ${where.join(" and ")}`,
     params,
@@ -497,7 +553,7 @@ async function syncPurchaseOrders(client, user, companyId, accounts) {
     await replaceDerivedTransaction(client, {
       id: `purchase-order:${row.id}`,
       ownerUserId: row.owner_user_id,
-      companyId: row.company_id,
+      companyId: row.business_id || row.company_id,
       transactionDate: dateOnly(row.po_date),
       sourceType: "purchase_order",
       sourceId: row.id,
@@ -515,7 +571,7 @@ async function syncPurchaseOrders(client, user, companyId, accounts) {
       await replaceDerivedTransaction(client, {
         id: `purchase-order-payment:${row.id}`,
         ownerUserId: row.owner_user_id,
-        companyId: row.company_id,
+        companyId: row.business_id || row.company_id,
         transactionDate: dateOnly(row.po_date),
         sourceType: "purchase_order_payment",
         sourceId: row.id,
@@ -536,7 +592,7 @@ async function trialBalance(client, user, companyId) {
   const where = [`a.owner_user_id = $1`, `a.status <> 'deleted'`];
   if (companyId) {
     params.push(companyId);
-    where.push(`a.company_id = $${params.length}`);
+      where.push(`a.business_id = $${params.length}`);
   }
   const result = await client.query(
     `select a.id, a.account_code, a.account_name, a.account_type, a.normal_balance,
@@ -632,9 +688,9 @@ async function listJournals(client, ownerUserId, companyId = null) {
   const where = ["owner_user_id = $1"];
   if (companyId) {
     params.push(companyId);
-    where.push(`company_id = $${params.length}`);
+    where.push(`business_id = $${params.length}`);
   } else {
-    where.push("company_id is null");
+    where.push("business_id is null");
   }
   const result = await client.query(
     `select id, journal_number, journal_date, narration, status, currency, total_debit, total_credit
@@ -653,7 +709,7 @@ async function accountLedger(client, ownerUserId, ledgerAccountId, companyId = n
   const where = ["e.owner_user_id = $1", "e.account_id = $2", "t.status = 'posted'"];
   if (companyId) {
     params.push(companyId);
-    where.push(`e.company_id = $${params.length}`);
+    where.push(`e.business_id = $${params.length}`);
   }
   const result = await client.query(
     `select t.transaction_date, t.reference_number, t.narration, t.source_type, e.debit, e.credit, e.currency
@@ -675,12 +731,37 @@ async function accountLedger(client, ownerUserId, ledgerAccountId, companyId = n
   }));
 }
 
-async function bookRows(client, ownerUserId, accountCode, companyId = null) {
-  return accountLedger(client, ownerUserId, accountId(ownerUserId, companyId, accountCode), companyId);
+async function resolveBankBookLedger(client, ownerUserId, options = {}) {
+  const companyId = requiredBusinessId(options);
+  const bankAccountId = text(options.bankAccountId);
+  if (!bankAccountId) throw new Error("Bank or cash account identity is required for book projection.");
+  const accountResult = await client.query(
+    `select id, account_type, ledger_account_id
+     from eazinvoice_bank_accounts
+     where id = $1 and owner_user_id = $2 and status <> 'deleted'
+       and ($3::text is null or business_id = $3)
+     limit 1`,
+    [bankAccountId, ownerUserId, companyId],
+  );
+  const bankAccount = accountResult.rows[0];
+  if (!bankAccount?.ledger_account_id) throw new Error("Bank or cash account ledger identity is missing.");
+  const requestedBook = text(options.book, "bank").toLowerCase() === "cash" ? "cash" : "bank";
+  if (String(bankAccount.account_type || "").toLowerCase() !== requestedBook) {
+    throw new Error("Bank or cash account type does not match the requested book.");
+  }
+  const ledger = await requireAccount(client, ownerUserId, bankAccount.ledger_account_id, companyId);
+  if (ledger.account_type !== "asset" || ledger.normal_balance !== "debit") {
+    throw new Error("Bank or cash ledger identity is not an eligible asset account.");
+  }
+  return ledger.id;
+}
+
+async function bookRows(client, ownerUserId, ledgerAccountId, companyId = null) {
+  return accountLedger(client, ownerUserId, ledgerAccountId, companyId);
 }
 
 async function gstLedgerSummary(client, ownerUserId, options = {}) {
-  const companyId = options.companyId || null;
+  const companyId = requiredBusinessId(options);
   await ensureDefaultAccounts(client, ownerUserId, companyId);
   const range = dateRange(options);
   const params = [ownerUserId, ...range.params];
@@ -692,9 +773,9 @@ async function gstLedgerSummary(client, ownerUserId, options = {}) {
   ];
   if (companyId) {
     params.push(companyId);
-    where.push(`e.company_id = $${params.length}`);
+    where.push(`e.business_id = $${params.length}`);
   } else {
-    where.push("e.company_id is null");
+    where.push("e.business_id is null");
   }
   const totalsResult = await client.query(
     `select a.account_code, a.account_name,
@@ -763,9 +844,9 @@ export async function syncAccountingFoundation(user, options = {}) {
   }
   if (!user?.id) throw new Error("Authentication required");
   const ownerUser = accountingOwnerUser(user, options);
-  const companyId = options.companyId || null;
-  await requireAccountingAuthority(ownerUser.id, companyId);
-  return withPostgresTransaction(async (client) => {
+  const companyId = requiredBusinessId(options);
+  await requireAccountingAuthority(ownerUser.id, companyId, options);
+  return accountingTransaction(options, async (client) => {
     const accounts = await ensureDefaultAccounts(client, ownerUser.id, companyId);
     const invoicesSynced = await syncInvoices(client, ownerUser, companyId, accounts);
     const purchaseOrdersSynced = await syncPurchaseOrders(client, ownerUser, companyId, accounts);
@@ -785,30 +866,56 @@ export async function syncAccountingFoundation(user, options = {}) {
       balanceSheet: statements.balanceSheet,
       cashFlow: statements.cashFlow,
     };
-  }, { businessId: options.companyId || undefined, actorUserId: ownerUser.id });
+  }, { businessId: companyId, actorUserId: ownerUser.id, permission: "accounting:write" });
 }
 
 export async function getAccountingSummary(user, options = {}) {
-  return syncAccountingFoundation(user, options);
+  if (!hasPostgresConfig()) {
+    return { enabled: false, reason: "DATABASE_URL is not configured." };
+  }
+  if (!user?.id) throw new Error("Authentication required");
+  const ownerUser = accountingOwnerUser(user, options);
+  const companyId = requiredBusinessId(options);
+  return accountingTransaction(options, async (client) => {
+    await requireReadOnlyAccountingAuthority(client, companyId);
+    const allAccounts = await listAccounts(client, ownerUser.id, companyId);
+    const rows = await trialBalance(client, ownerUser, companyId);
+    const summary = summarizeRows(rows);
+    const statements = buildAccountingStatements(rows);
+    return {
+      enabled: true,
+      companyId,
+      accounts: allAccounts.map(publicAccount),
+      invoicesSynced: 0,
+      purchaseOrdersSynced: 0,
+      trialBalance: rows,
+      summary,
+      statements,
+      balanceSheet: statements.balanceSheet,
+      cashFlow: statements.cashFlow,
+    };
+  }, { businessId: companyId, actorUserId: ownerUser.id, permission: "accounting:read" });
 }
 
 export async function getLedgerAccounts(user, options = {}) {
   if (!hasPostgresConfig()) return { enabled: false, reason: "DATABASE_URL is not configured.", accounts: [] };
   if (!user?.id) throw new Error("Authentication required");
   const ownerUserId = accountingOwnerId(user, options);
-  await requireAccountingAuthority(ownerUserId, options.companyId || null);
-  return withPostgresClient(async (client) => ({
+  const businessId = requiredBusinessId(options);
+  return accountingTransaction(options, async (client) => {
+    await requireReadOnlyAccountingAuthority(client, businessId);
+    return ({
     enabled: true,
-    accounts: (await listAccounts(client, ownerUserId, options.companyId || null)).map(publicAccount),
-  }));
+    accounts: (await listAccounts(client, ownerUserId, businessId)).map(publicAccount),
+  }); }, { businessId, actorUserId: ownerUserId, permission: "accounting:read" });
 }
 
 export async function createLedgerAccount(user, input = {}, options = {}) {
   if (!hasPostgresConfig()) throw new Error("DATABASE_URL is not configured.");
   if (!user?.id) throw new Error("Authentication required");
   const ownerUserId = accountingOwnerId(user, options);
-  const companyId = options.companyId || input.companyId || null;
-  await requireAccountingAuthority(ownerUserId, companyId);
+  const companyId = requiredBusinessId({ ...options, companyId: options.companyId || input.companyId });
+  if (!options.authorizedTransaction) await requireAccountingAuthority(ownerUserId, companyId, options);
   const accountCode = text(input.accountCode, input.account_code).toUpperCase();
   const accountName = text(input.accountName, input.account_name);
   const accountType = text(input.accountType, input.account_type, "expense").toLowerCase();
@@ -818,13 +925,13 @@ export async function createLedgerAccount(user, input = {}, options = {}) {
   if (!accountName) throw new Error("Enter an account name.");
   if (!ACCOUNT_TYPES.has(accountType)) throw new Error("Choose a valid account type.");
   if (!NORMAL_BALANCES.has(normalBalance)) throw new Error("Choose debit or credit as normal balance.");
-  return withPostgresClient(async (client) => {
+  return accountingTransaction(options, async (client) => {
     await ensureDefaultAccounts(client, ownerUserId, companyId);
     const id = accountId(ownerUserId, companyId, accountCode);
     const result = await client.query(
-      `insert into eazinvoice_ledger_accounts
-        (id, owner_user_id, company_id, account_code, account_name, account_type, normal_balance, system_account, status, updated_at)
-       values ($1, $2, $3, $4, $5, $6, $7, false, 'active', now())
+    `insert into eazinvoice_ledger_accounts
+      (id, owner_user_id, company_id, business_id, account_code, account_name, account_type, normal_balance, system_account, status, updated_at)
+     values ($1, $2, $3, $3, $4, $5, $6, $7, false, 'active', now())
        on conflict (id) do update set
         account_name = excluded.account_name,
         account_type = excluded.account_type,
@@ -835,14 +942,19 @@ export async function createLedgerAccount(user, input = {}, options = {}) {
       [id, ownerUserId, companyId, accountCode, accountName, accountType, normalBalance],
     );
     return publicAccount(result.rows[0]);
-  });
+  }, { businessId: companyId, actorUserId: ownerUserId, permission: "accounting:write" });
+}
+
+export async function createJournalEntryInTransaction(client, user, input = {}, options = {}) {
+  if (!client || typeof client.query !== "function") throw new TypeError("A caller-owned PostgreSQL client is required.");
+  return createJournalEntry(user, input, { ...options, client });
 }
 
 export async function createJournalEntry(user, input = {}, options = {}) {
   if (!hasPostgresConfig()) throw new Error("DATABASE_URL is not configured.");
   if (!user?.id) throw new Error("Authentication required");
   const ownerUserId = accountingOwnerId(user, options);
-  const companyId = options.companyId || input.companyId || null;
+  const companyId = requiredBusinessId({ ...options, companyId: options.companyId || input.companyId });
   const currency = text(input.currency, "INR").toUpperCase();
   const journalDate = dateOnly(input.journalDate || input.date);
   const narration = text(input.narration, input.description, "Manual journal entry");
@@ -860,8 +972,8 @@ export async function createJournalEntry(user, input = {}, options = {}) {
   if (totalDebit <= 0 || totalCredit <= 0 || Math.abs(totalDebit - totalCredit) > 0.01) {
     throw new Error("Journal debit and credit totals must match.");
   }
-  await requireAccountingAuthority(ownerUserId, companyId);
-  return withPostgresClient(async (client) => {
+  if (!options.authorizedTransaction) await requireAccountingAuthority(ownerUserId, companyId, options);
+  const operation = async (client) => {
     await ensureDefaultAccounts(client, ownerUserId, companyId);
     for (const line of lines) {
       await requireAccount(client, ownerUserId, line.accountId, companyId);
@@ -870,16 +982,16 @@ export async function createJournalEntry(user, input = {}, options = {}) {
     const journalNumber = text(input.journalNumber, `JV-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`);
     await client.query(
       `insert into eazinvoice_journal_entries
-        (id, owner_user_id, company_id, journal_number, journal_date, narration, status, currency, total_debit, total_credit, record, updated_at)
-       values ($1, $2, $3, $4, $5, $6, 'posted', $7, $8, $9, $10::jsonb, now())`,
+        (id, owner_user_id, company_id, business_id, journal_number, journal_date, narration, status, currency, total_debit, total_credit, record, updated_at)
+       values ($1, $2, $3, $3, $4, $5, $6, 'posted', $7, $8, $9, $10, $11::jsonb, now())`,
       [journalId, ownerUserId, companyId, journalNumber, journalDate, narration, currency, totalDebit, totalCredit, JSON.stringify({ manual: true })],
     );
     for (let index = 0; index < lines.length; index += 1) {
       const line = lines[index];
       await client.query(
         `insert into eazinvoice_journal_lines
-          (id, journal_id, owner_user_id, company_id, account_id, line_index, description, debit, credit, currency, record, updated_at)
-         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb, now())`,
+          (id, journal_id, owner_user_id, company_id, business_id, account_id, line_index, description, debit, credit, currency, record, updated_at)
+         values ($1, $2, $3, $4, $4, $5, $6, $7, $8, $9, $10, $11::jsonb, now())`,
         [`${journalId}:line:${index + 1}`, journalId, ownerUserId, companyId, line.accountId, index + 1, line.description, line.debit, line.credit, currency, JSON.stringify({ manual: true })],
       );
     }
@@ -900,6 +1012,21 @@ export async function createJournalEntry(user, input = {}, options = {}) {
       currency,
       record: { description: line.description },
     })));
+    const financialEventId = `event:${journalId}`;
+    await client.query(
+      `insert into eazinvoice_financial_events
+        (id, business_id, event_type, source_type, source_id, source_status,
+         event_timestamp, posting_status, idempotency_key, journal_id, metadata, posted_at)
+       values ($1, $2, 'journal_posted', 'journal_entry', $3, 'posted', $4, 'posted', $5, $3, $6::jsonb, now())
+       on conflict (business_id, idempotency_key) do update
+         set journal_id = excluded.journal_id
+       returning id`,
+      [financialEventId, companyId, journalId, journalDate, `journal:${journalId}`, JSON.stringify({ actorUserId: ownerUserId, journalNumber })],
+    );
+    await client.query(
+      "update eazinvoice_journal_entries set financial_event_id = $1 where id = $2 and business_id = $3",
+      [financialEventId, journalId, companyId],
+    );
     return publicJournal({
       id: journalId,
       journal_number: journalNumber,
@@ -910,35 +1037,39 @@ export async function createJournalEntry(user, input = {}, options = {}) {
       total_debit: totalDebit,
       total_credit: totalCredit,
     }, lines);
-  });
+  };
+  if (options.client) return operation(options.client);
+  return accountingTransaction(options, operation, { businessId: companyId, actorUserId: ownerUserId, permission: "accounting:write" });
 }
 
 export async function getJournalEntries(user, options = {}) {
   if (!hasPostgresConfig()) return { enabled: false, reason: "DATABASE_URL is not configured.", journals: [] };
   if (!user?.id) throw new Error("Authentication required");
   const ownerUserId = accountingOwnerId(user, options);
-  await requireAccountingAuthority(ownerUserId, options.companyId || null);
-  return withPostgresClient(async (client) => ({
+  const businessId = requiredBusinessId(options);
+  return accountingTransaction(options, async (client) => {
+    await requireReadOnlyAccountingAuthority(client, businessId);
+    return ({
     enabled: true,
-    journals: await listJournals(client, ownerUserId, options.companyId || null),
-  }));
+    journals: await listJournals(client, ownerUserId, businessId),
+  }); }, { businessId, actorUserId: ownerUserId, permission: "accounting:read" });
 }
 
 export async function getBookEntries(user, options = {}) {
   if (!hasPostgresConfig()) return { enabled: false, reason: "DATABASE_URL is not configured.", entries: [] };
   if (!user?.id) throw new Error("Authentication required");
   const ownerUserId = accountingOwnerId(user, options);
-  await requireAccountingAuthority(ownerUserId, options.companyId || null);
-  return withPostgresClient(async (client) => {
-    await ensureDefaultAccounts(client, ownerUserId, options.companyId || null);
+  const businessId = requiredBusinessId(options);
+  return accountingTransaction(options, async (client) => {
+    await requireReadOnlyAccountingAuthority(client, businessId);
     const book = text(options.book, "bank").toLowerCase() === "cash" ? "cash" : "bank";
-    const accountCode = book === "cash" ? "1120" : "1110";
+    const ledgerAccountId = await resolveBankBookLedger(client, ownerUserId, { ...options, companyId: businessId, book });
     return {
       enabled: true,
       book,
-      entries: await bookRows(client, ownerUserId, accountCode, options.companyId || null),
+      entries: await bookRows(client, ownerUserId, ledgerAccountId, businessId),
     };
-  });
+  }, { businessId, actorUserId: ownerUserId, permission: "accounting:read" });
 }
 
 export async function getGstComplianceSummary(user, options = {}) {
@@ -947,11 +1078,13 @@ export async function getGstComplianceSummary(user, options = {}) {
   }
   if (!user?.id) throw new Error("Authentication required");
   const ownerUserId = accountingOwnerId(user, options);
-  await requireAccountingAuthority(ownerUserId, options.companyId || null);
-  return withPostgresClient(async (client) => ({
+  const businessId = requiredBusinessId(options);
+  return accountingTransaction(options, async (client) => {
+    await requireReadOnlyAccountingAuthority(client, businessId);
+    return ({
     enabled: true,
-    ...(await gstLedgerSummary(client, ownerUserId, options)),
-  }));
+    ...(await gstLedgerSummary(client, ownerUserId, { ...options, companyId: businessId })),
+  }); }, { businessId, actorUserId: ownerUserId, permission: "accounting:read" });
 }
 
 export async function getLedgerAccountEntries(user, accountIdValue, options = {}) {
@@ -959,9 +1092,11 @@ export async function getLedgerAccountEntries(user, accountIdValue, options = {}
   if (!user?.id) throw new Error("Authentication required");
   if (!accountIdValue) throw new Error("Ledger account is required.");
   const ownerUserId = accountingOwnerId(user, options);
-  await requireAccountingAuthority(ownerUserId, options.companyId || null);
-  return withPostgresClient(async (client) => ({
+  const businessId = requiredBusinessId(options);
+  return accountingTransaction(options, async (client) => {
+    await requireReadOnlyAccountingAuthority(client, businessId);
+    return ({
     enabled: true,
-    entries: await accountLedger(client, ownerUserId, accountIdValue, options.companyId || null),
-  }));
+    entries: await accountLedger(client, ownerUserId, accountIdValue, businessId),
+  }); }, { businessId, actorUserId: ownerUserId, permission: "accounting:read" });
 }

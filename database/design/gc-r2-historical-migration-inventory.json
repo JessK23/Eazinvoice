@@ -1,0 +1,1051 @@
+{
+  "generatedAt": "2026-12-02T19:02:59.360Z",
+  "manifest": "database/migration-manifest-026-034.json",
+  "manifestSha256": "57B349848567E4D7B3831578BF50E809BE740678CA89E4114F15CD84F0C54A75",
+  "manifestStatus": "candidate-not-production-approved",
+  "migrations": [
+    {
+      "filename": "001_postgres_foundation.sql",
+      "identifier": "001",
+      "sha256": "51BBB7ED5508FAA30E16BC1FE2EA249D142628C9AF25024B8B81E6C3CEED9B2B",
+      "sourcePath": "database/migrations/001_postgres_foundation.sql",
+      "manifestPosition": 1,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_migrations (",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_legacy_snapshots (",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_records (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_records_type_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_records_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_records_company_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_records_record_gin_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_audit_events (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_audit_events_entity_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_audit_events_actor_idx"
+      ],
+      "lineCount": 61
+    },
+    {
+      "filename": "002_postgres_state_document.sql",
+      "identifier": "002",
+      "sha256": "4BBE19D017D2D4F2E8AEC4BF26D506E10A20A0A4AE790D6791C2BE04CB3E8AD2",
+      "sourcePath": "database/migrations/002_postgres_state_document.sql",
+      "manifestPosition": 2,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_state_documents (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_state_documents_state_gin_idx"
+      ],
+      "lineCount": 21
+    },
+    {
+      "filename": "003_core_business_tables.sql",
+      "identifier": "003",
+      "sha256": "39AB733541333500EED3276F9AA2E018310A2898B299CC108E1D684F16D458C6",
+      "sourcePath": "database/migrations/003_core_business_tables.sql",
+      "manifestPosition": 3,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_users (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_users_email_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_users_subscriber_type_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_business_profiles (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_business_profiles_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_business_profiles_status_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_customers (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_customers_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_customers_company_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_customers_status_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_invoices (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_invoices_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_invoices_company_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_invoices_customer_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_invoices_status_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_invoices_date_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_invoice_items (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_invoice_items_invoice_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_purchase_orders (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_purchase_orders_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_purchase_orders_company_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_purchase_orders_status_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_purchase_orders_date_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_purchase_order_items (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_purchase_order_items_po_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_payments (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_payments_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_payments_invoice_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_payments_date_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_subscriptions ("
+      ],
+      "lineCount": 237
+    },
+    {
+      "filename": "004_preserve_duplicate_user_emails.sql",
+      "identifier": "004",
+      "sha256": "07A6B2F0FDC5051303B53ABB2D5309F0560E074CE3523D0C5315B51E3505F312",
+      "sourcePath": "database/migrations/004_preserve_duplicate_user_emails.sql",
+      "manifestPosition": 4,
+      "manifestListed": true,
+      "objects": [
+        "DROP INDEX IF EXISTS eazinvoice_users_email_unique_idx;",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_users_email_idx"
+      ],
+      "lineCount": 14
+    },
+    {
+      "filename": "005_business_workspace_tables.sql",
+      "identifier": "005",
+      "sha256": "8EEFAEFB89B5B1BFF32B0FE27EB2A89D81872BD29123897114CB8BEDEDB662ED",
+      "sourcePath": "database/migrations/005_business_workspace_tables.sql",
+      "manifestPosition": 5,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_business_settings (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_business_settings_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_business_settings_company_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_team_members (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_team_members_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_team_members_email_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_team_members_status_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_approval_requests (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_approval_requests_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_approval_requests_status_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_api_keys (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_api_keys_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_api_keys_status_idx"
+      ],
+      "lineCount": 95
+    },
+    {
+      "filename": "006_business_audit_events.sql",
+      "identifier": "006",
+      "sha256": "B23AB54E1A77FDA299B5BEC0C30DB41053A657C7D93D31E49219F792DA446C52",
+      "sourcePath": "database/migrations/006_business_audit_events.sql",
+      "manifestPosition": 6,
+      "manifestListed": true,
+      "objects": [
+        "create table if not exists eazinvoice_business_audit_events (",
+        "create index if not exists idx_business_audit_owner_created",
+        "create index if not exists idx_business_audit_category",
+        "create index if not exists idx_business_audit_target"
+      ],
+      "lineCount": 35
+    },
+    {
+      "filename": "006_compliance_engine_foundation.sql",
+      "identifier": "006",
+      "sha256": "BDCDDF4942458B1F6CF3EF0EC3D20C55577783C8D961DC8D76C700891EAC88D6",
+      "sourcePath": "database/migrations/006_compliance_engine_foundation.sql",
+      "manifestPosition": 7,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_compliance_rules (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_compliance_rules_status_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_compliance_tasks (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_compliance_tasks_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_compliance_tasks_company_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_compliance_tasks_status_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_compliance_tasks_due_date_idx"
+      ],
+      "lineCount": 57
+    },
+    {
+      "filename": "007_purchase_order_payables.sql",
+      "identifier": "007",
+      "sha256": "4584D8E88C8F0EDBDC7981A7E8DBF5E61B92FA59D96748C2057C9F9D7524AB68",
+      "sourcePath": "database/migrations/007_purchase_order_payables.sql",
+      "manifestPosition": 8,
+      "manifestListed": true,
+      "objects": [
+        "ALTER TABLE eazinvoice_purchase_orders",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_purchase_orders_payment_status_idx"
+      ],
+      "lineCount": 26
+    },
+    {
+      "filename": "008_accounting_foundation.sql",
+      "identifier": "008",
+      "sha256": "1AAF96C0C995838B177C6B71692E20B53F8407E03EE061F22B2E0097A61DBEA5",
+      "sourcePath": "database/migrations/008_accounting_foundation.sql",
+      "manifestPosition": 9,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_ledger_accounts (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_accounts_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_accounts_type_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_ledger_transactions (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_transactions_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_transactions_source_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_transactions_date_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_ledger_entries (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_entries_transaction_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_entries_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_entries_account_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_journal_entries (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_journal_entries_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_journal_entries_date_idx"
+      ],
+      "lineCount": 98
+    },
+    {
+      "filename": "009_accounting_journals_and_books.sql",
+      "identifier": "009",
+      "sha256": "08390DBF0C31ECDD26BCE23B3FA3D371F09CB18D0250C8A33D3035AB76B80C54",
+      "sourcePath": "database/migrations/009_accounting_journals_and_books.sql",
+      "manifestPosition": 10,
+      "manifestListed": true,
+      "objects": [
+        "create table if not exists eazinvoice_journal_lines (",
+        "create index if not exists eazinvoice_journal_lines_journal_idx",
+        "create index if not exists eazinvoice_journal_lines_owner_account_idx"
+      ],
+      "lineCount": 26
+    },
+    {
+      "filename": "010_api_key_hash_hardening.sql",
+      "identifier": "010",
+      "sha256": "B7A0BEDA93B1133D713967948E8B9F411C25F603907F4B78B70F419E25A14DB8",
+      "sourcePath": "database/migrations/010_api_key_hash_hardening.sql",
+      "manifestPosition": 11,
+      "manifestListed": true,
+      "objects": [
+        "ALTER TABLE eazinvoice_api_keys",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_api_keys_token_prefix_idx"
+      ],
+      "lineCount": 25
+    },
+    {
+      "filename": "011_identity_membership_tenant_hardening.sql",
+      "identifier": "011",
+      "sha256": "B9AA8D47C9BE182149872CF3B4BD683BDDD87A2EF617C3EAA59AFCAA51C3D31C",
+      "sourcePath": "database/migrations/011_identity_membership_tenant_hardening.sql",
+      "manifestPosition": 12,
+      "manifestListed": true,
+      "objects": [
+        "ALTER TABLE eazinvoice_users",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_users_canonical_email_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_users_verified_canonical_email_idx",
+        "ALTER TABLE eazinvoice_team_members",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_team_members_owner_canonical_email_idx",
+        "ALTER TABLE eazinvoice_team_members",
+        "ALTER TABLE eazinvoice_team_members"
+      ],
+      "lineCount": 48
+    },
+    {
+      "filename": "012_canonical_business_identity.sql",
+      "identifier": "012",
+      "sha256": "9CA9DC9AF854EC51E669606B7DF9F6B67E9F7CB485D8FD58C3557237C76643B9",
+      "sourcePath": "database/migrations/012_canonical_business_identity.sql",
+      "manifestPosition": 13,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_businesses (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_businesses_owner_user_id_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_businesses_legacy_owner_user_id_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_vendors (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_vendors_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_vendors_company_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_vendors_status_idx",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_reports (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_reports_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_reports_company_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_reports_type_idx",
+        "ALTER TABLE eazinvoice_business_profiles ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_customers ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_vendors ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_invoices ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_purchase_orders ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_payments ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_subscriptions ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_reports ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_team_members ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_approval_requests ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_api_keys ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_business_settings ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_compliance_tasks ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_business_audit_events ADD COLUMN IF NOT EXISTS business_id text;",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_business_profiles_business_id_idx ON eazinvoice_business_profiles (business_id);",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_customers_business_id_idx ON eazinvoice_customers (business_id);",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_vendors_business_id_idx ON eazinvoice_vendors (business_id);",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_invoices_business_id_idx ON eazinvoice_invoices (business_id);",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_purchase_orders_business_id_idx ON eazinvoice_purchase_orders (business_id);"
+      ],
+      "lineCount": 102
+    },
+    {
+      "filename": "013_financial_events_accounting_posting.sql",
+      "identifier": "013",
+      "sha256": "651B605D00F27B98E5E7A94F2BED1142E05AE44052AB649B49A84C569E708F40",
+      "sourcePath": "database/migrations/013_financial_events_accounting_posting.sql",
+      "manifestPosition": 14,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_financial_events (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_financial_events_source_idx",
+        "ALTER TABLE eazinvoice_ledger_accounts ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_ledger_transactions ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_ledger_entries ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_journal_entries ADD COLUMN IF NOT EXISTS business_id text;",
+        "ALTER TABLE eazinvoice_journal_entries ADD COLUMN IF NOT EXISTS financial_event_id text;",
+        "ALTER TABLE eazinvoice_journal_entries ADD COLUMN IF NOT EXISTS source_type text;",
+        "ALTER TABLE eazinvoice_journal_entries ADD COLUMN IF NOT EXISTS source_id text;",
+        "ALTER TABLE eazinvoice_journal_entries ADD COLUMN IF NOT EXISTS posting_rule text;",
+        "ALTER TABLE eazinvoice_journal_entries ADD COLUMN IF NOT EXISTS posting_rule_version text;",
+        "ALTER TABLE eazinvoice_journal_entries ADD COLUMN IF NOT EXISTS automatic boolean NOT NULL DEFAULT false;",
+        "ALTER TABLE eazinvoice_journal_entries ADD COLUMN IF NOT EXISTS immutable boolean NOT NULL DEFAULT false;",
+        "ALTER TABLE eazinvoice_journal_lines ADD COLUMN IF NOT EXISTS business_id text;",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_accounts_business_idx ON eazinvoice_ledger_accounts (business_id);",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_transactions_business_source_idx ON eazinvoice_ledger_transactions (business_id, source_type, source_id);",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_ledger_entries_business_account_idx ON eazinvoice_ledger_entries (business_id, account_id);",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_journal_entries_business_source_idx ON eazinvoice_journal_entries (business_id, source_type, source_id);",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_journal_entries_financial_event_idx ON eazinvoice_journal_entries (financial_event_id);",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_journal_lines_business_account_idx ON eazinvoice_journal_lines (business_id, account_id);"
+      ],
+      "lineCount": 52
+    },
+    {
+      "filename": "014_reporting_reconciliation_indexes.sql",
+      "identifier": "014",
+      "sha256": "01A42DB3F397B646542D2F80640881EB2746189FE4020BA2363F0D9ED962E78E",
+      "sourcePath": "database/migrations/014_reporting_reconciliation_indexes.sql",
+      "manifestPosition": 15,
+      "manifestListed": true,
+      "objects": [
+        "CREATE INDEX IF NOT EXISTS eazinvoice_invoices_business_invoice_date_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_invoices_business_due_date_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_payments_business_payment_date_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_journal_entries_business_date_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_journal_lines_business_account_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_journal_entries_business_source_idx"
+      ],
+      "lineCount": 22
+    },
+    {
+      "filename": "015_vendor_bills_purchase_accounting.sql",
+      "identifier": "015",
+      "sha256": "C4470B7C58CD874A3700C5CF0A298B651C870E5FB5B8362A9FEE99FF91E40FE7",
+      "sourcePath": "database/migrations/015_vendor_bills_purchase_accounting.sql",
+      "manifestPosition": 16,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_vendor_bills (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_vendor_bills_business_bill_date_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_vendor_bills_business_due_date_idx",
+        "ALTER TABLE eazinvoice_payments ADD COLUMN IF NOT EXISTS vendor_bill_id text;",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_payments_business_vendor_bill_idx"
+      ],
+      "lineCount": 52
+    },
+    {
+      "filename": "016_credit_notes_vendor_credits_reversals.sql",
+      "identifier": "016",
+      "sha256": "9A3C9455AE57961963055A9317A23A10027F2DBC146734D126EAD21CCA4D1E40",
+      "sourcePath": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+      "manifestPosition": 17,
+      "manifestListed": true,
+      "objects": [
+        "create table if not exists eazinvoice_credit_notes (",
+        "create index if not exists eazinvoice_credit_notes_business_date_idx",
+        "create index if not exists eazinvoice_credit_notes_source_invoice_idx",
+        "create table if not exists eazinvoice_vendor_credits (",
+        "create index if not exists eazinvoice_vendor_credits_business_date_idx",
+        "create index if not exists eazinvoice_vendor_credits_source_bill_idx",
+        "alter table eazinvoice_financial_events",
+        "alter table eazinvoice_journal_entries"
+      ],
+      "lineCount": 102
+    },
+    {
+      "filename": "017_payment_reversals_refunds_settlement.sql",
+      "identifier": "017",
+      "sha256": "91303042FE1952185161A2034C69B374FE19B652C3CE321EC5C1E728E394DE9E",
+      "sourcePath": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+      "manifestPosition": 18,
+      "manifestListed": true,
+      "objects": [
+        "create table if not exists eazinvoice_payment_reversals (",
+        "create index if not exists eazinvoice_payment_reversals_business_date_idx",
+        "create index if not exists eazinvoice_payment_reversals_original_payment_idx",
+        "create table if not exists eazinvoice_vendor_payment_reversals (",
+        "create index if not exists eazinvoice_vendor_payment_reversals_business_date_idx",
+        "create index if not exists eazinvoice_vendor_payment_reversals_original_payment_idx",
+        "create table if not exists eazinvoice_customer_refunds (",
+        "create index if not exists eazinvoice_customer_refunds_business_date_idx",
+        "create index if not exists eazinvoice_customer_refunds_source_credit_idx",
+        "create index if not exists eazinvoice_customer_refunds_customer_idx",
+        "create table if not exists eazinvoice_vendor_refunds (",
+        "create index if not exists eazinvoice_vendor_refunds_business_date_idx",
+        "create index if not exists eazinvoice_vendor_refunds_source_credit_idx",
+        "create index if not exists eazinvoice_vendor_refunds_vendor_idx"
+      ],
+      "lineCount": 149
+    },
+    {
+      "filename": "018_bank_cash_accounts_reconciliation.sql",
+      "identifier": "018",
+      "sha256": "C706FC53C19F86E7634CD24052440CF61FBE9C0CC44516E817CB7532B0143560",
+      "sourcePath": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+      "manifestPosition": 19,
+      "manifestListed": true,
+      "objects": [
+        "create table if not exists eazinvoice_bank_accounts (",
+        "create index if not exists eazinvoice_bank_accounts_business_idx",
+        "create index if not exists eazinvoice_bank_accounts_ledger_idx",
+        "create table if not exists eazinvoice_bank_statement_import_batches (",
+        "create index if not exists eazinvoice_bank_statement_batches_business_idx",
+        "create table if not exists eazinvoice_bank_statement_lines (",
+        "create index if not exists eazinvoice_bank_statement_lines_account_date_idx",
+        "create index if not exists eazinvoice_bank_statement_lines_reference_idx",
+        "create index if not exists eazinvoice_bank_statement_lines_recon_idx",
+        "create table if not exists eazinvoice_bank_reconciliation_matches (",
+        "create index if not exists eazinvoice_bank_recon_matches_statement_idx",
+        "create index if not exists eazinvoice_bank_recon_matches_source_idx"
+      ],
+      "lineCount": 110
+    },
+    {
+      "filename": "019_india_gst_tds_compliance_integrity.sql",
+      "identifier": "019",
+      "sha256": "8AF298493441D2C53AD5A4C2E3F4398AE2D9BB483332CC2AA1C6E04CD91D2726",
+      "sourcePath": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+      "manifestPosition": 20,
+      "manifestListed": true,
+      "objects": [
+        "create table if not exists eazinvoice_tax_registrations (",
+        "create table if not exists eazinvoice_compliance_rule_sets (",
+        "create table if not exists eazinvoice_transaction_compliance_snapshots (",
+        "create table if not exists eazinvoice_compliance_obligations (",
+        "create table if not exists eazinvoice_tds_transactions (",
+        "create index if not exists idx_tax_registrations_business on eazinvoice_tax_registrations (business_id, tax_type, status);",
+        "create index if not exists idx_tax_registrations_gstin on eazinvoice_tax_registrations (gstin);",
+        "create index if not exists idx_compliance_rules_lookup on eazinvoice_compliance_rule_sets (jurisdiction, tax_type, rule_key, effective_from, effective_to, status);",
+        "create index if not exists idx_compliance_snapshots_business_period on eazinvoice_transaction_compliance_snapshots (business_id, tax_type, direction, document_date);",
+        "create index if not exists idx_compliance_snapshots_source on eazinvoice_transaction_compliance_snapshots (business_id, source_type, source_id);",
+        "create index if not exists idx_compliance_snapshots_status on eazinvoice_transaction_compliance_snapshots (business_id, classification_status);",
+        "create index if not exists idx_compliance_obligations_business_due on eazinvoice_compliance_obligations (business_id, compliance_type, due_date, status);",
+        "create index if not exists idx_tds_transactions_business_vendor on eazinvoice_tds_transactions (business_id, vendor_id, deduction_date);",
+        "create index if not exists idx_tds_transactions_rule on eazinvoice_tds_transactions (business_id, rule_set_id, rule_version);"
+      ],
+      "lineCount": 152
+    },
+    {
+      "filename": "020_accounting_periods_balance_sheet_readiness.sql",
+      "identifier": "020",
+      "sha256": "8F94BA17D9D677F9D04474F5B73A0BB24A2D5A4B38C9511185B3D86B68EE372B",
+      "sourcePath": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+      "manifestPosition": 21,
+      "manifestListed": true,
+      "objects": [
+        "alter table if exists eazinvoice_ledger_accounts",
+        "create table if not exists eazinvoice_accounting_periods (",
+        "create table if not exists eazinvoice_accounting_period_history (",
+        "create table if not exists eazinvoice_opening_balance_sets (",
+        "create table if not exists eazinvoice_opening_balance_details (",
+        "create index if not exists idx_accounting_periods_business_dates on eazinvoice_accounting_periods (business_id, start_date, end_date);",
+        "create index if not exists idx_accounting_periods_status on eazinvoice_accounting_periods (business_id, status);",
+        "create index if not exists idx_accounting_period_history_period on eazinvoice_accounting_period_history (business_id, accounting_period_id, created_at);",
+        "create index if not exists idx_opening_balance_sets_business_cutover on eazinvoice_opening_balance_sets (business_id, cutover_date, status);",
+        "create index if not exists idx_opening_balance_details_business_type on eazinvoice_opening_balance_details (business_id, detail_type, opening_balance_set_id);",
+        "create index if not exists idx_accounting_journals_business_date on eazinvoice_journal_entries (business_id, journal_date);",
+        "create index if not exists idx_ledger_accounts_balance_sheet_category on eazinvoice_ledger_accounts (business_id, balance_sheet_category);"
+      ],
+      "lineCount": 88
+    },
+    {
+      "filename": "021_year_end_close_retained_earnings_roll_forward.sql",
+      "identifier": "021",
+      "sha256": "66EC7EEC9C21987DFD3F3DD04CFECEEEAFD8343AF4E4615524076C1B128389AB",
+      "sourcePath": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+      "manifestPosition": 22,
+      "manifestListed": true,
+      "objects": [
+        "create table if not exists eazinvoice_financial_years (",
+        "create index if not exists idx_eazinvoice_financial_years_business",
+        "create table if not exists eazinvoice_year_end_closes (",
+        "create index if not exists idx_eazinvoice_year_end_closes_business",
+        "create table if not exists eazinvoice_year_end_close_history (",
+        "create index if not exists idx_eazinvoice_year_end_close_history_business"
+      ],
+      "lineCount": 89
+    },
+    {
+      "filename": "022_production_data_integrity_rls.sql",
+      "identifier": "022",
+      "sha256": "76F32952C587B754E841CAFA3870D1288E32AF21E5CD292F286ED0F17FA804C9",
+      "sourcePath": "database/migrations/022_production_data_integrity_rls.sql",
+      "manifestPosition": 23,
+      "manifestListed": true,
+      "objects": [
+        "alter table if exists eazinvoice_records add column if not exists business_id text;",
+        "create index if not exists eazinvoice_records_business_idx",
+        "alter table if exists eazinvoice_audit_events add column if not exists business_id text;",
+        "create index if not exists eazinvoice_audit_events_business_idx",
+        "alter table eazinvoice_businesses enable row level security;",
+        "alter table eazinvoice_businesses force row level security;",
+        "drop policy if exists eazinvoice_business_tenant_isolation on eazinvoice_businesses;",
+        "create policy eazinvoice_business_tenant_isolation on eazinvoice_businesses",
+        "alter table eazinvoice_state_documents enable row level security;",
+        "alter table eazinvoice_state_documents force row level security;",
+        "drop policy if exists eazinvoice_state_documents_service_only on eazinvoice_state_documents;",
+        "create policy eazinvoice_state_documents_service_only on eazinvoice_state_documents",
+        "create table if not exists eazinvoice_production_integrity_checks ("
+      ],
+      "lineCount": 133
+    },
+    {
+      "filename": "023_transactional_financial_persistence.sql",
+      "identifier": "023",
+      "sha256": "9DB8EC2DD7377E799C03D2EDD15C608F70A7887D90557548888E857B758EEF8D",
+      "sourcePath": "database/migrations/023_transactional_financial_persistence.sql",
+      "manifestPosition": 24,
+      "manifestListed": true,
+      "objects": [
+        "alter table if exists eazinvoice_payments add column if not exists business_id text;",
+        "alter table if exists eazinvoice_payments add column if not exists vendor_bill_id text;",
+        "alter table if exists eazinvoice_payments add column if not exists idempotency_key text;",
+        "alter table if exists eazinvoice_financial_events add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_journal_entries add column if not exists currency text not null default 'INR';",
+        "alter table if exists eazinvoice_journal_entries add column if not exists total_debit numeric(14,2) not null default 0;",
+        "alter table if exists eazinvoice_journal_entries add column if not exists total_credit numeric(14,2) not null default 0;",
+        "alter table if exists eazinvoice_vendor_bills add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_credit_notes add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_vendor_credits add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_payment_reversals add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_vendor_payment_reversals add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_customer_refunds add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_vendor_refunds add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_bank_accounts add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_bank_statement_import_batches add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_bank_statement_lines add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_bank_reconciliation_matches add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_tax_registrations add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_transaction_compliance_snapshots add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_compliance_obligations add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_tds_transactions add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_accounting_periods add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_accounting_period_history add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_opening_balance_sets add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_opening_balance_details add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_financial_years add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_year_end_closes add column if not exists record jsonb not null default '{}'::jsonb;",
+        "alter table if exists eazinvoice_year_end_close_history add column if not exists record jsonb not null default '{}'::jsonb;",
+        "create table if not exists eazinvoice_business_number_counters ("
+      ],
+      "lineCount": 105
+    },
+    {
+      "filename": "024_document_registry_foundation.sql",
+      "identifier": "024",
+      "sha256": "7C50617932E4DFFF7554C5A50E68BE2110463DA9189D1728F1760D48EEA419BA",
+      "sourcePath": "database/migrations/024_document_registry_foundation.sql",
+      "manifestPosition": 25,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_documents (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_documents_business_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_documents_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_documents_related_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_documents_storage_idx"
+      ],
+      "lineCount": 49
+    },
+    {
+      "filename": "025_accounting_authority_alignment.sql",
+      "identifier": "025",
+      "sha256": "2741A8007AA73AE6B149C93E9D6897817CA0213C0721B7AF756C052F95318426",
+      "sourcePath": "database/migrations/025_accounting_authority_alignment.sql",
+      "manifestPosition": 26,
+      "manifestListed": true,
+      "objects": [
+        "ALTER TABLE IF EXISTS eazinvoice_ledger_accounts",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_accounting_authority_migrations (",
+        "CREATE TABLE IF NOT EXISTS eazinvoice_accounting_authority_mappings (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_accounting_authority_migrations_business_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_accounting_authority_mappings_business_idx",
+        "ALTER TABLE IF EXISTS eazinvoice_accounting_authority_migrations ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE IF EXISTS eazinvoice_accounting_authority_migrations FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS eazinvoice_tenant_isolation ON eazinvoice_accounting_authority_migrations;",
+        "CREATE POLICY eazinvoice_tenant_isolation ON eazinvoice_accounting_authority_migrations",
+        "ALTER TABLE IF EXISTS eazinvoice_accounting_authority_mappings ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE IF EXISTS eazinvoice_accounting_authority_mappings FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS eazinvoice_tenant_isolation ON eazinvoice_accounting_authority_mappings;",
+        "CREATE POLICY eazinvoice_tenant_isolation ON eazinvoice_accounting_authority_mappings"
+      ],
+      "lineCount": 59
+    },
+    {
+      "filename": "026_company_provisioning.sql",
+      "identifier": "026",
+      "sha256": "FD8FF9BE518B4F9AEC30215E4589EF6BEB1E0AD19420982A4D2C06B20DE8D046",
+      "sourcePath": "database/migrations/026_company_provisioning.sql",
+      "manifestPosition": 27,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_company_provisionings (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_company_provisionings_owner_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_company_provisionings_state_idx"
+      ],
+      "lineCount": 33
+    },
+    {
+      "filename": "027_company_bootstrap_authority.sql",
+      "identifier": "027",
+      "sha256": "CB852FC6D45BD7EE2010F263D9290A09B69256234BADA2DC333DC964728A93A4",
+      "sourcePath": "database/migrations/027_company_bootstrap_authority.sql",
+      "manifestPosition": 28,
+      "manifestListed": true,
+      "objects": [
+        "CREATE ROLE eazinvoice_bootstrap_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;",
+        "CREATE ROLE eazinvoice_provisioner LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 1;",
+        "ALTER TABLE eazinvoice_company_provisionings ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE eazinvoice_company_provisionings FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS eazinvoice_company_provisioning_bootstrap ON eazinvoice_company_provisionings;",
+        "CREATE POLICY eazinvoice_company_provisioning_bootstrap ON eazinvoice_company_provisionings",
+        "DROP POLICY IF EXISTS eazinvoice_business_bootstrap ON eazinvoice_businesses;",
+        "CREATE POLICY eazinvoice_business_bootstrap ON eazinvoice_businesses",
+        "ALTER TABLE eazinvoice_ledger_accounts ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE eazinvoice_ledger_accounts FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS eazinvoice_ledger_bootstrap ON eazinvoice_ledger_accounts;",
+        "CREATE POLICY eazinvoice_ledger_bootstrap ON eazinvoice_ledger_accounts",
+        "ALTER TABLE eazinvoice_business_audit_events ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE eazinvoice_business_audit_events FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS eazinvoice_audit_bootstrap ON eazinvoice_business_audit_events;",
+        "CREATE POLICY eazinvoice_audit_bootstrap ON eazinvoice_business_audit_events",
+        "ALTER FUNCTION eazinvoice_bootstrap_company(text, text, text, text, text, text, text, text, date, date) OWNER TO eazinvoice_bootstrap_owner;"
+      ],
+      "lineCount": 173
+    },
+    {
+      "filename": "028_fix_bootstrap_provisioning_lookup.sql",
+      "identifier": "028",
+      "sha256": "A9463CD78A54671FB713DB6BF6E687581BE218D0298A25B91E8CD226407C8CFA",
+      "sourcePath": "database/migrations/028_fix_bootstrap_provisioning_lookup.sql",
+      "manifestPosition": 29,
+      "manifestListed": true,
+      "objects": [
+        "ALTER FUNCTION eazinvoice_bootstrap_company(text, text, text, text, text, text, text, text, date, date) OWNER TO eazinvoice_bootstrap_owner;"
+      ],
+      "lineCount": 96
+    },
+    {
+      "filename": "029_fix_bootstrap_missing_row.sql",
+      "identifier": "029",
+      "sha256": "07CF6D539D3BC3A0611D8B6EDBC1E247D73467D836E727287266597E2E9DF642",
+      "sourcePath": "database/migrations/029_fix_bootstrap_missing_row.sql",
+      "manifestPosition": 30,
+      "manifestListed": true,
+      "objects": [
+        "ALTER FUNCTION eazinvoice_bootstrap_company(text, text, text, text, text, text, text, text, date, date) OWNER TO eazinvoice_bootstrap_owner;"
+      ],
+      "lineCount": 69
+    },
+    {
+      "filename": "030_fix_bootstrap_update_ambiguity.sql",
+      "identifier": "030",
+      "sha256": "FE37804A790E733762A5E0E2AA2BA6219DA263CC26F0076C16F17FDFFAFA836E",
+      "sourcePath": "database/migrations/030_fix_bootstrap_update_ambiguity.sql",
+      "manifestPosition": 31,
+      "manifestListed": true,
+      "objects": [
+        "ALTER FUNCTION eazinvoice_bootstrap_company(text, text, text, text, text, text, text, text, date, date) OWNER TO eazinvoice_bootstrap_owner;"
+      ],
+      "lineCount": 66
+    },
+    {
+      "filename": "031_fix_bootstrap_period_conflict.sql",
+      "identifier": "031",
+      "sha256": "3C53202D6CA8DBE7BE9E1FA45911659BDA818C0302D5F045F42FE8F1F7F6C2B0",
+      "sourcePath": "database/migrations/031_fix_bootstrap_period_conflict.sql",
+      "manifestPosition": 32,
+      "manifestListed": true,
+      "objects": [
+        "ALTER FUNCTION eazinvoice_bootstrap_company(text, text, text, text, text, text, text, text, date, date) OWNER TO eazinvoice_bootstrap_owner;"
+      ],
+      "lineCount": 67
+    },
+    {
+      "filename": "032_tenant_authorization_isolated_candidate.sql",
+      "identifier": "032",
+      "sha256": "4FE905B8545C5828B206AA114261811DA46C4930454CC21FA2A2334BF9621219",
+      "sourcePath": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+      "manifestPosition": 33,
+      "manifestListed": true,
+      "objects": [
+        "CREATE ROLE eazinvoice_tenant_runtime LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;",
+        "CREATE ROLE eazinvoice_tenant_broker LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;",
+        "CREATE TABLE IF NOT EXISTS public.eazinvoice_tenant_capability_secrets (",
+        "ALTER TABLE public.eazinvoice_tenant_capability_secrets ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.eazinvoice_tenant_capability_secrets FORCE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.eazinvoice_tenant_capability_secrets OWNER TO eazinvoice_tenant_broker;",
+        "DROP POLICY IF EXISTS eazinvoice_capability_secret_broker_only ON public.eazinvoice_tenant_capability_secrets;",
+        "CREATE POLICY eazinvoice_capability_secret_broker_only ON public.eazinvoice_tenant_capability_secrets",
+        "ALTER FUNCTION public.eazinvoice_issue_tenant_capability(text, text, text, timestamptz) OWNER TO eazinvoice_tenant_broker;",
+        "ALTER FUNCTION public.eazinvoice_tenant_capability_valid_for_business(text) OWNER TO eazinvoice_tenant_broker;"
+      ],
+      "lineCount": 101
+    },
+    {
+      "filename": "033_team_member_invitations_isolated_candidate.sql",
+      "identifier": "033",
+      "sha256": "5905CA4F62364F33279A3931F15EA46179B687CB9CB0326A74848911151A4E8C",
+      "sourcePath": "database/migrations/033_team_member_invitations_isolated_candidate.sql",
+      "manifestPosition": 34,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS public.eazinvoice_team_invitations (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_team_invitations_business_status_idx ON public.eazinvoice_team_invitations (business_id, status, expires_at);",
+        "ALTER TABLE public.eazinvoice_team_invitations ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.eazinvoice_team_invitations FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS eazinvoice_team_invitations_capability_isolation ON public.eazinvoice_team_invitations;",
+        "CREATE POLICY eazinvoice_team_invitations_capability_isolation ON public.eazinvoice_team_invitations"
+      ],
+      "lineCount": 35
+    },
+    {
+      "filename": "034_authoritative_sessions.sql",
+      "identifier": "034",
+      "sha256": "C9DC0A1B004FAF573CF6EE896637F3BFF71848723623D0B502A95D991359F81E",
+      "sourcePath": "database/migrations/034_authoritative_sessions.sql",
+      "manifestPosition": 35,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS public.eazinvoice_authoritative_sessions (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_sessions_user_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_sessions_active_idx",
+        "CREATE ROLE eazinvoice_session_lifecycle LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;",
+        "CREATE ROLE eazinvoice_session_registry_owner NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;",
+        "ALTER TABLE public.eazinvoice_authoritative_sessions ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.eazinvoice_authoritative_sessions FORCE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.eazinvoice_authoritative_sessions OWNER TO eazinvoice_session_registry_owner;",
+        "CREATE POLICY eazinvoice_session_lifecycle_self_access"
+      ],
+      "lineCount": 47
+    },
+    {
+      "filename": "035_global_security_audit.sql",
+      "identifier": "035",
+      "sha256": "86245879C01F968F1E36267CD14D241BDCEFEC2C2CBEE8ED1280B26E40BD313E",
+      "sourcePath": "database/migrations/035_global_security_audit.sql",
+      "manifestPosition": 36,
+      "manifestListed": true,
+      "objects": [
+        "CREATE ROLE eazinvoice_global_security_audit_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;",
+        "CREATE ROLE eazinvoice_global_security_audit_writer LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 2;",
+        "CREATE TABLE IF NOT EXISTS public.eazinvoice_global_security_audit_events (",
+        "ALTER TABLE public.eazinvoice_global_security_audit_events OWNER TO eazinvoice_global_security_audit_owner;",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_global_security_audit_actor_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_global_security_audit_target_idx",
+        "ALTER FUNCTION public.eazinvoice_global_security_audit_append_only() OWNER TO eazinvoice_global_security_audit_owner;",
+        "DROP TRIGGER IF EXISTS eazinvoice_global_security_audit_no_update ON public.eazinvoice_global_security_audit_events;",
+        "CREATE TRIGGER eazinvoice_global_security_audit_no_update"
+      ],
+      "lineCount": 68
+    },
+    {
+      "filename": "036_razorpay_provider_events.sql",
+      "identifier": "036",
+      "sha256": "9945D884B2D79B3CA1C12726C34AC6F5B959095B7FB6C286D52304BB240C5A1E",
+      "sourcePath": "database/migrations/036_razorpay_provider_events.sql",
+      "manifestPosition": 37,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_provider_events (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_provider_events_payment_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_provider_events_subscription_idx"
+      ],
+      "lineCount": 35
+    },
+    {
+      "filename": "037_razorpay_provider_event_outcomes.sql",
+      "identifier": "037",
+      "sha256": "CC01BA43209D01B54107E09615A92EE14C69EA724393C698EB5CA447364DCE01",
+      "sourcePath": "database/migrations/037_razorpay_provider_event_outcomes.sql",
+      "manifestPosition": 38,
+      "manifestListed": true,
+      "objects": [
+        "ALTER TABLE eazinvoice_provider_events ADD COLUMN IF NOT EXISTS transition_outcome text;",
+        "ALTER TABLE eazinvoice_provider_events ADD COLUMN IF NOT EXISTS reason_code text;",
+        "ALTER TABLE eazinvoice_provider_events ADD COLUMN IF NOT EXISTS provider_occurred_at timestamptz;"
+      ],
+      "lineCount": 9
+    },
+    {
+      "filename": "038_payment_allocations.sql",
+      "identifier": "038",
+      "sha256": "BF9F89B88CC1AC16CCF6DF04E9329ADF8899E7A77D93B7D7CD90DCEC498A6554",
+      "sourcePath": "database/migrations/038_payment_allocations.sql",
+      "manifestPosition": 39,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS eazinvoice_payment_allocations (",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_payment_allocations_payment_idx",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_payment_allocations_invoice_idx",
+        "ALTER TABLE eazinvoice_payment_allocations ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE eazinvoice_payment_allocations FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS eazinvoice_payment_allocations_tenant ON eazinvoice_payment_allocations;",
+        "CREATE POLICY eazinvoice_payment_allocations_tenant ON eazinvoice_payment_allocations"
+      ],
+      "lineCount": 41
+    },
+    {
+      "filename": "039_payment_allocation_company_integrity.sql",
+      "identifier": "039",
+      "sha256": "A14A3E1C0BFF8FFDE7C3908DFEA9CEAED985EDA502E4BC9580A65F4D114B8AF8",
+      "sourcePath": "database/migrations/039_payment_allocation_company_integrity.sql",
+      "manifestPosition": 40,
+      "manifestListed": true,
+      "objects": [
+        "ALTER TABLE eazinvoice_payment_allocations",
+        "ALTER TABLE eazinvoice_payment_allocations",
+        "ALTER TABLE eazinvoice_payment_allocations",
+        "ALTER TABLE eazinvoice_payment_allocations"
+      ],
+      "lineCount": 36
+    },
+    {
+      "filename": "040_payment_allocation_nonnull_ownership.sql",
+      "identifier": "040",
+      "sha256": "7CF00686411C613F0B8ADCF839D995B29BC5D9AE0838EE84B095D81BE4B91055",
+      "sourcePath": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+      "manifestPosition": 41,
+      "manifestListed": true,
+      "objects": [
+        "ALTER TABLE eazinvoice_payment_allocations",
+        "ALTER TABLE eazinvoice_payment_allocations",
+        "ALTER TABLE eazinvoice_payment_allocations",
+        "ALTER TABLE eazinvoice_payment_allocations"
+      ],
+      "lineCount": 23
+    },
+    {
+      "filename": "041_payment_allocations_runtime_grants.sql",
+      "identifier": "041",
+      "sha256": "A4E10A20D4FF3A2E843B858075CAE139BC651276E7BCF7B6923A7E23670FA534",
+      "sourcePath": "database/migrations/041_payment_allocations_runtime_grants.sql",
+      "manifestPosition": 42,
+      "manifestListed": true,
+      "objects": [],
+      "lineCount": 18
+    },
+    {
+      "filename": "042_kyc_authoritative_verification.sql",
+      "identifier": "042",
+      "sha256": "C8D8872E3C70FDE4F8A94260836F1056C24979A9DB417CD071E3C4536F439D4B",
+      "sourcePath": "database/migrations/042_kyc_authoritative_verification.sql",
+      "manifestPosition": 43,
+      "manifestListed": true,
+      "objects": [
+        "CREATE TABLE IF NOT EXISTS public.kyc_verification_cases (",
+        "CREATE TABLE IF NOT EXISTS public.kyc_consents (",
+        "CREATE TABLE IF NOT EXISTS public.kyc_provider_attempts (",
+        "CREATE TABLE IF NOT EXISTS public.kyc_evidence (",
+        "CREATE TABLE IF NOT EXISTS public.kyc_decisions (",
+        "CREATE TABLE IF NOT EXISTS public.kyc_provider_events (",
+        "CREATE INDEX IF NOT EXISTS kyc_cases_business_idx ON public.kyc_verification_cases (business_id, state);",
+        "CREATE INDEX IF NOT EXISTS kyc_cases_current_verification_idx ON public.kyc_verification_cases (business_id, current_verification_state);",
+        "CREATE INDEX IF NOT EXISTS kyc_consents_case_idx ON public.kyc_consents (case_id, expires_at);",
+        "CREATE INDEX IF NOT EXISTS kyc_evidence_case_idx ON public.kyc_evidence (case_id, expires_at);",
+        "CREATE INDEX IF NOT EXISTS kyc_decisions_case_idx ON public.kyc_decisions (case_id, created_at);",
+        "DROP TRIGGER IF EXISTS kyc_decisions_no_update ON public.kyc_decisions;",
+        "CREATE TRIGGER kyc_decisions_no_update BEFORE UPDATE OR DELETE ON public.kyc_decisions FOR EACH ROW EXECUTE FUNCTION public.kyc_block_decision_mutation();"
+      ],
+      "lineCount": 68
+    },
+    {
+      "filename": "043_global_state_service_role.sql",
+      "identifier": "043",
+      "sha256": "887B3D72D3FB6992E79BE358C0ED553042284423CA529136616DC0D15D031CC0",
+      "sourcePath": "database/migrations/043_global_state_service_role.sql",
+      "manifestPosition": 44,
+      "manifestListed": true,
+      "objects": [
+        "CREATE ROLE eazinvoice_global_state_service LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;",
+        "ALTER TABLE public.eazinvoice_state_documents ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.eazinvoice_state_documents FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS eazinvoice_state_documents_service_only ON public.eazinvoice_state_documents;",
+        "CREATE POLICY eazinvoice_state_documents_service_only"
+      ],
+      "lineCount": 29
+    },
+    {
+      "filename": "044_accounting_integrity_reversals_reconciliation.sql",
+      "identifier": "044",
+      "sha256": "411FDCF96B1181F9E296BD1446D7EC0F00649FB603E7D196ACD3CA9E818BFC7E",
+      "sourcePath": "database/migrations/044_accounting_integrity_reversals_reconciliation.sql",
+      "manifestPosition": 45,
+      "manifestListed": true,
+      "objects": [
+        "ALTER TABLE eazinvoice_journal_entries",
+        "CREATE INDEX IF NOT EXISTS eazinvoice_journal_source_lookup_idx"
+      ],
+      "lineCount": 19
+    },
+    {
+      "filename": "046_versioned_operation_capabilities_candidate.sql",
+      "identifier": "046",
+      "sha256": "9A8B92368912D2F9B42A08DB4B012666E2EB93C2817611C8BDCB865B427F15BE",
+      "sourcePath": "database/migrations/046_versioned_operation_capabilities_candidate.sql",
+      "manifestPosition": 0,
+      "manifestListed": false,
+      "objects": [
+        "ALTER FUNCTION public.eazinvoice_issue_tenant_capability_v1(text,text,text,text,timestamptz) OWNER TO eazinvoice_tenant_broker;",
+        "ALTER FUNCTION public.eazinvoice_tenant_capability_claims_for_operation(text,text) OWNER TO eazinvoice_tenant_broker;",
+        "ALTER FUNCTION public.eazinvoice_tenant_capability_valid_for_operation(text,text) OWNER TO eazinvoice_tenant_broker;"
+      ],
+      "lineCount": 76
+    },
+    {
+      "filename": "047_versioned_capability_accounting_period_rls_candidate.sql",
+      "identifier": "047",
+      "sha256": "8CDA9814092FD87A098213BC7BACA8DFE3E52C8700CE34800933433A51C61CD6",
+      "sourcePath": "database/migrations/047_versioned_capability_accounting_period_rls_candidate.sql",
+      "manifestPosition": 0,
+      "manifestListed": false,
+      "objects": [
+        "ALTER TABLE public.eazinvoice_accounting_periods ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.eazinvoice_accounting_periods FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS eazinvoice_capability_tenant_isolation ON public.eazinvoice_accounting_periods;",
+        "DROP POLICY IF EXISTS eazinvoice_accounting_periods_versioned_select ON public.eazinvoice_accounting_periods;",
+        "DROP POLICY IF EXISTS eazinvoice_accounting_periods_versioned_insert ON public.eazinvoice_accounting_periods;",
+        "DROP POLICY IF EXISTS eazinvoice_accounting_periods_versioned_update ON public.eazinvoice_accounting_periods;",
+        "DROP POLICY IF EXISTS eazinvoice_accounting_periods_versioned_delete ON public.eazinvoice_accounting_periods;",
+        "CREATE POLICY eazinvoice_accounting_periods_versioned_select",
+        "CREATE POLICY eazinvoice_accounting_periods_versioned_insert",
+        "CREATE POLICY eazinvoice_accounting_periods_versioned_update",
+        "CREATE POLICY eazinvoice_accounting_periods_versioned_delete"
+      ],
+      "lineCount": 69
+    },
+    {
+      "filename": "048_restricted_accounting_period_writes_candidate.sql",
+      "identifier": "048",
+      "sha256": "F64F1F05AD024B3AD9A700E177FCE7CABC798BA5A19A1954EA3C8D88400FCE32",
+      "sourcePath": "database/migrations/048_restricted_accounting_period_writes_candidate.sql",
+      "manifestPosition": 0,
+      "manifestListed": false,
+      "objects": [
+        "CREATE ROLE eazinvoice_accounting_writer NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;",
+        "ALTER FUNCTION public.eazinvoice_create_accounting_period_v1(text,text,text,text,date,date,text) OWNER TO eazinvoice_accounting_writer;",
+        "ALTER FUNCTION public.eazinvoice_transition_accounting_period_v1(text,text,text,text) OWNER TO eazinvoice_accounting_writer;",
+        "DROP POLICY IF EXISTS eazinvoice_accounting_periods_writer_create ON public.eazinvoice_accounting_periods;",
+        "DROP POLICY IF EXISTS eazinvoice_accounting_periods_writer_status ON public.eazinvoice_accounting_periods;",
+        "CREATE POLICY eazinvoice_accounting_periods_writer_create ON public.eazinvoice_accounting_periods FOR INSERT TO eazinvoice_accounting_writer WITH CHECK (public.eazinvoice_tenant_capability_valid_for_operation(business_id",
+        "CREATE POLICY eazinvoice_accounting_periods_writer_status_select ON public.eazinvoice_accounting_periods FOR SELECT TO eazinvoice_accounting_writer USING (public.eazinvoice_tenant_capability_valid_for_operation(business_",
+        "CREATE POLICY eazinvoice_accounting_periods_writer_status_update ON public.eazinvoice_accounting_periods FOR UPDATE TO eazinvoice_accounting_writer USING (public.eazinvoice_tenant_capability_valid_for_operation(business_",
+        "DROP POLICY IF EXISTS eazinvoice_accounting_period_history_writer_status ON public.eazinvoice_accounting_period_history;",
+        "CREATE POLICY eazinvoice_accounting_period_history_writer_status"
+      ],
+      "lineCount": 86
+    },
+    {
+      "filename": "049_accounting_period_update_candidate.sql",
+      "identifier": "049",
+      "sha256": "5DDB616E3897A28BCF469BCCFB7C37805F05B4E8F859D7C330C3A68BBF9D6305",
+      "sourcePath": "database/migrations/049_accounting_period_update_candidate.sql",
+      "manifestPosition": 0,
+      "manifestListed": false,
+      "objects": [
+        "ALTER FUNCTION public.eazinvoice_issue_tenant_capability_v1(text,text,text,text,timestamptz) OWNER TO eazinvoice_tenant_broker;",
+        "ALTER FUNCTION public.eazinvoice_tenant_capability_claims_for_operation(text,text) OWNER TO eazinvoice_tenant_broker;",
+        "ALTER FUNCTION public.eazinvoice_tenant_capability_valid_for_operation(text,text) OWNER TO eazinvoice_tenant_broker;",
+        "ALTER FUNCTION public.eazinvoice_create_accounting_period_v1(text,text,text,text,date,date,text) OWNER TO eazinvoice_accounting_writer;",
+        "ALTER FUNCTION public.eazinvoice_transition_accounting_period_v1(text,text,text,text) OWNER TO eazinvoice_accounting_writer;",
+        "ALTER FUNCTION public.eazinvoice_update_accounting_period_v1(text,text,date,date,text,text) OWNER TO eazinvoice_accounting_writer;",
+        "DROP POLICY IF EXISTS eazinvoice_accounting_periods_writer_update ON public.eazinvoice_accounting_periods;",
+        "CREATE POLICY eazinvoice_accounting_periods_writer_update"
+      ],
+      "lineCount": 126
+    },
+    {
+      "filename": "050_capability_bound_rls_remediation_candidate.sql",
+      "identifier": "050",
+      "sha256": "275F782402B16E5FF47CCC1D335FE007ED35DF1BDA01CDFAE87EBD0C4F6FEC53",
+      "sourcePath": "database/migrations/050_capability_bound_rls_remediation_candidate.sql",
+      "manifestPosition": 0,
+      "manifestListed": false,
+      "objects": [
+        "ALTER FUNCTION public.eazinvoice_bootstrap_context_valid_for_business(text)",
+        "DROP POLICY IF EXISTS eazinvoice_business_bootstrap ON public.eazinvoice_businesses;",
+        "DROP POLICY IF EXISTS eazinvoice_business_tenant_isolation ON public.eazinvoice_businesses;",
+        "CREATE POLICY eazinvoice_capability_business_isolation ON public.eazinvoice_businesses",
+        "DROP POLICY IF EXISTS eazinvoice_state_documents_service_only ON public.eazinvoice_state_documents;",
+        "CREATE POLICY eazinvoice_state_documents_bootstrap_only ON public.eazinvoice_state_documents",
+        "DROP POLICY IF EXISTS eazinvoice_ledger_bootstrap ON public.eazinvoice_ledger_accounts;",
+        "DROP POLICY IF EXISTS eazinvoice_audit_bootstrap ON public.eazinvoice_business_audit_events;"
+      ],
+      "lineCount": 111
+    },
+    {
+      "filename": "051_company_entitlement_authority_candidate.sql",
+      "identifier": "051",
+      "sha256": "4E7CCA7B20CC7AB14A0B25A7C9C5A972FDF3E7681946FE9DD4F5106F3FC57F56",
+      "sourcePath": "database/migrations/051_company_entitlement_authority_candidate.sql",
+      "manifestPosition": 0,
+      "manifestListed": false,
+      "objects": [
+        "CREATE ROLE eazinvoice_entitlement_reader NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;",
+        "ALTER FUNCTION public.eazinvoice_entitlement_context_valid(text, text) OWNER TO eazinvoice_entitlement_reader;",
+        "ALTER FUNCTION public.eazinvoice_entitlement_subscription(text, text) OWNER TO eazinvoice_entitlement_reader;",
+        "ALTER FUNCTION public.eazinvoice_entitlement_usage(text, text) OWNER TO eazinvoice_entitlement_reader;"
+      ],
+      "lineCount": 109
+    },
+    {
+      "filename": "052_trusted_kyc_decision_authority_candidate.sql",
+      "identifier": "052",
+      "sha256": "EC7578E70CB3D0B1ED47ABD7C990FCF714F3D380AE43E12669927E9C2B0007BB",
+      "sourcePath": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+      "manifestPosition": 0,
+      "manifestListed": false,
+      "objects": [
+        "ALTER TABLE IF EXISTS public.kyc_decisions",
+        "DROP INDEX IF EXISTS public.kyc_decisions_one_current_idx;",
+        "CREATE TABLE IF NOT EXISTS public.kyc_effective_decisions (",
+        "ALTER TABLE public.kyc_decisions",
+        "ALTER TABLE public.kyc_decisions",
+        "CREATE ROLE eazinvoice_kyc_authority NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;",
+        "ALTER TABLE public.kyc_verification_cases ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.kyc_verification_cases FORCE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.kyc_decisions ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.kyc_decisions FORCE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.kyc_effective_decisions ENABLE ROW LEVEL SECURITY;",
+        "ALTER TABLE public.kyc_effective_decisions FORCE ROW LEVEL SECURITY;",
+        "DROP POLICY IF EXISTS kyc_authority_cases ON public.kyc_verification_cases;",
+        "CREATE POLICY kyc_authority_cases ON public.kyc_verification_cases",
+        "DROP POLICY IF EXISTS kyc_authority_decisions ON public.kyc_decisions;",
+        "CREATE POLICY kyc_authority_decisions ON public.kyc_decisions",
+        "DROP POLICY IF EXISTS kyc_authority_effective_decisions ON public.kyc_effective_decisions;",
+        "CREATE POLICY kyc_authority_effective_decisions ON public.kyc_effective_decisions",
+        "CREATE ROLE eazinvoice_kyc_writer LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION CONNECTION LIMIT 2;",
+        "CREATE ROLE eazinvoice_kyc_authority NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;",
+        "ALTER FUNCTION public.eazinvoice_commit_kyc_decision(text,text,text,text,text,text,text,text,text,text,text,text,text,timestamptz) OWNER TO eazinvoice_kyc_authority;"
+      ],
+      "lineCount": 151
+    },
+    {
+      "filename": "053_startup_read_role.sql",
+      "identifier": "053",
+      "sha256": "6951D2C460619A1A8B6E7F6CB4A3F2B0AF1C81BAC91649B5771A76B35A14FE39",
+      "sourcePath": "database/migrations/053_startup_read_role.sql",
+      "manifestPosition": 46,
+      "manifestListed": true,
+      "objects": [],
+      "lineCount": 97
+    }
+  ],
+  "missingManifestFiles": [],
+  "unlistedMigrationFiles": [
+    "046_versioned_operation_capabilities_candidate.sql",
+    "047_versioned_capability_accounting_period_rls_candidate.sql",
+    "048_restricted_accounting_period_writes_candidate.sql",
+    "049_accounting_period_update_candidate.sql",
+    "050_capability_bound_rls_remediation_candidate.sql",
+    "051_company_entitlement_authority_candidate.sql",
+    "052_trusted_kyc_decision_authority_candidate.sql"
+  ],
+  "ledgerAliases": {
+    "032_tenant_authorization_isolated_candidate.sql": "032_tenant_authorization_capability",
+    "033_team_member_invitations_isolated_candidate.sql": "033_team_member_invitations_capability"
+  }
+}

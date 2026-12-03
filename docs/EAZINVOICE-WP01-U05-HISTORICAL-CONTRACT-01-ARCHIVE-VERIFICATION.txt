@@ -1,0 +1,12 @@
+Repository archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-U05-HISTORICAL-CONTRACT-01-SOURCE-REVIEW.zip
+Desktop archive: C:\Users\Jess\Desktop\EAZINVOICE-WP01-U05-HISTORICAL-CONTRACT-01-SOURCE-REVIEW.zip
+Entries: 5
+Bytes: 10195
+Repository SHA-256: 096139FA2A34D7274AC740E85D7EA50E1D6FFFC281A39CB945173FA3B7E6F53C
+Desktop SHA-256: 096139FA2A34D7274AC740E85D7EA50E1D6FFFC281A39CB945173FA3B7E6F53C
+Copies identical: True
+Duplicate paths: 0
+ZIP integrity: PASS
+Parsed contract counts: present 8; absent 4; outgoing 40; incoming 32; roles 32
+Original Desktop contract preserved: YES
+Live PostgreSQL: NOT PERFORMED

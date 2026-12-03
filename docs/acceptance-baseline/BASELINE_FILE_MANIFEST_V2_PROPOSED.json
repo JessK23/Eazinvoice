@@ -1,0 +1,2776 @@
+{
+  "schema_version": "eazinvoice.acceptance-baseline.v2",
+  "snapshot_status": "PROPOSED_NOT_APPROVED",
+  "generated_from_dirty_worktree": true,
+  "generated_at": "2026-11-15",
+  "repository": "C:/Users/Jess/Documents/eazinvoice",
+  "branch": "eazinvoice/database-integration",
+  "head": "276183ef1335572d0b1ed87157dbbf3b1e69509f",
+  "files": [
+    {
+      "path": "apps/api/src/accounting-chart.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "A0D5039693CC8B9C8F51585B4A9DC688DF3E3C3791625AAC29A852B4C85B3D1F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/accounting-event-reconciliation.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "AD3958FEEBFA0816C68BE541B4960C57494EDF9CBE65337A3595E51DED564E2F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/accounting-period-service.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "7930FD13D4873C7C68C6BCE63DC507E4E6F85ECF57F9B915F3B0C9229DD476E6",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/accounting-service.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "D81C3B162F2AF1D1719FED99D79557CF36C11A3616CD80ACBC35764CBFBF436F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/bank-reconciliation-service.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "B61FBAC7B56BF1C67C59C3F43ED82AD09F8E12227ACB18BFDA0C61D797722D21",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/client.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "E913BFE74D8C3EE5ED5D990F8F4BADF5532D2CDA101D4475EC2A56A837CB9B85",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/company-data-plane.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "4FF75908E38D852DEC6B7BAE3A601708F935F5A9A3B2B8DD245222329C755022",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/digilocker-provider-adapter.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "EDE57DD7720E429422FDD7F9F31CBD05E2A0D13CBE3F6BD7D468A7E5966693FA",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/e2e-bootstrap-guards.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "E6F95DA73FFD14ECC050D59A7A21BF0CF76ED39A664E1F16165D7052AAE8DC58",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/global-security-audit.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "4FA2BD7167964E5A8C8A8DB4B098EF09B2BC782A111B7D75EB5FBB2CE5C9C82F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/global-state-service.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "1BECB9B54860E905C66C19771FE5A616D5D1351E7692F74A002F2D4FBD4E22A7",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/gstin-provider-adapter.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "9D2A62077E97068F7B6DDD0CA8C4A48D45D60BF86BD30B082B4E44DBC7BACDB9",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/index.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "DC9114F7E042F9D86E58548F675BB0E6DFB66B6E6E69BF46FE77EDF064798D0B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/kyc-authorization-adapter.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "436625CADF73ACAA0598C883FB993EE50B93B0C2243A35AC0613DBDC2A86E3AF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/kyc-automation-foundation.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "4843F5EF8560B164C481F7F221E3A479C611E98993722CEDB05DA3768788DBBE",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/kyc-company-orchestration.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "90C3ECF6AABF5A2FBDE039AE8AB9F8BB4F597F4DACC179C3D49A1B1B7F579288",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/kyc-document-authority.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "8B8C8E75AB89CE36C4343F74A3BF302D6B7D4FC0EEE952D909726AFF91FDF163",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/kyc-lifecycle-integration.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "32C364DE8BEA2AB90C5505E6B9E35A9FD184AC0D93C53B8A7C98858B809568E8",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/kyc-materiality.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "F9EFF7EA624A9DD9795106BE192284E0CC308FF3D95711F8C3A309680B504930",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/kyc-persistence-service.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "835C5A43D17E1D38D8EEDC207EFC5F61BFED21F8046EB15B8C409238263AC275",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/ledger-authority.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "27D939CAFAADEC8F9F67DDB011F33C4E316555F6BAAB1F9E5CE8DC48C05B5A05",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/legacy-financial-store-guard.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "8BFFCA0706BAA19FAD633C6F4BF4333E1AC00464ED51CCB2431D995FD3160DAF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/mca-provider-adapter.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "DA2BD20C6EE57EFCDD3C27DEB6F3053CD886FE5DD405CD30E764A1573AA5FFD5",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/online-kyc-provider-contract.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "32590337913B6F7FFE29212CB29DFC0950BECB91991A418FAFE00DD384F8F987",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/pan-provider-adapter.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "A03C5C2ED3CBD18300995BD6732B3E550D31250F3E0CC6FB907486657BE76B15",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/persistence-authority.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "A1330B88FBE6658A48F3A0BCF83D5F9B210527F6D1229D319815EC5116541B91",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/persistence.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "0A5338CC3505DC54C4F8514B140CD7E1898D0B7EF3CD1F8099B4A0FEB421B31E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-accounting-event-repository.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "DA9E46C88064E7C1CB7AF32081C4899B92E908439B959E313DD3D04ECBFE4A9B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-accounting-foundation.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "B580CF12D8DD8AE46F364E034246450EB779811D525A87D4345DC849EFD30D76",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-accounting-integrity.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "A1648E6BD182E35DD3439C1C2CBC96417845847F0600BCCC5C10ED31C91C2988",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-accounting.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "D9ACB49164DECC8AA66A4D2F289DDE9A011B909C77E2D6489FBC301F05102D89",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-business-settings-repository.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "C2C09CC2E07DCE5140B533EA562A7536664EB47A00BDEC77DE7CD230BB4832CF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-company-provisioner.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "43B17DA029E21F0400E4FB7EE0DA466705B704DC747AB283115CFC90470DD863",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-core-sync.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "5BE2C2EED4BD828B632306F56CC521C465326873DEDEA014DEDBC3F939F262C8",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-entitlements.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "D2B4807D03EAE848F4B8FEC3D7025449FC0367C54B5ECF2FAED451B57FEF96CD",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-financial-sync.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "B6FE003D50692CB45D77A8F6C3D6995214B3E437B79F12B214F4A2F523FA6A45",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-identity-repository.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "0178DC0562908BA508F57107E402B01D283D192AE49647EC8676ABA9B4A8FB79",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-payment-allocation-repository.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "E639593C83CC8CCD4E8A8E629B07499BAFC7BF3D39ABB27573884C95BE70EFDB",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-persistence-adapter.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "57444D6EEB75A4D9EF3CB31342604A0C15223D763417C61DC81C1B3E5B79EB1D",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-provider-event-repository.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "70750E64ACE55511ACAE715461EF6D8D3AE940A10009948F64099939BD7F4F65",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-reporting.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "A082B6CA0ACDC9AFA0A5B9C6C001478452EA8A474A9926DA17A6D951A1796471",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-state.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "37043957A3F3A2B11C91ECDFBC9B164E03801FFB5AF6C40D7003C4D1DC88D2BC",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-subscription-repository.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "E08AAB4753563B8CDEFC9F475092D61B884F8E2CB27A82CA9573A4F83CF37EF1",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-test-transaction.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "175E76E52CFC7EA1527502D707775F1A226F1CE7DC4A4229A612EB73D2A8A18B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-write-budget.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "C183FB78F80A7F35B12223FBB48C4A30CB367F3BC8CAC39F0A70439278D2E64B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres-write-footprint.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "C67ED366751F41D9601E7F3BE54B6DA0BA059130914EFE81160316D9F570633E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/postgres.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "ECD30D1EACF6BE4DE7A665416496B445C4B4E6ACA37E403C43935B072AB0A4D4",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/profile-requirements.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "92C5228F655334D7C12E5F7779906337842CF0CA488B23E27D5358829CEA203B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/razorpay-event-transition-policy.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "57B9A3714192B9A6BCD2955FA167BF12D67E48B979C8CF29662068B9CF59B48A",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/reporting-authority.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "D36C10E5C0275F9BDAB910ED2326882877D3EE4C8F9763D2BAEDE2463F277F53",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/server.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "E1BA1A64FE5AD3D1CE0739B4A10945FD8243ABAF2879DB667610EEAE1149922E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/session-acceptance-guards.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "3843DF62886F4D10CF05BF6B77E6C23D16F37CFEA3874B24E207316279971C3C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/session-store.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "B29CF9084B9E41014A51E3E5C07084F2529CA2891FDBE4D8DC5378DF0A719CFD",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/store.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "195240381658D3684B804AA87F5A8E6545AE69FEEA542871CEB619264BC86A8F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/store.test-helper.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "D77A92AD4F801FF28C777F06ACD9986D5E4FF9A2B716C745252B32CCDE3649CA",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/udyam-provider-adapter.js",
+      "classification": "api-source",
+      "tracking": "untracked",
+      "hash": "01F38753644D8B22C9E2B9E85E9A835F3C6E8C0C6DCB03261A54E034CFBCB6A5",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/api/src/upload-security.js",
+      "classification": "api-source",
+      "tracking": "tracked",
+      "hash": "DE0FE8D613F06B2E0F167717FC01839F442400C20021A1D84060D00E7C339B21",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/access.html",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "29C2C3F6AEB0CA3BABED414EB3DF85FEF6EBDD862F48820B6D2317BBE9B3DA3D",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/access.js",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "752620928E39BDDDED05D87D96DC7DA73C02A1C02726BC8A93E434F8FD21C9C4",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/account-settings.html",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "6A9B352DE69AE1629CB0A47B184E7733A232276E4162F65E79C560A4589716B6",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/account-settings.js",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "A72E131E3C548DCB25BA949BEDB27A8832B0C3F4076666442FB9D86DB8614A2E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/admin-login.html",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "A50812B670B27CC25BA245502CF70FAB6D1A5ECA4E1A3A4F2DA72E900C27B7F7",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/admin-login.js",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "96CBCB7A7C00B7D468FA77EE43F56C383B5EDC7A095F35593F55A2B6C311EBC1",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/admin.html",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "CEDA5D075A7D3BBE899B1DB33614343BF0356D3F946BE5666EF2E34CDE997FEF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/admin.js",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "DE679694744B8319ABA99AEA1E0973C3ABF94116A498C3C9E115DABF062BF0BA",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/company-kyc-preview.html",
+      "classification": "web-source",
+      "tracking": "untracked",
+      "hash": "6C57A53321E8A113B1FE0B7257C2401608BC4889C25A7CC8BAC6C92785876351",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/company-kyc-wizard.js",
+      "classification": "web-source",
+      "tracking": "untracked",
+      "hash": "5F1BF0287EF50330049D9DF140E31F4D2234B6AE44E97DD64F6FBF927C1EB45A",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/company-kyc.html",
+      "classification": "web-source",
+      "tracking": "untracked",
+      "hash": "2B633B082AEA2D214015E7FB1577A90143913C52E04A80E80DCD43A1E15B61BE",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/dashboard.html",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "F168BCB3EE3A1F3953AF8E012CA8A197D8501D2228DE976F72A85AE0D7B45EC9",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/dashboard.js",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "45D14052F013B5FCF36DC612B00B0AB6559BADDB2215FB6F8B56B0636B6141D9",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "apps/web/profile-setup.js",
+      "classification": "web-source",
+      "tracking": "tracked",
+      "hash": "CED673F49FDAFFA46E5F7BD7F57AF282042818FC3351E38B7129C8FC15E3243D",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migration-manifest-026-034.json",
+      "classification": "other",
+      "tracking": "tracked",
+      "hash": "EDCDBAD76C62D466602E107B24200A976F18D0A90D2B60DA74DFD48D9D7A0367",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/001_postgres_foundation.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "51BBB7ED5508FAA30E16BC1FE2EA249D142628C9AF25024B8B81E6C3CEED9B2B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/002_postgres_state_document.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "4BBE19D017D2D4F2E8AEC4BF26D506E10A20A0A4AE790D6791C2BE04CB3E8AD2",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/003_core_business_tables.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "39AB733541333500EED3276F9AA2E018310A2898B299CC108E1D684F16D458C6",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/004_preserve_duplicate_user_emails.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "07A6B2F0FDC5051303B53ABB2D5309F0560E074CE3523D0C5315B51E3505F312",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/005_business_workspace_tables.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "8EEFAEFB89B5B1BFF32B0FE27EB2A89D81872BD29123897114CB8BEDEDB662ED",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/006_business_audit_events.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "B23AB54E1A77FDA299B5BEC0C30DB41053A657C7D93D31E49219F792DA446C52",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/006_compliance_engine_foundation.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "BDCDDF4942458B1F6CF3EF0EC3D20C55577783C8D961DC8D76C700891EAC88D6",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/007_purchase_order_payables.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "4584D8E88C8F0EDBDC7981A7E8DBF5E61B92FA59D96748C2057C9F9D7524AB68",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/008_accounting_foundation.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "1AAF96C0C995838B177C6B71692E20B53F8407E03EE061F22B2E0097A61DBEA5",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/009_accounting_journals_and_books.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "08390DBF0C31ECDD26BCE23B3FA3D371F09CB18D0250C8A33D3035AB76B80C54",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/010_api_key_hash_hardening.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "B7A0BEDA93B1133D713967948E8B9F411C25F603907F4B78B70F419E25A14DB8",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "B9AA8D47C9BE182149872CF3B4BD683BDDD87A2EF617C3EAA59AFCAA51C3D31C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/012_canonical_business_identity.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "9CA9DC9AF854EC51E669606B7DF9F6B67E9F7CB485D8FD58C3557237C76643B9",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/013_financial_events_accounting_posting.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "651B605D00F27B98E5E7A94F2BED1142E05AE44052AB649B49A84C569E708F40",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/014_reporting_reconciliation_indexes.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "01A42DB3F397B646542D2F80640881EB2746189FE4020BA2363F0D9ED962E78E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/015_vendor_bills_purchase_accounting.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "C4470B7C58CD874A3700C5CF0A298B651C870E5FB5B8362A9FEE99FF91E40FE7",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "9A3C9455AE57961963055A9317A23A10027F2DBC146734D126EAD21CCA4D1E40",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "91303042FE1952185161A2034C69B374FE19B652C3CE321EC5C1E728E394DE9E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "C706FC53C19F86E7634CD24052440CF61FBE9C0CC44516E817CB7532B0143560",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "8AF298493441D2C53AD5A4C2E3F4398AE2D9BB483332CC2AA1C6E04CD91D2726",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "8F94BA17D9D677F9D04474F5B73A0BB24A2D5A4B38C9511185B3D86B68EE372B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "66EC7EEC9C21987DFD3F3DD04CFECEEEAFD8343AF4E4615524076C1B128389AB",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/022_production_data_integrity_rls.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "76F32952C587B754E841CAFA3870D1288E32AF21E5CD292F286ED0F17FA804C9",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/023_transactional_financial_persistence.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "9DB8EC2DD7377E799C03D2EDD15C608F70A7887D90557548888E857B758EEF8D",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/024_document_registry_foundation.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "7C50617932E4DFFF7554C5A50E68BE2110463DA9189D1728F1760D48EEA419BA",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/025_accounting_authority_alignment.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "2741A8007AA73AE6B149C93E9D6897817CA0213C0721B7AF756C052F95318426",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/026_company_provisioning.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "FD8FF9BE518B4F9AEC30215E4589EF6BEB1E0AD19420982A4D2C06B20DE8D046",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/027_company_bootstrap_authority.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "CB852FC6D45BD7EE2010F263D9290A09B69256234BADA2DC333DC964728A93A4",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/028_fix_bootstrap_provisioning_lookup.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "A9463CD78A54671FB713DB6BF6E687581BE218D0298A25B91E8CD226407C8CFA",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/029_fix_bootstrap_missing_row.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "07CF6D539D3BC3A0611D8B6EDBC1E247D73467D836E727287266597E2E9DF642",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/030_fix_bootstrap_update_ambiguity.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "FE37804A790E733762A5E0E2AA2BA6219DA263CC26F0076C16F17FDFFAFA836E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/031_fix_bootstrap_period_conflict.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "3C53202D6CA8DBE7BE9E1FA45911659BDA818C0302D5F045F42FE8F1F7F6C2B0",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "4FE905B8545C5828B206AA114261811DA46C4930454CC21FA2A2334BF9621219",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/033_team_member_invitations_isolated_candidate.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "5905CA4F62364F33279A3931F15EA46179B687CB9CB0326A74848911151A4E8C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/034_authoritative_sessions.sql",
+      "classification": "migration",
+      "tracking": "tracked",
+      "hash": "C9DC0A1B004FAF573CF6EE896637F3BFF71848723623D0B502A95D991359F81E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/035_global_security_audit.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "86245879C01F968F1E36267CD14D241BDCEFEC2C2CBEE8ED1280B26E40BD313E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/036_razorpay_provider_events.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "69E2B7AA22F6D6E05FDF3860DB00AB639A263400555AE9E2EC3EA4F43408E45E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/037_razorpay_provider_event_outcomes.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "B0F72A217BC7C67FE6F45BC3262B2DE97DFC8EB5D1D20B93F5ACD1C221882C8C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/038_payment_allocations.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "FB8640B960E7F9F56FCE6235654A5CA77B527C2366011CA8E579D7983691DFD4",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "7C36DE5A1AA03AE83AF99AE009293368FF437231A12D6DA09F4A896539E4A274",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "2A507460BBC858C8A9FB605E379EE7BB1F47CAC6E5934AA857784BF7AE517AB5",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/041_payment_allocations_runtime_grants.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "A4E10A20D4FF3A2E843B858075CAE139BC651276E7BCF7B6923A7E23670FA534",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/042_kyc_authoritative_verification.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "C8D8872E3C70FDE4F8A94260836F1056C24979A9DB417CD071E3C4536F439D4B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/043_global_state_service_role.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "887B3D72D3FB6992E79BE358C0ED553042284423CA529136616DC0D15D031CC0",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "database/migrations/044_accounting_integrity_reversals_reconciliation.sql",
+      "classification": "migration",
+      "tracking": "untracked",
+      "hash": "411FDCF96B1181F9E296BD1446D7EC0F00649FB603E7D196ACD3CA9E818BFC7E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "package.json",
+      "classification": "configuration",
+      "tracking": "tracked",
+      "hash": "E1AB7083B2AA8E6FC0E742F3A48D6A4FAAA05CD385D4A3C4752EBD3A523FCF90",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/e2e-postgres-launcher.ps1",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "4191DDB13DD0587721103968FA53FCBA722C382C3721A9581568F4EA2B48165E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/e2e-postgres-server.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "D9D74FBDB58B3A735C142AEA05E82D77C732BF0770018BD79D93EEAE11BCB7E4",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f14-runtime-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "9A75577446E211CBEA08EF23E31AE899407ED54C44E8F7C5A345AE7B203DD29A",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f16-runtime-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "EDD88E5085AB72D2F010CE8FDB24396D42DC4C1F4E10FE9F4658AB3513917B00",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f17-d07-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "C36261BCA7143D68D6FFDB81BE231BEA867F734C6389EDF3C0D6CFE75B027BB1",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f17a-deterministic-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "6E3BAE641219A4BF99B7C6004E80BB41C24AAB531934F9784FBAC2229B0DC0A5",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f17b-restoration-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "8E726D8655631C3FF798DE74452E70734102A86FDEC5CA0286328B22AE49915C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f17c-contention-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "FB0B5E770F941D32BE7A342609CBBD5E2B6BC0DF456813DCBE6A6E80C2E02FD5",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f18-d08-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "D8FCBC652AE75EB3B9D75BD03F2480AE174D045179A6741B6F2FD274C69DAE1F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f19-d10-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "EAEB2196FC5BEA2740D408D8DCB08CB12B1A676D7CD9446B014D509C791E01B0",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f20-d01-d02-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "61A6ACA442CE942018A175B69A751772D3F8E73AF21287FDEE988BD5BCBA497C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f22a-runtime-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "B8937669DA6031C885A5748AF3334C45A8E6339DAF14C81AB6BFECACB01626AF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f22b-runtime-security-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "D00628966B16BDFE879E742F46CF381E8520FBC7E8E9F55C3A745B2C2AA4DA1E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f25b-local-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "2E9A470CF89D2044ED4A3AB1CF0D4B5D1C77B1D20A4EBE764456BA527C20459A",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f25b-provision-local-postgres.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "2431DBA02951B791203707AA7D1532427B15A7F9340AAA358BFE4BE707DA616F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-2f9-identity-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "2587BE36D49167D8FFE51E4EEC1438A4D2B88FA623D03EA670861B8630CC1C6B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-4b-runtime-acceptance.ps1",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "20F85C82BD8444B378AD0CAC28EF6B0E20794B32F5298B5B33C51C38D0846C8F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-4b-runtime-bootstrap.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "4C1AA5AC8FCB8DD2B3F77F244EB8226D96FABA9FF9CCC88739AACC5D850A2216",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-4b-runtime-entrypoint.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "FBC817E16CD2160967613A3ACBF14E7636441F40457C46A5D268C44B02AB71C3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-evidence-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "6D3A648CF3E4D68E48F762D2AA3C9EE338CEC93AD25D5061884EC8014553A9BF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-postgres-concurrency-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "0AC2F3584A42CBC661CFEA60FBC6F564ADC60729BE643382AE250464EF3E95F0",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-postgres-security-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "A32A7658D940D6EB86AE396018728EEF8DE791C633B513C3B90AC617F5F5267E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/kyc-postgres-service-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "056C3BD92C8373DC69EFD12D57895E0B4ED0B3DFC0517C86045CF89F98A19C6B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/isolated-postgres-target.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "6589AB74DE137BE005631417DFCB3D8BE902E4C5D5C49D0398A6B4A9EF5D4CAF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-4b-application-stage.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "800ADC2E8D093FF919367F73B76D0EEC8DB00CE2713298E5058FC7BBCDFDA2B7",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-4b-core-fixture-provisioner.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "77E930938D83DA201AAD6FC450B77C21B865FCC1EBE9371753A9D633D79A4EC3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-4b-fixture-provisioner.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "54E2D5C67B15076B1923B8AF2B8E2B90D13C9FFDB87EF26210D5F533B8CE5A30",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-4b-migration-runner.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "5D8DC36D84302A57A89847B91CCE478416C0711ED7F2246989F0077A74BBEB36",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-4b-postgres-outcome-assertions.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "50B3D951F2A3C8F201FF825139C6EFBB08A556FF550F35D556164F84105FCBA2",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-4b-postgres-provisioner.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "299A0D150D2D6DDB392189CD860A65C53852E1D94F6F360CA53A7EDF0E7516A2",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-4b-runtime-runner.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "D66260C0748BBB6DE44A3B4D7C69EF9A2CBE32CA46BB1329712980E8FB03AF51",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-4b-scenario-runtime.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "F4673D34F6187AF5E15C34F3419862BE78EB3905927E8DD2ACB08653E877B301",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-4b-schema-readiness.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "3F0E0BBCCD33431AFDD01C0CABE34AAD89D0B88461CA51767AC06C83DB24D19F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-e2e-session-binding.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "2D84310E03D086EB71B21A76731EEF148A15E02F4A95FEA1D51086B06F3FC9CD",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-http-gate-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "D1E0AAD8C06B6DFA3F11F2AA31439ADBFD036B3EC6A7314BE3FAE532DC6FF9D3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/kyc-postgres-acceptance-harness.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "4AD2281B5A9ECF72D1792427D4054F56B92FDE60F90DF8B238F6771298EF4CFA",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/stage-1e-docker-classifier.ps1",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "4B76DB3EE6A1408C4F3748D6B99C00893A673123D919BD14AC1558CFB4AE3BF6",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/lib/stage-1e-journal-lock.psm1",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "20D33A66404E1104EF52CB7963BCB57FF1702FEACFA1C276FD5DC76DD346C4B2",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-check-helpers.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "733EDD503B555F070C1C057E181FB075FE4E17421C12D9415DF4FA87B39F47F4",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-check.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "9C69CEAC920A4215AF55DE46E180AE65193CBAF28DC4BD39BFC3464314FA9363",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-diff-core.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "509C0E72F9680ABBAF68128E7004B568DEA8E17BD22D796DBFB072BDC4A099A9",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-env.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "DCC5CD4B35493524D72FB9C0D1DA07D06E9DC870F8733F89E3C2FB3E35225A02",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-import-json.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "FC974DB407B89308132BB7F3390D2CA845610287917DA40219076ADBA680FF87",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-p21b-validate.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "2AC76BD69F639DDE2DF988515C7FBF1C1D6C07CA38F24075D3F5EA5711A2E267",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-p21c-validate.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "0B3EAA6FE15E4B99EB8A6C1DF99FD716194CD77DD302BEB6FADB024062DF21B8",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-readonly-baseline-inspector.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "FD06D1B2B602BD230B4423DEC1092269A302C96E1FE0B460D96CC51F00294DAE",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-reconcile-entitlements.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "CCFDDB0D37D759999F6D31DB77388C3C43DE1AC561E1623C7DC1F3B05F717B26",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-report-summary.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "5BDB1112D53EB45F6C46D6EB613C422AA4A4BDCDBE5CE13FF7DA71D1DCBAD499",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-security-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "1808658AD84D3A026B3F172490CDF5179B0874A4F156ED44863848AC46C8CFEB",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-security-harness.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "8A2121388C1BD3B68E045101E96891F72D1CB829D8519D9FC2DD60709C8C9CC6",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-sync-core.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "42F208DFAE854E6895E571D739079DAFDFE3603FCFE657A425EC7C0AB1C0BE7F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-verify-core.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "E484431F0F859CF95EB0AEAF9BABAD971938EC341FE0197B0016E86222D53613",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-verify-entitlements.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "32DC4DC6596214D1ACABB5D6CFB8FBC4E2C766BA2120E5EFD04489282C5B62D9",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-verify-reports.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "063E7AAAD626AB2C8A27084ECAF90C0D2A9815FA24B9DD175083EEEDDCEBD3EA",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/postgres-verify-state.mjs",
+      "classification": "acceptance-script",
+      "tracking": "tracked",
+      "hash": "9C24B356B3A3826BEDE5D293D2DE85FDE9EDE1AEFB917B6F399B8CE2E3D38A68",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/session-acceptance-safety.ps1",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "B5E09FC069E13BF3E05E84A113293F3FE66FB208AD7AF1474A066D149BC1B86F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/session-expire-harness.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "1ADD29D7B6F44395DA7512ED67B2AD64CB3A6604EB28C22399146892FAE01180",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/session-http-acceptance.ps1",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "C31E574B94039461949579EB4DC5050456AFF47CDA3D7F6A930DF5645371628C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-accounting-acceptance.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "63E283F298E6DAEFC16FD74B9C930731EA34ACA54E373038CF9CECB081C23970",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-accounting-acceptance.ps1",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "FF312358F97139553E3D61CA80EA70DBFEF1FEEAAF17E71DFB930C705B8A2498",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-accounting-bindings.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "2D501D62AE1C97DCF5866B3C8788EBE592170C0503BF70A4F99213A2C862BC30",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-accounting-bootstrap.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "E29BF25B1B14ECAF61972E8E32E9F02B0A021B270146A900FDBE94CA75C770FF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-accounting-contract.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "4B3EDE3C6A98BE6EA160C7DCA1A031C0F20D1ADFF7D0B239393048BD8CCCD2A3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-accounting-handlers.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "29E42AC649F091763B473E1727AF80E1C52D30A0090CABA0C36BF187FA2DB269",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-accounting-runner.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "06A4614212004BC22AB4A4370ECBB3E0FFCC7A9D03BD59E2F4F616A0600E2C83",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-accounting-runtime-entrypoint.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "B9A675C99D0F19AF7A70A982EF0F7F24A96202A35CD95FEE05EB88ABEE334016",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-accounting-verification.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "D3B36F86434EF438591929F8B7B20B9D29B0F70F8B1C9E71FDD5D3981B653E70",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-evidence-validator.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "DFBEC89D77B51741AE8B21BD9C5FA74273B9B733443371BD054803E0FA078F4C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-journal-integrity.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "230DE940EA68A077FFC34EF12BA79996F8BD54833CDFD72D73B516008065CF55",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-recovery.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "9A00BE1CC089AF76817EE2E2290AB6F0644A566B6E53ECAA60F9CCB109D3D310",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-target-attestation.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "0CEDFA7EC57EE87B3F56FEC12FE7AB3DC23E057B8BC815FA5B296B3288A62D8F",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "scripts/stage-1e-watchdog.mjs",
+      "classification": "acceptance-script",
+      "tracking": "untracked",
+      "hash": "91E4AE4C5767ED6E36E161F051272FD4A4F6D604079C0B547FB787F082979C87",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/accounting-authority-migration.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "A592A02371F53335F3E3C1ACDE02E9BBD7819D2E6D0CD3CADFFB6BDB8745E9AD",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/accounting-event-reconciliation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "033E253CF3DEEEFF0F9CF055ACAC63A98E3063A777E4F6D97F34399FFF13B04E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/accounting-integrity-postgres.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "10B5F321375199D2DD9165532EA4CAD11518AF9CE907B0E55A32B52493EF51BE",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/accounting-ownership-visibility.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "F550737F3154F369CA3ACE8892B71EDBD6C93C4ADE0070B75B0AE467F1A34884",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/accounting-ownership.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "ECCD0DE6A140C1DF4FA2B1DE3CF279DA9BD5EEE5BF0FF814E0D31F7D6C5AB54C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/accounting-scope-delegation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "6F2BFDF0BCAE4876932A5FAFE50537D8EB32FD2F66CDDACDBED75F2EA78FD73A",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/accounting-summary-readonly.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "FB2C40355B97F9FEE8B2E9E66D6E8FEE25D5D69CB5C5AA82F0273A351E6E894D",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/auth-signup-security.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "59313A859BBE817A8C8BD230E112D802DD1600ED97DCC06F14A49D7E1BC75D41",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/company-data-plane.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "1285F8A6DF01342F2EBCED533F6733FB17C6ABBDD818920437CD9029A61AD2A1",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/company-kyc-navigation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "EBDCB003CEE36BC3C39496999094C259711F9092E4C8CF590FE60D470B909021",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/customer-advance-accounting.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "DFD0252C2EE0A6682A5927923E54A49DCFEE56514EBE7E338FE96D227823733E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/e2e-session-fixture.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "D23AB1E5CD8E83D8B258AB9202AD17F773C587A88CCDCDFA493BD91EAE6A4034",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/expense-accounting.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "8007C2681211A0B629F40E156721E3AECE2F24CC493FB150648D1D470936AFE6",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/expense-category-ledger-browser-mapping.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "526FC29936C9B2C61409DD10C0771FBF79CD22E9EA872813BDF67F5F63CB4B17",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/financial-company-data-plane-mode.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "8FBD475ABD64D30F6AC5887C743B5368A5E475808DC8FF6A9EA0D0D4DB085773",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/general-ledger-web-exposure.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "ECD52575F0311558735705EDBF09198899550E0745DB4AAB7B1AECEA06161F20",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/global-security-audit-migration-contract.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "7E4B22EF43454B4C9D2E7B76C7529589A921F2771897BE4C2BA45B2FC33444B2",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/global-security-audit.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "09AE0C37986C6FAF20930ADD3F2F333432C36E7229CC1C1FCC64D7BE7ED94FD3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/isolated-postgres-target.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "9E1FF8F82E0B561C63959139B200B97608BC382FD4BF269653AF90280D9E1070",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-2c-schema.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "2BFC622F5283C08BB1F8B21C8E269633F90D0E5C0C751391BC67328D9A407782",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-acceptance-isolation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "91C0D94F4A71144CEF3CFA9B7CBCDD6A4EFB00F131BE2D8F465E4380A4C96EA0",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-application-stage.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "7801EEFAD239490321524A76514EFB1DB7A939A47109099B41D7395103E604BF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-cleanup-binding.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "A7BFF6278C791FB48E70668F09A756718CD0467FA64B39E6571B5CB47C356A39",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-core-fixture-provisioner.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "0BA4C5DF05B0EBC3B63155FF3ED5398FD6F6E14932021A79AFD689511EE679AC",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-failure-preservation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "38F798920E1AF1BD6A538947D304BC23FC7AA8C7BACE287C19DD185A8166E214",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-fixture-provisioner.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "8D1D32990A0EE5B4B94CAFD6D81DDFBAFDA08F9BA7E19E90E7B810E80BD55E9C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-full-chain-review.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "15E242E3F96C5E48812973C95C22D4DFCC0942D2B3077465AFB0EDCAB69BBE08",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-launcher-activation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "9F4D274736CDDF212E921D36CCF1F3B3BD1FE73315C6A4244C354DE5058E1CF0",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-launcher-defaults.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "84DA3437EF21D764348F9C2D6D127A609395FD03029A709C88CF9396DDB2A660",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-launcher.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "CB627475CD8B596CBC72451147780CBE26FB4FF0C2869F87CF79069E354BF741",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-lifecycle-integration.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "DE219D13A10AA5FE096CDF6F798203F090668893946DE2B8F867AB7B22075567",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-migration-runner.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "2F43BBC8B160C073D0621DA0C6E7FFEE0234133CE4C8207166399993182E8CDF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-partial-provision-cleanup.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "CD43222A5784E27AE123BD2715C2CEB73056E80F051916ED968DACF6833BBDF1",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-postgres-outcome-assertions.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "44993BE6E756D8FF6F8156484FB8378E3C68E1CFF6326F5A28F80B36073608B8",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-postgres-provisioner.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "A7F2D2CD76F2DE7ECB275AD752F96F3C4012638B443D95279BC45B1EF6068A96",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-r11-launcher-consolidation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "6CED819B9ADCD611557763841512311F83F372DBA4D4C5EF752ABE013FA8B927",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-readiness-identity.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "BA837BF5B0B1E05DF0AF8D7148E0C68E7E6A0F967A2B2E4E34D7259D0CC0DEDB",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-run-identity-contract.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "9110F442CB2B1049C9F425AB533C936F6C9EDA78EDD90B33D5423F1B3C521C26",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-runtime-bootstrap.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "1D5793311CCDDCA792B9778B631AC949F8ADE8140774BA82D90D5CA59600CBBE",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-runtime-entrypoint.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "856F1471320D0A16BB7C1EB33739E415BFA10545D262191645C8D891792D9C22",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-runtime-runner.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "2D2C4D80C5462DFDB6B4EB835DAEA74F19E6FF0EBF5ACD9D54D2391AD6FE1A29",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-scenario-runtime.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "A1C357AB44186EA18064FAF78B3EE8D00A75D2452ED00DE7AAE0CB69645D9B81",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-schema-readiness.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "D999A3C3226A733A01FCEA5A95A8BADF5A34BE80554B5358BB442217D3F47D7B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-4b-target-binding.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "418B80B59ADCB78DEA3DA1E9AE65B77E4901E88D5844E9128D1EE5400F0099A4",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-automation-foundation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "4ED238E1535E95832E482FD151EF798FF3E6EA7FC1C50DEA3C736FF94DBAA0F7",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-company-orchestration.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "0FFB5CFAC07720C5A2712FAE0F8265CE3E9FBCD3DC8D67ABADA9CEC6B296C44E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-concrete-runtime-binding.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "563CA86735E726BED1214337C43F5A3BFAFAFC0FD20670578EB40A2C6AC3873C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-document-authority.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "AE1828D6E5408D52659E7409AC135A531CE350BB2E422C6DBA7DCB189882EDA3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-e2e-session-binding.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "9335F0E06684B5DEC00C967A1F115C6AFE65E141CC504DC9344494DEEABB9013",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-http-application-composition.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "C1ADA96BAC2197F8EDC3E68CBAE86248D88906ED2B6A853C0072A733EF089607",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-http-gate-acceptance.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "645F68F26660A3499E6913872CE2D17683DE2D6D3D85DCFF60B0F84120771C42",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-http-gate-fixtures.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "FBC9745AC8B7FB8AC167AC008B525BDB628153581A13474EF89F76A78B3769DD",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-http-gate-runtime.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "DD64C7E3B2A2C74861740B325E9AA2E382014876DBD6B50019D7A06C9A7DD3B4",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-http-scenario-bindings.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "3C88A876BC614F72F6CF7E07C8F36F7611B3F28180F4ED18894E6D4D0E0374EB",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-lifecycle-integration.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "EEFA2F348C710DA98DE470ECCCDE1A8FCC7610579FD06CDFB13CC90B5E1494AA",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-persistence-service.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "39CB29933AFBE6715822CEE8CEF3669198474F6469330001E59941559A2657E9",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/kyc-runtime-persistence-isolation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "DCAFCD67B2E96F0C8BB1C9EC08C554D4B814FB3CF03809C654968BC9683D3CD2",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/mandatory-account-activation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "69A8E508B2D80F49B517DB319E387C6A9F715CAB4C3C7DF56A437152941D4BDC",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/manual-kyc-approval-policy.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "E78CC37C765133699B86FDA545F95A8562D6389030F7ED72891EDD74ECE1103A",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/mobile-subscription-management.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "6BCC25783222796F23E1C0437AEB43B0A693F25B5425C47E0B5D7B7616C0812A",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/online-kyc-provider-contract.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "7FA3FAE114967B9E7A0EBB0966BBAADBC810E3666075075BBDD5B02FB5912FDF",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/payment-allocation-ownership-phase2a.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "96252094B94B00F3F00B06CD5AC854758B4B9C874D563B1252436E2CC3E4BC2E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/payment-allocation-postgres-concurrency.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "746F8E6C761DE5349C98EDEBCFF665A47011A265C58A97C60CD39EE9D4C4CE17",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/payment-allocation-runtime-grants.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "E3B92C31805D50FA0D1D72B625F7747B31E8DA294DFC45258E29B0CD71ECDAC2",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/payment-allocation-schema-remediation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "ABC85D7E2BDBD1D144B679E38E66A8A1E4EE34B72FF237067BF5DB18BDB5A545",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/payment-allocation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "301CECCFD22AFE8FBD37621FDDE442B37353E2EDE32033F1743D21FF258AA291",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-accounting-event-repository.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "47A19ABA54871ADC0894286F0CC232E0EE4526B484A612317DD4CD7E0ACEBB38",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-book-identity.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "C8274A29FA7A295336E8EE23D3C2B53C21379BA90CAA71CDB89FE6D3CD68994A",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-business-settings-repository.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "D2F769F9F8C37780960F1BC01BD7362D890DB33C468BC0E8406FD2E286527264",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-check-security.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "F1AB48AE91F9A4D61591E57C0FE91EC3635966AFEE72616F32200BC87EEF55C3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-company-provisioner.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "6F587BADF563EFA2038A3BF777951BAD3F95206C06EEEE3F9AF715631BBE85B3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-document-registry.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "34C2D8B52E9DF30E6CA1F8840346B1A2AEB006826E6A6F8B5FFAA832A29DD93B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-explicit-pool-injection.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "4283D74363B8BFA57989D8F6931A87B8DA57F797423A65FB5AB92F30319F0CAE",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-identity-api-integration.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "2E4D8502BB5B453A5FBE9B146DAC2CF46EBB2A08247FC3396B2E57B60EB5CC14",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-identity-repository.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "014DE26F8215A55209147A1334E65C612B55047A8BEC80DC5543092A14CB2A16",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-payment-allocation-repository.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "7F9B5124F3BA4A15EC2A0B3C407E1C1B2947A2C3B0D475B98DAC2B14BC3DE048",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-provisioning-api-integration.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "18ED6577EB205C96DC1AD10FDF5CF41DDE46F40FDD6B7DD3F78E6B01BC3EF70E",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-readonly-baseline-inspector.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "1DF551D51914AF25AC5773735E8770E53DB9F74B1AD27DEA7487C3CB79D2FDC3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-security-harness.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "9E83CFF8EF935BD9482A9097A6E524F2D4A1A45C2B2EBC67598B766562415E38",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-session-store.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "DE8175616F87CE73F8110EC7383612A4C9050CF9A4D5E652C095A5E8C2964B70",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-shared-client-composition.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "4099A4EDBE4094C04C8CB0355D8AC98E15B3A494F0E4C4816740D0BBB9F9E4C9",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-state-architecture-contract.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "EE7ED3E41FFBC1832A83FAFA4BDB8426548DF3C80E7B2F08A80AE825CBB19FEC",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-subscription-expiry-provider-event.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "0500F520B1DB9178DBEE1D68D5F500A010731BFFC9290B4FA2682C255D25F536",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-subscription-repository.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "694934098B679AF46A934FA5F17254162346D03F073B7AC41A6365B6E46A1CDE",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/postgres-write-footprint.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "648ACF2E1EF4AB18CD75FEEFC2E0EE343A380E4EE0571BB8DB255D2D9F34124B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/progressive-profile-kyc.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "199F44D376C335BB2F3A3127EF6C4916226226A4D12005541BC4745C8F28CAE3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/provider-fee-accounting-authority.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "0C587EE12B9BD4EEC30AF199A0E37DB3EFA6AF32F84339CEEBCE7F33E0840C88",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/provider-settlement-accounting.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "F7D1B4CCD482EDF4BACC6AABE46C6CF9B51C1554DBFABAC317E28F56E8EF8E35",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-accounting-acceptance.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "A7F3CC604C5D2F244CB980B237D87731FC7F1053D75F1B1E1D2ACDB515DE33AD",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-accounting-bindings.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "73265A8C861B93A3E2FF253782DA8B2390606D30A8993FE3290E6C88E34246DC",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-accounting-bootstrap.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "37F4028211E7753C664B7E86A7B1F8AB0A3E5B2785475327AE1193145AB2C646",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-accounting-runner.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "3F22D932B645C2D69912F55FBC2A821C97AE10F283A796EC279FD8ED9CCAA329",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-attestation-gate.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "A5C9DA75212081A1D8395F69A838EC1047D58C7B65057CD5721AF5CB1DA2CCF5",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-docker-classifier.test.ps1",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "E080BC550D336DA55F564C039FDB9234EA511830CCD625C9BDF5B82D4A35F3A0",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-evidence-validator.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "8902FBAA7CFD6D0919E818FB756A0B9859841EDC3994C4A98FDB1B5D7BF56E04",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-journal-integrity.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "0F615222BC830B06B20B1D70DBB8A35A3AF4ECE9B70A147A7567922C75092275",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-process-capture.test.ps1",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "0B788D01DFDF5CA06F5B5036DADC8EC2DEF455E68CE52DBD91B61161A5AEB4B3",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-recovery.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "3AA472B7D8E31C6F69393AA502B391EE8F0136E147CF882AA4FFDAF5F22D731B",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-runtime-entrypoint-cli.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "F8C0EA485BCE1C5925A744B723DF6E4E9F857A02FB46E57B8623750C54F76A31",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-target-attestation.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "3DE52C47288241C0422CDFC44649645E6D53FC4BCFA63B1DCB9880BD85099B5C",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/stage-1e-watchdog.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "FAA6E52245D3CA77E38DF727F0337BDC4238761ABDD18D87507CE2A05EB39D97",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/subscription-migration-036-contract.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "57B17E2DBDB936988C3F17D7410BD16E02FDBCC260BE7363C50CED306B4E17F4",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/team-member-identity-authorization.test.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "09750343FAA72AACABD586A6FFA6944D695E6CF9E054B1D586EA707E1E9BC1F2",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/web-admin-kyc-review.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "06DAE69FA2099F0F2B9C9BDFC975AC898E4436149E40B2A449CEB2554BA84CAC",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/web-auth-oauth-security.test.js",
+      "classification": "acceptance-test",
+      "tracking": "tracked",
+      "hash": "CAFE92CE45EE34CBDBA6A0B1D7FAD37D229CEDDE333281100199C337402B2E6D",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    },
+    {
+      "path": "tests/web/expense-postgres-acceptance.spec.js",
+      "classification": "acceptance-test",
+      "tracking": "untracked",
+      "hash": "122E16B4B5B67DBC71AD6420BA144A368A1CA40254061D59DBEBD6BDC7FAAA55",
+      "inclusion": "include",
+      "reason": "Proposed development/acceptance baseline source"
+    }
+  ],
+  "migrations": {
+    "manifest_path": "database/migration-manifest-026-034.json",
+    "manifest_sha256": "EDCDBAD76C62D466602E107B24200A976F18D0A90D2B60DA74DFD48D9D7A0367",
+    "ordered": [
+      {
+        "order": 1,
+        "path": "database/migrations/001_postgres_foundation.sql",
+        "hash": "51BBB7ED5508FAA30E16BC1FE2EA249D142628C9AF25024B8B81E6C3CEED9B2B",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 2,
+        "path": "database/migrations/002_postgres_state_document.sql",
+        "hash": "4BBE19D017D2D4F2E8AEC4BF26D506E10A20A0A4AE790D6791C2BE04CB3E8AD2",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 3,
+        "path": "database/migrations/003_core_business_tables.sql",
+        "hash": "39AB733541333500EED3276F9AA2E018310A2898B299CC108E1D684F16D458C6",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 4,
+        "path": "database/migrations/004_preserve_duplicate_user_emails.sql",
+        "hash": "07A6B2F0FDC5051303B53ABB2D5309F0560E074CE3523D0C5315B51E3505F312",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 5,
+        "path": "database/migrations/005_business_workspace_tables.sql",
+        "hash": "8EEFAEFB89B5B1BFF32B0FE27EB2A89D81872BD29123897114CB8BEDEDB662ED",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 6,
+        "path": "database/migrations/006_business_audit_events.sql",
+        "hash": "B23AB54E1A77FDA299B5BEC0C30DB41053A657C7D93D31E49219F792DA446C52",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 7,
+        "path": "database/migrations/006_compliance_engine_foundation.sql",
+        "hash": "BDCDDF4942458B1F6CF3EF0EC3D20C55577783C8D961DC8D76C700891EAC88D6",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 8,
+        "path": "database/migrations/007_purchase_order_payables.sql",
+        "hash": "4584D8E88C8F0EDBDC7981A7E8DBF5E61B92FA59D96748C2057C9F9D7524AB68",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 9,
+        "path": "database/migrations/008_accounting_foundation.sql",
+        "hash": "1AAF96C0C995838B177C6B71692E20B53F8407E03EE061F22B2E0097A61DBEA5",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 10,
+        "path": "database/migrations/009_accounting_journals_and_books.sql",
+        "hash": "08390DBF0C31ECDD26BCE23B3FA3D371F09CB18D0250C8A33D3035AB76B80C54",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 11,
+        "path": "database/migrations/010_api_key_hash_hardening.sql",
+        "hash": "B7A0BEDA93B1133D713967948E8B9F411C25F603907F4B78B70F419E25A14DB8",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 12,
+        "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+        "hash": "B9AA8D47C9BE182149872CF3B4BD683BDDD87A2EF617C3EAA59AFCAA51C3D31C",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 13,
+        "path": "database/migrations/012_canonical_business_identity.sql",
+        "hash": "9CA9DC9AF854EC51E669606B7DF9F6B67E9F7CB485D8FD58C3557237C76643B9",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 14,
+        "path": "database/migrations/013_financial_events_accounting_posting.sql",
+        "hash": "651B605D00F27B98E5E7A94F2BED1142E05AE44052AB649B49A84C569E708F40",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 15,
+        "path": "database/migrations/014_reporting_reconciliation_indexes.sql",
+        "hash": "01A42DB3F397B646542D2F80640881EB2746189FE4020BA2363F0D9ED962E78E",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 16,
+        "path": "database/migrations/015_vendor_bills_purchase_accounting.sql",
+        "hash": "C4470B7C58CD874A3700C5CF0A298B651C870E5FB5B8362A9FEE99FF91E40FE7",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 17,
+        "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+        "hash": "9A3C9455AE57961963055A9317A23A10027F2DBC146734D126EAD21CCA4D1E40",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 18,
+        "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+        "hash": "91303042FE1952185161A2034C69B374FE19B652C3CE321EC5C1E728E394DE9E",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 19,
+        "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+        "hash": "C706FC53C19F86E7634CD24052440CF61FBE9C0CC44516E817CB7532B0143560",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 20,
+        "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+        "hash": "8AF298493441D2C53AD5A4C2E3F4398AE2D9BB483332CC2AA1C6E04CD91D2726",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 21,
+        "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+        "hash": "8F94BA17D9D677F9D04474F5B73A0BB24A2D5A4B38C9511185B3D86B68EE372B",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 22,
+        "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+        "hash": "66EC7EEC9C21987DFD3F3DD04CFECEEEAFD8343AF4E4615524076C1B128389AB",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 23,
+        "path": "database/migrations/022_production_data_integrity_rls.sql",
+        "hash": "76F32952C587B754E841CAFA3870D1288E32AF21E5CD292F286ED0F17FA804C9",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 24,
+        "path": "database/migrations/023_transactional_financial_persistence.sql",
+        "hash": "9DB8EC2DD7377E799C03D2EDD15C608F70A7887D90557548888E857B758EEF8D",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 25,
+        "path": "database/migrations/024_document_registry_foundation.sql",
+        "hash": "7C50617932E4DFFF7554C5A50E68BE2110463DA9189D1728F1760D48EEA419BA",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 26,
+        "path": "database/migrations/025_accounting_authority_alignment.sql",
+        "hash": "2741A8007AA73AE6B149C93E9D6897817CA0213C0721B7AF756C052F95318426",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 27,
+        "path": "database/migrations/026_company_provisioning.sql",
+        "hash": "FD8FF9BE518B4F9AEC30215E4589EF6BEB1E0AD19420982A4D2C06B20DE8D046",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 28,
+        "path": "database/migrations/027_company_bootstrap_authority.sql",
+        "hash": "CB852FC6D45BD7EE2010F263D9290A09B69256234BADA2DC333DC964728A93A4",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 29,
+        "path": "database/migrations/028_fix_bootstrap_provisioning_lookup.sql",
+        "hash": "A9463CD78A54671FB713DB6BF6E687581BE218D0298A25B91E8CD226407C8CFA",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 30,
+        "path": "database/migrations/029_fix_bootstrap_missing_row.sql",
+        "hash": "07CF6D539D3BC3A0611D8B6EDBC1E247D73467D836E727287266597E2E9DF642",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 31,
+        "path": "database/migrations/030_fix_bootstrap_update_ambiguity.sql",
+        "hash": "FE37804A790E733762A5E0E2AA2BA6219DA263CC26F0076C16F17FDFFAFA836E",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 32,
+        "path": "database/migrations/031_fix_bootstrap_period_conflict.sql",
+        "hash": "3C53202D6CA8DBE7BE9E1FA45911659BDA818C0302D5F045F42FE8F1F7F6C2B0",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 33,
+        "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+        "hash": "4FE905B8545C5828B206AA114261811DA46C4930454CC21FA2A2334BF9621219",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 34,
+        "path": "database/migrations/033_team_member_invitations_isolated_candidate.sql",
+        "hash": "5905CA4F62364F33279A3931F15EA46179B687CB9CB0326A74848911151A4E8C",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 35,
+        "path": "database/migrations/034_authoritative_sessions.sql",
+        "hash": "C9DC0A1B004FAF573CF6EE896637F3BFF71848723623D0B502A95D991359F81E",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 36,
+        "path": "database/migrations/035_global_security_audit.sql",
+        "hash": "86245879C01F968F1E36267CD14D241BDCEFEC2C2CBEE8ED1280B26E40BD313E",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 37,
+        "path": "database/migrations/036_razorpay_provider_events.sql",
+        "hash": "69E2B7AA22F6D6E05FDF3860DB00AB639A263400555AE9E2EC3EA4F43408E45E",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 38,
+        "path": "database/migrations/037_razorpay_provider_event_outcomes.sql",
+        "hash": "B0F72A217BC7C67FE6F45BC3262B2DE97DFC8EB5D1D20B93F5ACD1C221882C8C",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 39,
+        "path": "database/migrations/038_payment_allocations.sql",
+        "hash": "FB8640B960E7F9F56FCE6235654A5CA77B527C2366011CA8E579D7983691DFD4",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 40,
+        "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+        "hash": "7C36DE5A1AA03AE83AF99AE009293368FF437231A12D6DA09F4A896539E4A274",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 41,
+        "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+        "hash": "2A507460BBC858C8A9FB605E379EE7BB1F47CAC6E5934AA857784BF7AE517AB5",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 42,
+        "path": "database/migrations/041_payment_allocations_runtime_grants.sql",
+        "hash": "A4E10A20D4FF3A2E843B858075CAE139BC651276E7BCF7B6923A7E23670FA534",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 43,
+        "path": "database/migrations/042_kyc_authoritative_verification.sql",
+        "hash": "C8D8872E3C70FDE4F8A94260836F1056C24979A9DB417CD071E3C4536F439D4B",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 44,
+        "path": "database/migrations/043_global_state_service_role.sql",
+        "hash": "887B3D72D3FB6992E79BE358C0ED553042284423CA529136616DC0D15D031CC0",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      },
+      {
+        "order": 45,
+        "path": "database/migrations/044_accounting_integrity_reversals_reconciliation.sql",
+        "hash": "411FDCF96B1181F9E296BD1446D7EC0F00649FB603E7D196ACD3CA9E818BFC7E",
+        "manifest_membership": true,
+        "exists": true,
+        "inclusion": "include"
+      }
+    ]
+  },
+  "excluded_path_rules": [
+    ".codex/expense-release-candidate",
+    "f471",
+    "f90f",
+    "phase1-identity-review",
+    "**/.gradle*",
+    "android/.gradle-user",
+    "artifacts",
+    "plugins",
+    "*.tmp",
+    "*.png",
+    "*.zip",
+    ".env",
+    "**/*secret*",
+    "**/*credential*",
+    "**/*token*",
+    "**/*session-evidence*"
+  ],
+  "unresolved_review": [
+    "full application source outside acceptance-relevant scope",
+    "generic RLS bypass callers",
+    "candidate/primary compatibility",
+    "runtime role grants",
+    "legacy financial-store coverage",
+    "historical evidence applicability"
+  ],
+  "limitations": [
+    "Snapshot is not a backup.",
+    "Hashes represent the current working tree, not HEAD.",
+    "No database or runtime validation was performed."
+  ]
+}

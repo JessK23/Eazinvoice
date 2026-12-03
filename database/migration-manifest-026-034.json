@@ -36,7 +36,18 @@
     "031_fix_bootstrap_period_conflict.sql",
     "032_tenant_authorization_isolated_candidate.sql",
     "033_team_member_invitations_isolated_candidate.sql",
-    "034_authoritative_sessions.sql"
+    "034_authoritative_sessions.sql",
+    "035_global_security_audit.sql",
+    "036_razorpay_provider_events.sql",
+    "037_razorpay_provider_event_outcomes.sql",
+    "038_payment_allocations.sql",
+    "039_payment_allocation_company_integrity.sql",
+    "040_payment_allocation_nonnull_ownership.sql",
+    "041_payment_allocations_runtime_grants.sql",
+    "042_kyc_authoritative_verification.sql",
+    "043_global_state_service_role.sql",
+    "044_accounting_integrity_reversals_reconciliation.sql",
+    "053_startup_read_role.sql"
   ],
   "ledgerNames": {
     "032_tenant_authorization_isolated_candidate.sql": "032_tenant_authorization_capability",

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "track": "option-b-batch-a3-design-only",
+  "status": "design-only",
+  "execution": "disabled",
+  "externalDependencies": [],
+  "supplementalGates": [
+    {"id":"a3-canonical-company-catalog","artifact":"option-b-corrected-track/implementation/group-a3-gate-canonical-company-catalog-CANDIDATE-NOT-APPROVED.sql","sha256":"AACE7B63B2AAF7BF1AFFA0E1F2386E1F496119263C978D555D4FCEEBD63708E2","dependsOn":[],"authoritative":true},
+    {"id":"a3-historical-resource-preflight","artifact":"option-b-corrected-track/implementation/group-a3-gate-historical-resource-preflight-CANDIDATE-NOT-APPROVED.sql","sha256":"FCEE8F30D804E516BC7BE68ABAA1E18379253BB0D2948A3C60855C79D8F876A7","dependsOn":["a3-canonical-company-catalog"],"authoritative":true},
+    {"id":"a3-resource-column-catalog","artifact":"option-b-corrected-track/implementation/group-a3-gate-resource-column-catalog-CANDIDATE-NOT-APPROVED.sql","sha256":"B84940EA255DB791C418C07EC721DA1644D93F375C720C418C2EDC89DC899A6C","dependsOn":["a3-01-resource-ownership"],"authoritative":true},
+    {"id":"a3-pre-uniqueness-audit","artifact":"option-b-corrected-track/implementation/group-a3-gate-pre-uniqueness-audit-CANDIDATE-NOT-APPROVED.sql","sha256":"26719136F66AFB6116BC2355CF211FAE35169C448027DFDA6B2C0EE02C3B9231","dependsOn":["a3-resource-column-catalog"],"authoritative":true},
+    {"id":"a3-unique-target-catalog","artifact":"option-b-corrected-track/implementation/group-a3-gate-unique-target-catalog-CANDIDATE-NOT-APPROVED.sql","sha256":"BE28E80558727B9C3E0D1F49638C24DEFE4A3B6F83D5A5FD25ADFC974CDC9061","dependsOn":["a3-02-composite-unique"],"authoritative":true}
+  ],
+  "units": [
+    {"id":"a3-01-resource-ownership","artifact":"option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql","sha256":"277C6212A8C8D7C92E5C1DC429E93ACC3728A7F3CBEC41696FE2E3A7E547E5A5","dependsOn":["a3-historical-resource-preflight"],"authoritative":true},
+    {"id":"a3-02-composite-unique","artifact":"option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql","sha256":"6D07B97E9A27F5DEDC837088677AD34B5BFC21DC707E875AAA4EB11497520A2D","dependsOn":["a3-01-resource-ownership","a3-resource-column-catalog","a3-pre-uniqueness-audit"],"authoritative":true},
+    {"id":"a3-03-relationships","artifact":"option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql","sha256":"6CDFAE0DCCBA94AAB134E2C0B5D5D29D0F0CFFAB8FB412BCEFC8B3B1AF4B7711","dependsOn":["a3-02-composite-unique","a3-unique-target-catalog"],"authoritative":true},
+    {"id":"a3-04-audit","artifact":"option-b-corrected-track/implementation/group-a3-04-historical-financial-integrity-audit-CANDIDATE-NOT-APPROVED.sql","sha256":"CC5E0EE5F6BEDD87E925790AC227B603FD0CCD4507D60B25F497CC5C18ABAAA3","dependsOn":["a3-03-relationships"],"authoritative":true},
+    {"id":"a3-05-dependencies","artifact":"option-b-corrected-track/implementation/group-a3-05-restrictive-dependency-reconciliation-CANDIDATE-NOT-APPROVED.sql","sha256":"49935BA6660B583C73CC5E5CEF82281FE84A4E1F79760A5E15D1E2CEBA34BA97","dependsOn":["a3-04-audit"],"authoritative":true},
+    {"id":"a3-06-validation","artifact":"option-b-corrected-track/implementation/group-a3-06-constraint-validation-CANDIDATE-NOT-APPROVED.sql","sha256":"05D87843F91681C5F33776687A3EF3316BFF50827FCDB1CD1FD99FA2AD904D62","dependsOn":["a3-05-dependencies"],"authoritative":true},
+    {"id":"a3-07-ownership","artifact":"option-b-corrected-track/implementation/group-a3-07-mandatory-ownership-CANDIDATE-NOT-APPROVED.sql","sha256":"A6868BC4C15200D10C8DCBDE2F9F4299DE21E6ACDAA2523B12F9E4C6E3E046CC","dependsOn":["a3-06-validation"],"authoritative":true},
+    {"id":"a3-08-immutability","artifact":"option-b-corrected-track/implementation/group-a3-08-ownership-immutability-CANDIDATE-NOT-APPROVED.sql","sha256":"CD7A62B00F5B73C465EE605A7AEDBE514BA97D559594138DB888B8713C55D3D8","dependsOn":["a3-07-ownership"],"authoritative":true}
+  ]
+}
+
+
+

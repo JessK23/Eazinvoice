@@ -292,7 +292,7 @@ async function pruneNormalizedFinancialTables(client) {
   }
 }
 
-async function saveStateToPostgresWithinTransaction(client, state, options = {}) {
+export async function saveStateToPostgresWithinTransaction(client, state, options = {}) {
   const normalized = normalizeStateDocument(state);
   const metadata = {
     source: options.source || "unknown",
@@ -376,18 +376,61 @@ export async function saveStateToPostgres(state, options = {}) {
       );
       return saveStateToPostgresWithinTransaction(client, state, options);
     },
-    { rlsBypass: true },
+    { environment: process.env.NODE_ENV, operation: options.operation, pool: options.pool, writeCeilingGuard: options.writeCeilingGuard, writeCeilingGuardFactory: options.writeCeilingGuardFactory },
   );
 }
 
-async function loadStateWithClient(client, { lock = false } = {}) {
+export async function loadStateWithClient(client, { lock = false } = {}) {
+  async function hydrateLedgerAccounts(state) {
+    const ledgerRows = await client.query(
+      `select id,
+              owner_user_id as "ownerUserId",
+              company_id as "companyId",
+              business_id as "businessId",
+              account_code as "accountCode",
+              account_name as "accountName",
+              account_type as "accountType",
+              normal_balance as "normalBalance",
+              system_account as "systemAccount",
+              status,
+              account_role as "accountRole",
+              balance_sheet_category as "balanceSheetCategory",
+              record,
+              created_at as "createdAt",
+              updated_at as "updatedAt"
+       from eazinvoice_ledger_accounts
+       where status <> 'deleted'
+       order by account_code, id`,
+    );
+    state.ledgerAccounts = ledgerRows.rows.map((row) => ({
+      ...row,
+      ...(row.record && typeof row.record === "object" ? row.record : {}),
+      id: row.id,
+      ownerUserId: row.ownerUserId,
+      companyId: row.companyId,
+      businessId: row.businessId,
+      accountCode: row.accountCode,
+      accountName: row.accountName,
+      accountType: row.accountType,
+      normalBalance: row.normalBalance,
+      systemAccount: Boolean(row.systemAccount),
+      status: row.status || "active",
+      accountRole: row.accountRole,
+      balanceSheetCategory: row.balanceSheetCategory,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
+    }));
+    return state;
+  }
+
     const document = await client.query(
       `select state, version from eazinvoice_state_documents where state_key = $1${lock ? " for update" : ""}`,
       [STATE_KEY],
     );
     if (document.rows[0]?.state) {
+      const state = normalizeStateDocument(document.rows[0].state);
       return {
-        state: normalizeStateDocument(document.rows[0].state),
+        state: await hydrateLedgerAccounts(state),
         version: Number(document.rows[0].version || 1),
       };
     }
@@ -404,11 +447,20 @@ async function loadStateWithClient(client, { lock = false } = {}) {
       state[row.record_type].push(row.record);
     });
     state.counters = deriveCounters(state);
-    return { state: normalizeStateDocument(state), version: null };
+    return { state: await hydrateLedgerAccounts(normalizeStateDocument(state)), version: null };
 }
 
-export async function loadAuthoritativeStateFromPostgres() {
-  return withPostgresTransaction(async (client) => loadStateWithClient(client), { rlsBypass: true });
+export async function loadAuthoritativeStateFromPostgres(options = {}) {
+  return withPostgresTransaction(async (client) => {
+    const document = await client.query(
+      "select state, version from eazinvoice_state_documents where state_key = $1",
+      [STATE_KEY],
+    );
+    return {
+      state: normalizeStateDocument(document.rows[0]?.state || {}),
+      version: document.rows[0]?.version == null ? null : Number(document.rows[0].version),
+    };
+  }, { pool: options.pool });
 }
 
 export async function loadStateFromPostgres() {
@@ -432,9 +484,10 @@ export async function withAuthoritativeStateMutation(mutation, options = {}) {
       source: options.source || "runtime-postgres-authoritative-mutation",
       sourcePath: "postgres",
       ...(loaded.version === null ? {} : { expectedVersion: loaded.version }),
+      operation: options.operation,
     });
     return { ...outcome, state: nextState, version: metadata.version };
-  }, { rlsBypass: true });
+  }, { environment: process.env.NODE_ENV, operation: options.operation, pool: options.pool, writeCeilingGuard: options.writeCeilingGuard, writeCeilingGuardFactory: options.writeCeilingGuardFactory });
 }
 
 export async function describePostgresState() {
@@ -453,5 +506,5 @@ export async function describePostgresState() {
       stateDocument: document.rows[0] || null,
       recordCounts: counts.rows,
     };
-  }, { rlsBypass: true });
+  }, {});
 }

@@ -1,0 +1,2086 @@
+{
+  "contract_version": "1.0-review-expanded",
+  "status": "PARTIAL_OFFLINE_EXPANDED_NOT_APPROVED",
+  "source_release": {
+    "tag": "REL_17_11",
+    "commit": "083ac033419f690758508e08c1736089384bbee8"
+  },
+  "present_relationships": [
+    {
+      "constraint_name": "eazinvoice_journal_lines_journal_id_fkey",
+      "schema": "public",
+      "child_relation": "eazinvoice_journal_lines",
+      "parent_relation": "eazinvoice_journal_entries",
+      "child_attributes": [
+        "journal_id"
+      ],
+      "parent_attributes": [
+        "id"
+      ],
+      "child_attribute_types": [
+        "text"
+      ],
+      "parent_attribute_types": [
+        "text"
+      ],
+      "child_attribute_nullability": [
+        false
+      ],
+      "parent_attribute_nullability": [
+        false
+      ],
+      "supporting_index_name": "eazinvoice_journal_entries_pkey",
+      "supporting_index_contract": {
+        "key_attributes": [
+          "id"
+        ],
+        "access_method": "btree",
+        "unique": true,
+        "valid": true,
+        "ready": true,
+        "immediate": true,
+        "operator_classes": [
+          "pg_catalog.text_ops"
+        ],
+        "collations": [
+          "attribute declared default collation; resolve independently"
+        ],
+        "index_options": [
+          0
+        ],
+        "predicate": null,
+        "expressions": null,
+        "nulls_not_distinct": false
+      },
+      "match_type": "S",
+      "update_action": "NO ACTION",
+      "delete_action": "CASCADE",
+      "deferrable": false,
+      "initially_deferred": false,
+      "validation_state": "VALID",
+      "conpfeqop": [
+        98
+      ],
+      "conppeqop": [
+        98
+      ],
+      "conffeqop": [
+        98
+      ],
+      "outgoing_dependencies": [
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_lines",
+          "refobjsubid": "attnum:public.eazinvoice_journal_lines.journal_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_entries",
+          "refobjsubid": "attnum:public.eazinvoice_journal_entries.id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "index:public.eazinvoice_journal_entries_pkey",
+          "refobjsubid": 0,
+          "deptype": "n"
+        }
+      ],
+      "trigger_roles": [
+        {
+          "role": "insert_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey:insert_check",
+          "function": "RI_FKey_check_ins",
+          "namespace": "pg_catalog",
+          "event_mask": 5,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_lines",
+          "opposite_relation": "public.eazinvoice_journal_entries",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "index_association": "index:public.eazinvoice_journal_entries_pkey",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey:update_check",
+          "function": "RI_FKey_check_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_lines",
+          "opposite_relation": "public.eazinvoice_journal_entries",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "index_association": "index:public.eazinvoice_journal_entries_pkey",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey:update_action",
+          "function": "RI_FKey_noaction_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_entries",
+          "opposite_relation": "public.eazinvoice_journal_lines",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "index_association": "index:public.eazinvoice_journal_entries_pkey",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "delete_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey:delete_action",
+          "function": "RI_FKey_cascade_del",
+          "namespace": "pg_catalog",
+          "event_mask": 9,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_entries",
+          "opposite_relation": "public.eazinvoice_journal_lines",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "index_association": "index:public.eazinvoice_journal_entries_pkey",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        }
+      ],
+      "incoming_dependencies": [
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey:insert_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey:update_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey:update_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey:delete_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_journal_id_fkey",
+          "refobjsubid": 0,
+          "deptype": "i"
+        }
+      ],
+      "source_evidence": [
+        "database/migrations/009_accounting_journals_and_books.sql:3-6",
+        "database/migrations/008_accounting_foundation.sql:3-85",
+        "database/migrations/013_financial_events_accounting_posting.sql:3-38",
+        "database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql:4-4",
+        "database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql:16-21",
+        "database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql:13-20",
+        "docs/research/postgresql-rel-17-11/src/backend/catalog/pg_constraint.c:245-361",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/tablecmds.c:12353-12540",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/trigger.c:1051-1062"
+      ],
+      "unresolved_requirements": [
+        "Confirm complete historical migration chain and stage-specific nullability/collation; historical implicit index name is predicted, not observed."
+      ],
+      "live_verification_required": [
+        "Resolve symbolic OIDs and attnums independently; verify exact catalog state and multiplicity."
+      ]
+    },
+    {
+      "constraint_name": "eazinvoice_journal_lines_account_id_fkey",
+      "schema": "public",
+      "child_relation": "eazinvoice_journal_lines",
+      "parent_relation": "eazinvoice_ledger_accounts",
+      "child_attributes": [
+        "account_id"
+      ],
+      "parent_attributes": [
+        "id"
+      ],
+      "child_attribute_types": [
+        "text"
+      ],
+      "parent_attribute_types": [
+        "text"
+      ],
+      "child_attribute_nullability": [
+        false
+      ],
+      "parent_attribute_nullability": [
+        false
+      ],
+      "supporting_index_name": "eazinvoice_ledger_accounts_pkey",
+      "supporting_index_contract": {
+        "key_attributes": [
+          "id"
+        ],
+        "access_method": "btree",
+        "unique": true,
+        "valid": true,
+        "ready": true,
+        "immediate": true,
+        "operator_classes": [
+          "pg_catalog.text_ops"
+        ],
+        "collations": [
+          "attribute declared default collation; resolve independently"
+        ],
+        "index_options": [
+          0
+        ],
+        "predicate": null,
+        "expressions": null,
+        "nulls_not_distinct": false
+      },
+      "match_type": "S",
+      "update_action": "NO ACTION",
+      "delete_action": "NO ACTION",
+      "deferrable": false,
+      "initially_deferred": false,
+      "validation_state": "VALID",
+      "conpfeqop": [
+        98
+      ],
+      "conppeqop": [
+        98
+      ],
+      "conffeqop": [
+        98
+      ],
+      "outgoing_dependencies": [
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_lines",
+          "refobjsubid": "attnum:public.eazinvoice_journal_lines.account_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_accounts",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_accounts.id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "index:public.eazinvoice_ledger_accounts_pkey",
+          "refobjsubid": 0,
+          "deptype": "n"
+        }
+      ],
+      "trigger_roles": [
+        {
+          "role": "insert_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey:insert_check",
+          "function": "RI_FKey_check_ins",
+          "namespace": "pg_catalog",
+          "event_mask": 5,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_lines",
+          "opposite_relation": "public.eazinvoice_ledger_accounts",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "index_association": "index:public.eazinvoice_ledger_accounts_pkey",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey:update_check",
+          "function": "RI_FKey_check_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_lines",
+          "opposite_relation": "public.eazinvoice_ledger_accounts",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "index_association": "index:public.eazinvoice_ledger_accounts_pkey",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey:update_action",
+          "function": "RI_FKey_noaction_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_accounts",
+          "opposite_relation": "public.eazinvoice_journal_lines",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "index_association": "index:public.eazinvoice_ledger_accounts_pkey",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "delete_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey:delete_action",
+          "function": "RI_FKey_noaction_del",
+          "namespace": "pg_catalog",
+          "event_mask": 9,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_accounts",
+          "opposite_relation": "public.eazinvoice_journal_lines",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "index_association": "index:public.eazinvoice_ledger_accounts_pkey",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        }
+      ],
+      "incoming_dependencies": [
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey:insert_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey:update_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey:update_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey:delete_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:eazinvoice_journal_lines_account_id_fkey",
+          "refobjsubid": 0,
+          "deptype": "i"
+        }
+      ],
+      "source_evidence": [
+        "database/migrations/009_accounting_journals_and_books.sql:3-6",
+        "database/migrations/008_accounting_foundation.sql:3-85",
+        "database/migrations/013_financial_events_accounting_posting.sql:3-38",
+        "database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql:4-4",
+        "database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql:16-21",
+        "database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql:13-20",
+        "docs/research/postgresql-rel-17-11/src/backend/catalog/pg_constraint.c:245-361",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/tablecmds.c:12353-12540",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/trigger.c:1051-1062"
+      ],
+      "unresolved_requirements": [
+        "Confirm complete historical migration chain and stage-specific nullability/collation; historical implicit index name is predicted, not observed."
+      ],
+      "live_verification_required": [
+        "Resolve symbolic OIDs and attnums independently; verify exact catalog state and multiplicity."
+      ]
+    },
+    {
+      "constraint_name": "a3_ledger_entry_transaction_company_fk",
+      "schema": "public",
+      "child_relation": "eazinvoice_ledger_entries",
+      "parent_relation": "eazinvoice_ledger_transactions",
+      "child_attributes": [
+        "company_id",
+        "transaction_id"
+      ],
+      "parent_attributes": [
+        "company_id",
+        "id"
+      ],
+      "child_attribute_types": [
+        "text",
+        "text"
+      ],
+      "parent_attribute_types": [
+        "text",
+        "text"
+      ],
+      "child_attribute_nullability": [
+        true,
+        false
+      ],
+      "parent_attribute_nullability": [
+        true,
+        false
+      ],
+      "supporting_index_name": "a3_ledger_transactions_company_id_uq",
+      "supporting_index_contract": {
+        "key_attributes": [
+          "company_id",
+          "id"
+        ],
+        "access_method": "btree",
+        "unique": true,
+        "valid": true,
+        "ready": true,
+        "immediate": true,
+        "operator_classes": [
+          "pg_catalog.text_ops",
+          "pg_catalog.text_ops"
+        ],
+        "collations": [
+          "attribute declared default collation; resolve independently",
+          "attribute declared default collation; resolve independently"
+        ],
+        "index_options": [
+          0,
+          0
+        ],
+        "predicate": null,
+        "expressions": null,
+        "nulls_not_distinct": false
+      },
+      "match_type": "S",
+      "update_action": "NO ACTION",
+      "delete_action": "NO ACTION",
+      "deferrable": false,
+      "initially_deferred": false,
+      "validation_state": "NOT VALID",
+      "conpfeqop": [
+        98,
+        98
+      ],
+      "conppeqop": [
+        98,
+        98
+      ],
+      "conffeqop": [
+        98,
+        98
+      ],
+      "outgoing_dependencies": [
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_entries",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_entries.company_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_entries",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_entries.transaction_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_transactions",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_transactions.company_id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_transactions",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_transactions.id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "index:public.a3_ledger_transactions_company_id_uq",
+          "refobjsubid": 0,
+          "deptype": "n"
+        }
+      ],
+      "trigger_roles": [
+        {
+          "role": "insert_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk:insert_check",
+          "function": "RI_FKey_check_ins",
+          "namespace": "pg_catalog",
+          "event_mask": 5,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_entries",
+          "opposite_relation": "public.eazinvoice_ledger_transactions",
+          "constraint_association": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "index_association": "index:public.a3_ledger_transactions_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk:update_check",
+          "function": "RI_FKey_check_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_entries",
+          "opposite_relation": "public.eazinvoice_ledger_transactions",
+          "constraint_association": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "index_association": "index:public.a3_ledger_transactions_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk:update_action",
+          "function": "RI_FKey_noaction_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_transactions",
+          "opposite_relation": "public.eazinvoice_ledger_entries",
+          "constraint_association": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "index_association": "index:public.a3_ledger_transactions_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "delete_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk:delete_action",
+          "function": "RI_FKey_noaction_del",
+          "namespace": "pg_catalog",
+          "event_mask": 9,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_transactions",
+          "opposite_relation": "public.eazinvoice_ledger_entries",
+          "constraint_association": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "index_association": "index:public.a3_ledger_transactions_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        }
+      ],
+      "incoming_dependencies": [
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk:insert_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk:update_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk:update_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk:delete_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_transaction_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        }
+      ],
+      "source_evidence": [
+        "database/migrations/009_accounting_journals_and_books.sql:3-6",
+        "database/migrations/008_accounting_foundation.sql:3-85",
+        "database/migrations/013_financial_events_accounting_posting.sql:3-38",
+        "database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql:4-4",
+        "database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql:16-21",
+        "database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql:13-20",
+        "docs/research/postgresql-rel-17-11/src/backend/catalog/pg_constraint.c:245-361",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/tablecmds.c:12353-12540",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/trigger.c:1051-1062"
+      ],
+      "unresolved_requirements": [
+        "Confirm complete historical migration chain and stage-specific nullability/collation; historical implicit index name is predicted, not observed."
+      ],
+      "live_verification_required": [
+        "Resolve symbolic OIDs and attnums independently; verify exact catalog state and multiplicity."
+      ]
+    },
+    {
+      "constraint_name": "a3_ledger_entry_account_company_fk",
+      "schema": "public",
+      "child_relation": "eazinvoice_ledger_entries",
+      "parent_relation": "eazinvoice_ledger_accounts",
+      "child_attributes": [
+        "company_id",
+        "account_id"
+      ],
+      "parent_attributes": [
+        "company_id",
+        "id"
+      ],
+      "child_attribute_types": [
+        "text",
+        "text"
+      ],
+      "parent_attribute_types": [
+        "text",
+        "text"
+      ],
+      "child_attribute_nullability": [
+        true,
+        false
+      ],
+      "parent_attribute_nullability": [
+        true,
+        false
+      ],
+      "supporting_index_name": "a3_ledger_accounts_company_id_uq",
+      "supporting_index_contract": {
+        "key_attributes": [
+          "company_id",
+          "id"
+        ],
+        "access_method": "btree",
+        "unique": true,
+        "valid": true,
+        "ready": true,
+        "immediate": true,
+        "operator_classes": [
+          "pg_catalog.text_ops",
+          "pg_catalog.text_ops"
+        ],
+        "collations": [
+          "attribute declared default collation; resolve independently",
+          "attribute declared default collation; resolve independently"
+        ],
+        "index_options": [
+          0,
+          0
+        ],
+        "predicate": null,
+        "expressions": null,
+        "nulls_not_distinct": false
+      },
+      "match_type": "S",
+      "update_action": "NO ACTION",
+      "delete_action": "NO ACTION",
+      "deferrable": false,
+      "initially_deferred": false,
+      "validation_state": "NOT VALID",
+      "conpfeqop": [
+        98,
+        98
+      ],
+      "conppeqop": [
+        98,
+        98
+      ],
+      "conffeqop": [
+        98,
+        98
+      ],
+      "outgoing_dependencies": [
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_entries",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_entries.company_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_entries",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_entries.account_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_accounts",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_accounts.company_id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_accounts",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_accounts.id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "index:public.a3_ledger_accounts_company_id_uq",
+          "refobjsubid": 0,
+          "deptype": "n"
+        }
+      ],
+      "trigger_roles": [
+        {
+          "role": "insert_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk:insert_check",
+          "function": "RI_FKey_check_ins",
+          "namespace": "pg_catalog",
+          "event_mask": 5,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_entries",
+          "opposite_relation": "public.eazinvoice_ledger_accounts",
+          "constraint_association": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "index_association": "index:public.a3_ledger_accounts_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk:update_check",
+          "function": "RI_FKey_check_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_entries",
+          "opposite_relation": "public.eazinvoice_ledger_accounts",
+          "constraint_association": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "index_association": "index:public.a3_ledger_accounts_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk:update_action",
+          "function": "RI_FKey_noaction_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_accounts",
+          "opposite_relation": "public.eazinvoice_ledger_entries",
+          "constraint_association": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "index_association": "index:public.a3_ledger_accounts_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "delete_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk:delete_action",
+          "function": "RI_FKey_noaction_del",
+          "namespace": "pg_catalog",
+          "event_mask": 9,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_accounts",
+          "opposite_relation": "public.eazinvoice_ledger_entries",
+          "constraint_association": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "index_association": "index:public.a3_ledger_accounts_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        }
+      ],
+      "incoming_dependencies": [
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk:insert_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk:update_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk:update_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk:delete_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_ledger_entries:a3_ledger_entry_account_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        }
+      ],
+      "source_evidence": [
+        "database/migrations/009_accounting_journals_and_books.sql:3-6",
+        "database/migrations/008_accounting_foundation.sql:3-85",
+        "database/migrations/013_financial_events_accounting_posting.sql:3-38",
+        "database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql:4-4",
+        "database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql:16-21",
+        "database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql:13-20",
+        "docs/research/postgresql-rel-17-11/src/backend/catalog/pg_constraint.c:245-361",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/tablecmds.c:12353-12540",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/trigger.c:1051-1062"
+      ],
+      "unresolved_requirements": [
+        "Confirm complete historical migration chain and stage-specific nullability/collation; historical implicit index name is predicted, not observed."
+      ],
+      "live_verification_required": [
+        "Resolve symbolic OIDs and attnums independently; verify exact catalog state and multiplicity."
+      ]
+    },
+    {
+      "constraint_name": "a3_journal_line_entry_company_fk",
+      "schema": "public",
+      "child_relation": "eazinvoice_journal_lines",
+      "parent_relation": "eazinvoice_journal_entries",
+      "child_attributes": [
+        "company_id",
+        "journal_id"
+      ],
+      "parent_attributes": [
+        "company_id",
+        "id"
+      ],
+      "child_attribute_types": [
+        "text",
+        "text"
+      ],
+      "parent_attribute_types": [
+        "text",
+        "text"
+      ],
+      "child_attribute_nullability": [
+        true,
+        false
+      ],
+      "parent_attribute_nullability": [
+        true,
+        false
+      ],
+      "supporting_index_name": "a3_journal_entries_company_id_uq",
+      "supporting_index_contract": {
+        "key_attributes": [
+          "company_id",
+          "id"
+        ],
+        "access_method": "btree",
+        "unique": true,
+        "valid": true,
+        "ready": true,
+        "immediate": true,
+        "operator_classes": [
+          "pg_catalog.text_ops",
+          "pg_catalog.text_ops"
+        ],
+        "collations": [
+          "attribute declared default collation; resolve independently",
+          "attribute declared default collation; resolve independently"
+        ],
+        "index_options": [
+          0,
+          0
+        ],
+        "predicate": null,
+        "expressions": null,
+        "nulls_not_distinct": false
+      },
+      "match_type": "S",
+      "update_action": "NO ACTION",
+      "delete_action": "NO ACTION",
+      "deferrable": false,
+      "initially_deferred": false,
+      "validation_state": "NOT VALID",
+      "conpfeqop": [
+        98,
+        98
+      ],
+      "conppeqop": [
+        98,
+        98
+      ],
+      "conffeqop": [
+        98,
+        98
+      ],
+      "outgoing_dependencies": [
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_lines",
+          "refobjsubid": "attnum:public.eazinvoice_journal_lines.company_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_lines",
+          "refobjsubid": "attnum:public.eazinvoice_journal_lines.journal_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_entries",
+          "refobjsubid": "attnum:public.eazinvoice_journal_entries.company_id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_entries",
+          "refobjsubid": "attnum:public.eazinvoice_journal_entries.id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "index:public.a3_journal_entries_company_id_uq",
+          "refobjsubid": 0,
+          "deptype": "n"
+        }
+      ],
+      "trigger_roles": [
+        {
+          "role": "insert_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk:insert_check",
+          "function": "RI_FKey_check_ins",
+          "namespace": "pg_catalog",
+          "event_mask": 5,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_lines",
+          "opposite_relation": "public.eazinvoice_journal_entries",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "index_association": "index:public.a3_journal_entries_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk:update_check",
+          "function": "RI_FKey_check_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_lines",
+          "opposite_relation": "public.eazinvoice_journal_entries",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "index_association": "index:public.a3_journal_entries_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk:update_action",
+          "function": "RI_FKey_noaction_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_entries",
+          "opposite_relation": "public.eazinvoice_journal_lines",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "index_association": "index:public.a3_journal_entries_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "delete_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk:delete_action",
+          "function": "RI_FKey_noaction_del",
+          "namespace": "pg_catalog",
+          "event_mask": 9,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_entries",
+          "opposite_relation": "public.eazinvoice_journal_lines",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "index_association": "index:public.a3_journal_entries_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        }
+      ],
+      "incoming_dependencies": [
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk:insert_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk:update_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk:update_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk:delete_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_entry_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        }
+      ],
+      "source_evidence": [
+        "database/migrations/009_accounting_journals_and_books.sql:3-6",
+        "database/migrations/008_accounting_foundation.sql:3-85",
+        "database/migrations/013_financial_events_accounting_posting.sql:3-38",
+        "database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql:4-4",
+        "database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql:16-21",
+        "database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql:13-20",
+        "docs/research/postgresql-rel-17-11/src/backend/catalog/pg_constraint.c:245-361",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/tablecmds.c:12353-12540",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/trigger.c:1051-1062"
+      ],
+      "unresolved_requirements": [
+        "Confirm complete historical migration chain and stage-specific nullability/collation; historical implicit index name is predicted, not observed."
+      ],
+      "live_verification_required": [
+        "Resolve symbolic OIDs and attnums independently; verify exact catalog state and multiplicity."
+      ]
+    },
+    {
+      "constraint_name": "a3_journal_line_account_company_fk",
+      "schema": "public",
+      "child_relation": "eazinvoice_journal_lines",
+      "parent_relation": "eazinvoice_ledger_accounts",
+      "child_attributes": [
+        "company_id",
+        "account_id"
+      ],
+      "parent_attributes": [
+        "company_id",
+        "id"
+      ],
+      "child_attribute_types": [
+        "text",
+        "text"
+      ],
+      "parent_attribute_types": [
+        "text",
+        "text"
+      ],
+      "child_attribute_nullability": [
+        true,
+        false
+      ],
+      "parent_attribute_nullability": [
+        true,
+        false
+      ],
+      "supporting_index_name": "a3_ledger_accounts_company_id_uq",
+      "supporting_index_contract": {
+        "key_attributes": [
+          "company_id",
+          "id"
+        ],
+        "access_method": "btree",
+        "unique": true,
+        "valid": true,
+        "ready": true,
+        "immediate": true,
+        "operator_classes": [
+          "pg_catalog.text_ops",
+          "pg_catalog.text_ops"
+        ],
+        "collations": [
+          "attribute declared default collation; resolve independently",
+          "attribute declared default collation; resolve independently"
+        ],
+        "index_options": [
+          0,
+          0
+        ],
+        "predicate": null,
+        "expressions": null,
+        "nulls_not_distinct": false
+      },
+      "match_type": "S",
+      "update_action": "NO ACTION",
+      "delete_action": "NO ACTION",
+      "deferrable": false,
+      "initially_deferred": false,
+      "validation_state": "NOT VALID",
+      "conpfeqop": [
+        98,
+        98
+      ],
+      "conppeqop": [
+        98,
+        98
+      ],
+      "conffeqop": [
+        98,
+        98
+      ],
+      "outgoing_dependencies": [
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_lines",
+          "refobjsubid": "attnum:public.eazinvoice_journal_lines.company_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_lines",
+          "refobjsubid": "attnum:public.eazinvoice_journal_lines.account_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_accounts",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_accounts.company_id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_ledger_accounts",
+          "refobjsubid": "attnum:public.eazinvoice_ledger_accounts.id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "index:public.a3_ledger_accounts_company_id_uq",
+          "refobjsubid": 0,
+          "deptype": "n"
+        }
+      ],
+      "trigger_roles": [
+        {
+          "role": "insert_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk:insert_check",
+          "function": "RI_FKey_check_ins",
+          "namespace": "pg_catalog",
+          "event_mask": 5,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_lines",
+          "opposite_relation": "public.eazinvoice_ledger_accounts",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "index_association": "index:public.a3_ledger_accounts_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk:update_check",
+          "function": "RI_FKey_check_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_lines",
+          "opposite_relation": "public.eazinvoice_ledger_accounts",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "index_association": "index:public.a3_ledger_accounts_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "update_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk:update_action",
+          "function": "RI_FKey_noaction_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_accounts",
+          "opposite_relation": "public.eazinvoice_journal_lines",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "index_association": "index:public.a3_ledger_accounts_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        },
+        {
+          "role": "delete_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk:delete_action",
+          "function": "RI_FKey_noaction_del",
+          "namespace": "pg_catalog",
+          "event_mask": 9,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_ledger_accounts",
+          "opposite_relation": "public.eazinvoice_journal_lines",
+          "constraint_association": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "index_association": "index:public.a3_ledger_accounts_company_id_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": false,
+          "initially_deferred": false,
+          "expected_count": 1
+        }
+      ],
+      "incoming_dependencies": [
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk:insert_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk:update_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk:update_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk:delete_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_lines:a3_journal_line_account_company_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        }
+      ],
+      "source_evidence": [
+        "database/migrations/009_accounting_journals_and_books.sql:3-6",
+        "database/migrations/008_accounting_foundation.sql:3-85",
+        "database/migrations/013_financial_events_accounting_posting.sql:3-38",
+        "database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql:4-4",
+        "database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql:16-21",
+        "database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql:13-20",
+        "docs/research/postgresql-rel-17-11/src/backend/catalog/pg_constraint.c:245-361",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/tablecmds.c:12353-12540",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/trigger.c:1051-1062"
+      ],
+      "unresolved_requirements": [
+        "Confirm complete historical migration chain and stage-specific nullability/collation; historical implicit index name is predicted, not observed."
+      ],
+      "live_verification_required": [
+        "Resolve symbolic OIDs and attnums independently; verify exact catalog state and multiplicity."
+      ]
+    },
+    {
+      "constraint_name": "a3_financial_event_exact_journal_fk",
+      "schema": "public",
+      "child_relation": "eazinvoice_financial_events",
+      "parent_relation": "eazinvoice_journal_entries",
+      "child_attributes": [
+        "company_id",
+        "journal_id",
+        "id"
+      ],
+      "parent_attributes": [
+        "company_id",
+        "id",
+        "financial_event_id"
+      ],
+      "child_attribute_types": [
+        "text",
+        "text",
+        "text"
+      ],
+      "parent_attribute_types": [
+        "text",
+        "text",
+        "text"
+      ],
+      "child_attribute_nullability": [
+        true,
+        true,
+        false
+      ],
+      "parent_attribute_nullability": [
+        true,
+        false,
+        true
+      ],
+      "supporting_index_name": "a3_journal_entries_company_id_event_uq",
+      "supporting_index_contract": {
+        "key_attributes": [
+          "company_id",
+          "id",
+          "financial_event_id"
+        ],
+        "access_method": "btree",
+        "unique": true,
+        "valid": true,
+        "ready": true,
+        "immediate": true,
+        "operator_classes": [
+          "pg_catalog.text_ops",
+          "pg_catalog.text_ops",
+          "pg_catalog.text_ops"
+        ],
+        "collations": [
+          "attribute declared default collation; resolve independently",
+          "attribute declared default collation; resolve independently",
+          "attribute declared default collation; resolve independently"
+        ],
+        "index_options": [
+          0,
+          0,
+          0
+        ],
+        "predicate": null,
+        "expressions": null,
+        "nulls_not_distinct": false
+      },
+      "match_type": "S",
+      "update_action": "NO ACTION",
+      "delete_action": "NO ACTION",
+      "deferrable": true,
+      "initially_deferred": true,
+      "validation_state": "NOT VALID",
+      "conpfeqop": [
+        98,
+        98,
+        98
+      ],
+      "conppeqop": [
+        98,
+        98,
+        98
+      ],
+      "conffeqop": [
+        98,
+        98,
+        98
+      ],
+      "outgoing_dependencies": [
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_financial_events",
+          "refobjsubid": "attnum:public.eazinvoice_financial_events.company_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_financial_events",
+          "refobjsubid": "attnum:public.eazinvoice_financial_events.journal_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_financial_events",
+          "refobjsubid": "attnum:public.eazinvoice_financial_events.id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_entries",
+          "refobjsubid": "attnum:public.eazinvoice_journal_entries.company_id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_entries",
+          "refobjsubid": "attnum:public.eazinvoice_journal_entries.id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_entries",
+          "refobjsubid": "attnum:public.eazinvoice_journal_entries.financial_event_id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "index:public.a3_journal_entries_company_id_event_uq",
+          "refobjsubid": 0,
+          "deptype": "n"
+        }
+      ],
+      "trigger_roles": [
+        {
+          "role": "insert_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk:insert_check",
+          "function": "RI_FKey_check_ins",
+          "namespace": "pg_catalog",
+          "event_mask": 5,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_financial_events",
+          "opposite_relation": "public.eazinvoice_journal_entries",
+          "constraint_association": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "index_association": "index:public.a3_journal_entries_company_id_event_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": true,
+          "initially_deferred": true,
+          "expected_count": 1
+        },
+        {
+          "role": "update_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk:update_check",
+          "function": "RI_FKey_check_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_financial_events",
+          "opposite_relation": "public.eazinvoice_journal_entries",
+          "constraint_association": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "index_association": "index:public.a3_journal_entries_company_id_event_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": true,
+          "initially_deferred": true,
+          "expected_count": 1
+        },
+        {
+          "role": "update_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk:update_action",
+          "function": "RI_FKey_noaction_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_entries",
+          "opposite_relation": "public.eazinvoice_financial_events",
+          "constraint_association": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "index_association": "index:public.a3_journal_entries_company_id_event_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": true,
+          "initially_deferred": true,
+          "expected_count": 1
+        },
+        {
+          "role": "delete_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk:delete_action",
+          "function": "RI_FKey_noaction_del",
+          "namespace": "pg_catalog",
+          "event_mask": 9,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_entries",
+          "opposite_relation": "public.eazinvoice_financial_events",
+          "constraint_association": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "index_association": "index:public.a3_journal_entries_company_id_event_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": true,
+          "initially_deferred": true,
+          "expected_count": 1
+        }
+      ],
+      "incoming_dependencies": [
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk:insert_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk:update_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk:update_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk:delete_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_financial_events:a3_financial_event_exact_journal_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        }
+      ],
+      "source_evidence": [
+        "database/migrations/009_accounting_journals_and_books.sql:3-6",
+        "database/migrations/008_accounting_foundation.sql:3-85",
+        "database/migrations/013_financial_events_accounting_posting.sql:3-38",
+        "database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql:4-4",
+        "database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql:16-21",
+        "database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql:13-20",
+        "docs/research/postgresql-rel-17-11/src/backend/catalog/pg_constraint.c:245-361",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/tablecmds.c:12353-12540",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/trigger.c:1051-1062"
+      ],
+      "unresolved_requirements": [
+        "Confirm complete historical migration chain and stage-specific nullability/collation; historical implicit index name is predicted, not observed."
+      ],
+      "live_verification_required": [
+        "Resolve symbolic OIDs and attnums independently; verify exact catalog state and multiplicity."
+      ]
+    },
+    {
+      "constraint_name": "a3_journal_exact_financial_event_fk",
+      "schema": "public",
+      "child_relation": "eazinvoice_journal_entries",
+      "parent_relation": "eazinvoice_financial_events",
+      "child_attributes": [
+        "company_id",
+        "financial_event_id",
+        "id"
+      ],
+      "parent_attributes": [
+        "company_id",
+        "id",
+        "journal_id"
+      ],
+      "child_attribute_types": [
+        "text",
+        "text",
+        "text"
+      ],
+      "parent_attribute_types": [
+        "text",
+        "text",
+        "text"
+      ],
+      "child_attribute_nullability": [
+        true,
+        true,
+        false
+      ],
+      "parent_attribute_nullability": [
+        true,
+        false,
+        true
+      ],
+      "supporting_index_name": "a3_financial_events_company_id_journal_uq",
+      "supporting_index_contract": {
+        "key_attributes": [
+          "company_id",
+          "id",
+          "journal_id"
+        ],
+        "access_method": "btree",
+        "unique": true,
+        "valid": true,
+        "ready": true,
+        "immediate": true,
+        "operator_classes": [
+          "pg_catalog.text_ops",
+          "pg_catalog.text_ops",
+          "pg_catalog.text_ops"
+        ],
+        "collations": [
+          "attribute declared default collation; resolve independently",
+          "attribute declared default collation; resolve independently",
+          "attribute declared default collation; resolve independently"
+        ],
+        "index_options": [
+          0,
+          0,
+          0
+        ],
+        "predicate": null,
+        "expressions": null,
+        "nulls_not_distinct": false
+      },
+      "match_type": "S",
+      "update_action": "NO ACTION",
+      "delete_action": "NO ACTION",
+      "deferrable": true,
+      "initially_deferred": true,
+      "validation_state": "NOT VALID",
+      "conpfeqop": [
+        98,
+        98,
+        98
+      ],
+      "conppeqop": [
+        98,
+        98,
+        98
+      ],
+      "conffeqop": [
+        98,
+        98,
+        98
+      ],
+      "outgoing_dependencies": [
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_entries",
+          "refobjsubid": "attnum:public.eazinvoice_journal_entries.company_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_entries",
+          "refobjsubid": "attnum:public.eazinvoice_journal_entries.financial_event_id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_journal_entries",
+          "refobjsubid": "attnum:public.eazinvoice_journal_entries.id",
+          "deptype": "a"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_financial_events",
+          "refobjsubid": "attnum:public.eazinvoice_financial_events.company_id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_financial_events",
+          "refobjsubid": "attnum:public.eazinvoice_financial_events.id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "relation:public.eazinvoice_financial_events",
+          "refobjsubid": "attnum:public.eazinvoice_financial_events.journal_id",
+          "deptype": "n"
+        },
+        {
+          "classid": "pg_constraint",
+          "objid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "objsubid": 0,
+          "refclassid": "pg_class",
+          "refobjid": "index:public.a3_financial_events_company_id_journal_uq",
+          "refobjsubid": 0,
+          "deptype": "n"
+        }
+      ],
+      "trigger_roles": [
+        {
+          "role": "insert_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk:insert_check",
+          "function": "RI_FKey_check_ins",
+          "namespace": "pg_catalog",
+          "event_mask": 5,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_entries",
+          "opposite_relation": "public.eazinvoice_financial_events",
+          "constraint_association": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "index_association": "index:public.a3_financial_events_company_id_journal_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": true,
+          "initially_deferred": true,
+          "expected_count": 1
+        },
+        {
+          "role": "update_check",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk:update_check",
+          "function": "RI_FKey_check_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_journal_entries",
+          "opposite_relation": "public.eazinvoice_financial_events",
+          "constraint_association": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "index_association": "index:public.a3_financial_events_company_id_journal_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": true,
+          "initially_deferred": true,
+          "expected_count": 1
+        },
+        {
+          "role": "update_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk:update_action",
+          "function": "RI_FKey_noaction_upd",
+          "namespace": "pg_catalog",
+          "event_mask": 17,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_financial_events",
+          "opposite_relation": "public.eazinvoice_journal_entries",
+          "constraint_association": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "index_association": "index:public.a3_financial_events_company_id_journal_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": true,
+          "initially_deferred": true,
+          "expected_count": 1
+        },
+        {
+          "role": "delete_action",
+          "symbolic_identity": "trigger:constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk:delete_action",
+          "function": "RI_FKey_noaction_del",
+          "namespace": "pg_catalog",
+          "event_mask": 9,
+          "timing": "AFTER",
+          "row_level": true,
+          "owning_relation": "public.eazinvoice_financial_events",
+          "opposite_relation": "public.eazinvoice_journal_entries",
+          "constraint_association": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "index_association": "index:public.a3_financial_events_company_id_journal_uq",
+          "internal": true,
+          "enabled": "O",
+          "deferrable": true,
+          "initially_deferred": true,
+          "expected_count": 1
+        }
+      ],
+      "incoming_dependencies": [
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk:insert_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk:update_check",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk:update_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        },
+        {
+          "classid": "pg_trigger",
+          "objid": "trigger:constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk:delete_action",
+          "objsubid": 0,
+          "refclassid": "pg_constraint",
+          "refobjid": "constraint:public.eazinvoice_journal_entries:a3_journal_exact_financial_event_fk",
+          "refobjsubid": 0,
+          "deptype": "i"
+        }
+      ],
+      "source_evidence": [
+        "database/migrations/009_accounting_journals_and_books.sql:3-6",
+        "database/migrations/008_accounting_foundation.sql:3-85",
+        "database/migrations/013_financial_events_accounting_posting.sql:3-38",
+        "database/design/option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql:4-4",
+        "database/design/option-b-corrected-track/implementation/group-a3-02-composite-unique-targets-CANDIDATE-NOT-APPROVED.sql:16-21",
+        "database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql:13-20",
+        "docs/research/postgresql-rel-17-11/src/backend/catalog/pg_constraint.c:245-361",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/tablecmds.c:12353-12540",
+        "docs/research/postgresql-rel-17-11/src/backend/commands/trigger.c:1051-1062"
+      ],
+      "unresolved_requirements": [
+        "Confirm complete historical migration chain and stage-specific nullability/collation; historical implicit index name is predicted, not observed."
+      ],
+      "live_verification_required": [
+        "Resolve symbolic OIDs and attnums independently; verify exact catalog state and multiplicity."
+      ]
+    }
+  ],
+  "expected_absent_legacy_relationships": [
+    {
+      "constraint_name": "eazinvoice_ledger_entries_transaction_id_fkey",
+      "child_relation": "eazinvoice_ledger_entries",
+      "parent_relation": "eazinvoice_ledger_transactions",
+      "historical_source_evidence": [
+        "database/migrations/008_accounting_foundation.sql:51-63"
+      ],
+      "migration_chain_evidence": "Originating declarations lack FK; subsequent full chain not verified.",
+      "rejection_requirement": "fail closed if present",
+      "unresolved_requirements": [
+        "complete historical chain evidence"
+      ]
+    },
+    {
+      "constraint_name": "eazinvoice_ledger_entries_account_id_fkey",
+      "child_relation": "eazinvoice_ledger_entries",
+      "parent_relation": "eazinvoice_ledger_accounts",
+      "historical_source_evidence": [
+        "database/migrations/008_accounting_foundation.sql:51-63"
+      ],
+      "migration_chain_evidence": "Originating declarations lack FK; subsequent full chain not verified.",
+      "rejection_requirement": "fail closed if present",
+      "unresolved_requirements": [
+        "complete historical chain evidence"
+      ]
+    },
+    {
+      "constraint_name": "eazinvoice_financial_events_journal_id_fkey",
+      "child_relation": "eazinvoice_financial_events",
+      "parent_relation": "eazinvoice_journal_entries",
+      "historical_source_evidence": [
+        "database/migrations/013_financial_events_accounting_posting.sql:3-19"
+      ],
+      "migration_chain_evidence": "Originating declarations lack FK; subsequent full chain not verified.",
+      "rejection_requirement": "fail closed if present",
+      "unresolved_requirements": [
+        "complete historical chain evidence"
+      ]
+    },
+    {
+      "constraint_name": "eazinvoice_journal_entries_financial_event_id_fkey",
+      "child_relation": "eazinvoice_journal_entries",
+      "parent_relation": "eazinvoice_financial_events",
+      "historical_source_evidence": [
+        "database/migrations/013_financial_events_accounting_posting.sql:31-31"
+      ],
+      "migration_chain_evidence": "Originating declarations lack FK; subsequent full chain not verified.",
+      "rejection_requirement": "fail closed if present",
+      "unresolved_requirements": [
+        "complete historical chain evidence"
+      ]
+    }
+  ],
+  "expected_counts": {
+    "present": 8,
+    "absent": 4,
+    "outgoing": 40,
+    "incoming": 32,
+    "trigger_roles": 32
+  },
+  "unresolved_contract_fields": true,
+  "nullability_semantics": "true means nullable; declaration-derived before Unit07, not live verified",
+  "actual_expanded_counts": {
+    "outgoing_dependencies": 40,
+    "incoming_dependencies": 32,
+    "trigger_roles": 32
+  }
+}

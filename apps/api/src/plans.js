@@ -8,7 +8,20 @@ export const FREE_PLAN_LIMITS = {
 };
 
 const UNLIMITED = 999999;
-const annualize = (amount) => amount * 12;
+const annualSavings = (monthlyAmount, annualAmount) => Math.max(0, monthlyAmount * 12 - annualAmount);
+
+export const FREE_VERIFICATION_LIMITS = {
+  preVerification: {
+    finalizedInvoicesTotal: 5,
+    activeCustomers: 3,
+    finalizedPurchaseOrdersTotal: 3,
+  },
+  verified: {
+    finalizedInvoicesPerMonth: 25,
+    activeCustomers: 100,
+    finalizedPurchaseOrdersPerMonth: 25,
+  },
+};
 
 export const PLAN_LIMIT_LABELS = {
   companies: "business profiles",
@@ -115,6 +128,9 @@ export const PLAN_CATALOG = {
     amount: 0,
     monthlyAmount: 0,
     annualAmount: 0,
+    annualSavings: 0,
+    additionalTeamMembers: 0,
+    verificationLimits: FREE_VERIFICATION_LIMITS,
     currency: "INR",
     billingCycle: "yearly",
     priceDisplay: "INR 0",
@@ -157,10 +173,12 @@ export const PLAN_CATALOG = {
     description: "Paid billing automation for small businesses that need sharing, collections, and recurring work.",
     amount: 199,
     monthlyAmount: 199,
-    annualAmount: annualize(199),
+    annualAmount: 2149,
+    annualSavings: annualSavings(199, 2149),
+    additionalTeamMembers: 0,
     currency: "INR",
     billingCycle: "yearly",
-    priceDisplay: "INR 199/month, INR 2,388 billed yearly",
+    priceDisplay: "INR 199/month, INR 2,149 billed yearly",
     limits: {
       companies: 1,
       customers: 500,
@@ -208,10 +226,12 @@ export const PLAN_CATALOG = {
     description: "Advanced invoicing, PO, reporting, and AI-assisted workflows for frequent billing teams.",
     amount: 499,
     monthlyAmount: 499,
-    annualAmount: annualize(499),
+    annualAmount: 5389,
+    annualSavings: annualSavings(499, 5389),
+    additionalTeamMembers: 2,
     currency: "INR",
     billingCycle: "yearly",
-    priceDisplay: "INR 499/month, INR 5,988 billed yearly",
+    priceDisplay: "INR 499/month, INR 5,389 billed yearly",
     limits: {
       companies: 5,
       customers: 2500,
@@ -234,7 +254,7 @@ export const PLAN_CATALOG = {
       aiPoAssist: true,
       advancedReports: true,
       multiBusiness: true,
-      teamAccess: false,
+      teamAccess: true,
       apiAccess: false,
       approvals: false,
       wordpressFree: true,
@@ -258,10 +278,12 @@ export const PLAN_CATALOG = {
     description: "Full business workspace for teams, approvals, API access, analytics, and priority support.",
     amount: 999,
     monthlyAmount: 999,
-    annualAmount: annualize(999),
+    annualAmount: 10789,
+    annualSavings: annualSavings(999, 10789),
+    additionalTeamMembers: 4,
     currency: "INR",
     billingCycle: "yearly",
-    priceDisplay: "INR 999/month, INR 11,988 billed yearly",
+    priceDisplay: "INR 999/month, INR 10,789 billed yearly",
     limits: {
       companies: UNLIMITED,
       customers: UNLIMITED,

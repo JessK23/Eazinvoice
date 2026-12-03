@@ -1,0 +1,10 @@
+-- EAZINVOICE DESIGN ARTIFACT ONLY. NOT AN EXECUTABLE MIGRATION.
+-- Future company-owned policies must validate an authenticated, verified
+-- company context and operation authority. This draft is not registered or
+-- activated.
+-- For each company-owned table, future policy sets require SELECT/INSERT/
+-- UPDATE policies, explicit DELETE prohibition or policy, and WITH CHECK that
+-- preserves immutable (business_id, company_id) ownership. FORCE RLS is
+-- required for runtime roles. Raw app.* GUCs are not authorization proof.
+-- Legacy business-only permissive policies must be replaced/restricted in a
+-- separately approved transition; OR-combination must not leave a bypass.

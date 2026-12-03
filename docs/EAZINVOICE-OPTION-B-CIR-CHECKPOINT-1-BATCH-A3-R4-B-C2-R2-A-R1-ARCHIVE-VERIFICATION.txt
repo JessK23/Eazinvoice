@@ -1,0 +1,9 @@
+Archive: docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-R2-A-R1-SOURCE-REVIEW.zip
+Entries: 88
+Size: 126919 bytes
+SHA-256: 4FDD4021AF728DA315122F8ADE339AC59323E412E3489A31A4AE5232B559A5DB
+ZIP integrity: OpenRead succeeded
+Duplicate paths: 0
+Required R2-A fixture dependencies included, including tests/fixtures/option-b-a3-r2-acceptance.sql: yes
+Repository-only verification; no PostgreSQL connection or SQL execution
+Classification: PARTIAL. Catalog compilation, behavioral acceptance and concurrency execution remain unverified.

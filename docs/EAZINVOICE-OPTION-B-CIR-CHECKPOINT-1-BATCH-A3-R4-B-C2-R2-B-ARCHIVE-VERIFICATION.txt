@@ -1,0 +1,10 @@
+Archive: docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-R2-B-SOURCE-REVIEW.zip
+Entries: 89
+Size: 128535 bytes
+SHA-256: 38432FD05226F329894EAF93F8726DB0659AAEE1C7136DE106BEC0F2115B30EA
+ZIP integrity: OpenRead succeeded
+Duplicate paths: 0
+All current implementation SQL, A3 units, supplemental gates, descriptors, validators, fixtures, source inventory, migration 013 and relevant writers included: yes
+No previous review ZIP embedded
+Excluded: credentials, private keys, secrets, database dumps and personal records
+Classification: PARTIAL; reciprocal lifecycle compatibility, full source authority, Unit05 catalog proof and behavioral acceptance remain blocking.

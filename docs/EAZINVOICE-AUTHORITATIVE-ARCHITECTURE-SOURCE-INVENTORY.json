@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "status": "partial",
+  "sources": [
+    {"path":"docs/architecture.md","sha256":"F5F9D6AB64E209EA93D6170E2255F403EB1AB33AF36A6B4CE8D47D7D5295D4BE","type":"architecture"},
+    {"path":"docs/technical-architecture.md","sha256":"8FDA3C7A139D77E49C0B84179D3EC529D27B3BD134B98C7C3DD5A99FDCFBFAFB","type":"architecture"},
+    {"path":"docs/EAZINVOICE-END-TO-END-PROCESS-AUDIT-AND-MASTER-ARCHITECTURE-ALIGNMENT-PROTOCOL-V1.0.md","sha256":"07C4A82D7A6695FF1E711504C4EC6F47C9F03B88AA3814D477C426A8EE6EB1C6","type":"protocol"},
+    {"path":"docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md","sha256":"52702E214D9F9B49A241B81C591A7D0BE36EF3D53DE74BE4F300119B3D8199FB","type":"policy"},
+    {"path":"docs/EAZINVOICE-FINANCIAL-POSTING-AUTHORITY-AND-RECOGNITION-ADDENDUM-V1.0.md","sha256":"E17DA647C88B3BCBC888EDA54C90B823FF0F8BDEA3C0BB3863803B96EBA0C2C9","type":"policy-addendum"},
+    {"path":"docs/EAZINVOICE-FINANCIAL-POSTING-END-TO-END-ARCHITECTURE-AUDIT.md","sha256":"92BD445622863C386E4FBCB8FCBA271DAA61C8BBEECA77D9EA228371CE4F0571","type":"audit"},
+    {"path":"docs/STAGE-1C-ACCOUNTING-INTEGRITY.md","sha256":"63C7F9D0EDA2BEC11E071B5488C4A6C21126EBF1B0B9C1EE619CF624AF9AB18C","type":"stage-policy"},
+    {"path":"docs/STAGE-1D-FINANCIAL-INTEGRITY.md","sha256":"59320C8A9BD2EEA3B577E0049E88BAD16D2A04ACB0B484B3A5C5B323B1F11504","type":"stage-policy"}
+  ],
+  "missingOrUnresolved": [
+    {"path":"separate FIN-01 through FIN-32 source files","impact":"No separate authoritative per-policy artifacts were found; FIN references are consolidated in policy/audit documents and cannot be treated as independently approved files."},
+    {"path":"independent architecture approval record","impact":"Independent acceptance remains unverified."}
+  ]
+}

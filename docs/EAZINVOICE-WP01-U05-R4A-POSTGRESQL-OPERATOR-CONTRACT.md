@@ -1,0 +1,20 @@
+# U05-R4A PostgreSQL 17.11 operator/dependency research
+
+Pinned source branch: `REL_17_11`.
+
+| Source | SHA-256 | Relevant path/function | R4A conclusion |
+|---|---|---|---|
+| `src/backend/catalog/pg_constraint.c` | `FB2B2460E4C29278855CA91C256636AE4DA284D6EB3A25E73BE0F8232F97F5EA` | `CreateConstraintEntry`, lines 47–78, 116–132, 233–337 | FK key arrays and equality operator arrays are constructor inputs; dependency recording is separate. |
+| `src/backend/catalog/pg_depend.c` | `4747FE5A42E4188A3CECA7579613D172F0AD9AEE6E2216AC56CED2CCC581448F` | `recordDependencyOn`, `recordMultipleDependencies`, lines 46–61, 98–132 | Referenced sub-IDs are stored; pinned referenced objects are skipped. Duplicate rows are not proactively deduplicated. |
+| `src/backend/catalog/dependency.c` | `D6A4378E09114EE297083C7FDB07D96A470352EA9816717A25220AE9DDC6BA41` | object-address dependency helpers | Dependency objects are assembled from explicit object addresses; expected sets must be independently constructed. |
+| `src/backend/commands/tablecmds.c` | `9DA6EFA639944F240E40DC4E7DA98BE647A6AB435996533DFC58DC52B07D0AA2` | FK construction and trigger creation paths | FK action/check trigger roles and masks are selected from referential actions. |
+| `src/backend/commands/trigger.c` | `7862DB14061F2817E7DC9A6C7B1A888F5A53BA1FA74DD259482DBD09ADF86F04` | `CreateTrigger`, lines 102–125 | Nonzero `constraintOid` creates a trigger-to-constraint dependency. |
+| `src/include/catalog/pg_operator.dat` | `E23D10EA0F489F2A9E817A68EA74E727E43D42B3538C2E9631C8B0BC00119C61` | built-in operator declarations | Operator identity must be resolved by type/operator-family contract, not arbitrary OID. |
+| `src/include/catalog/pg_opclass.dat` | `3980852FB22FB5F90239E567A906B8506C754D8287ABD45B59F8B2E1F6AA1AC6` | btree opclass declarations | Supporting text btree operator class is part of target resolution. |
+| `src/include/catalog/pg_amop.dat` | `32E22EAE7F0D0B3739CA123D894A65D6B71B6087E910D0458B3918B8A984C595` | access-method operator-family mappings | Strategy/operator resolution must be family-specific. |
+
+R4A-R2 selection trace: `src/include/catalog/pg_operator.dat` lines 95–99 define text equality OID 98 (`=`, text/text, boolean, `texteq`); `src/include/catalog/pg_opclass.dat` REL_17_11 lines 188–205 declare the B-tree `text_ops` class and its text type; `src/include/catalog/pg_opfamily.dat` lines 102–113 identify the B-tree text operator family; `src/include/catalog/pg_amop.dat` lines 965–982 bind strategy 3 to the text/text equality operator. `src/backend/commands/tablecmds.c`, `transformFkeyCheckAttrs` lines 11472–11571, selects primary-to-foreign, primary-to-primary and foreign-to-foreign equality operators from the matching operator family. The supported text contract therefore expects ordered `conpfeqop`, `conppeqop`, and `conffeqop` arrays of OID 98 repeated once per key column.
+
+`src/backend/catalog/catalog.c` `FirstUnpinnedObjectId` declaration/value and `IsPinnedObject` (REL_17_11 lines 61–83 and 238–251) establish the pinned-object boundary; `src/backend/catalog/pg_depend.c` `recordMultipleDependencies` (98–132) skips pinned referenced objects. The operator-array assertion remains mandatory even when no stored operator dependency row is expected. `src/backend/commands/trigger.c` `CreateTrigger` (981–1000) establishes the incoming tuple `(pg_trigger, trigger_oid, 0, pg_constraint, constraint_oid, 0, i)`.
+
+Built-in RI procedures are in `pg_catalog`, not `public`. `src/backend/commands/tablecmds.c`, `CreateFKCheckTrigger` lines 11587–11642, selects `RI_FKey_check_ins` and `RI_FKey_check_upd`; `createForeignKeyActionTriggers` lines 11710–11840 selects `RI_FKey_noaction_upd`, `RI_FKey_noaction_del`, and the historical `RI_FKey_cascade_del` delete branch. `src/include/catalog/pg_proc.dat` lines 13100–13145 declare the RI procedures. The historical CASCADE role is `pg_catalog.RI_FKey_cascade_del`, mask 9, parent relation, nondeferrable and initially immediate. Exact catalog state remains live-deferred.

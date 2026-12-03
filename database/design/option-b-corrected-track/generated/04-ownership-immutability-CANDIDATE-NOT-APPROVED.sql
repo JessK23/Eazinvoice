@@ -1,0 +1,17 @@
+-- CANDIDATE ONLY; activation follows controlled historical population.
+CREATE OR REPLACE FUNCTION eazinvoice_candidate_ownership_immutable() RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$ BEGIN IF NEW.company_id IS DISTINCT FROM OLD.company_id OR NEW.business_id IS DISTINCT FROM OLD.business_id THEN RAISE EXCEPTION 'Ownership is immutable' USING ERRCODE='42501'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER candidate_eazinvoice_accounting_periods_ownership_immutable BEFORE UPDATE ON eazinvoice_accounting_periods FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_company_kyc_decisions_ownership_immutable BEFORE UPDATE ON eazinvoice_company_kyc_decisions FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_company_kyc_profiles_ownership_immutable BEFORE UPDATE ON eazinvoice_company_kyc_profiles FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_company_kyc_submissions_ownership_immutable BEFORE UPDATE ON eazinvoice_company_kyc_submissions FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_customers_ownership_immutable BEFORE UPDATE ON eazinvoice_customers FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_invoices_ownership_immutable BEFORE UPDATE ON eazinvoice_invoices FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_journal_entries_ownership_immutable BEFORE UPDATE ON eazinvoice_journal_entries FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_journal_lines_ownership_immutable BEFORE UPDATE ON eazinvoice_journal_lines FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_ledger_accounts_ownership_immutable BEFORE UPDATE ON eazinvoice_ledger_accounts FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_ledger_entries_ownership_immutable BEFORE UPDATE ON eazinvoice_ledger_entries FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_ledger_transactions_ownership_immutable BEFORE UPDATE ON eazinvoice_ledger_transactions FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_payment_allocations_ownership_immutable BEFORE UPDATE ON eazinvoice_payment_allocations FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_payments_ownership_immutable BEFORE UPDATE ON eazinvoice_payments FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_purchase_orders_ownership_immutable BEFORE UPDATE ON eazinvoice_purchase_orders FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();
+CREATE TRIGGER candidate_eazinvoice_vendors_ownership_immutable BEFORE UPDATE ON eazinvoice_vendors FOR EACH ROW EXECUTE FUNCTION eazinvoice_candidate_ownership_immutable();

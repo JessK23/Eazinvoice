@@ -1,0 +1,12 @@
+-- EAZINVOICE DESIGN ARTIFACT ONLY. NOT AN EXECUTABLE MIGRATION.
+-- Future User KYC authority is user_id-scoped and independent of company
+-- selection. Do not add to discovery or a migration manifest.
+-- Preserve existing lifecycle values and owner-approved eligibility rules.
+
+-- Future constraints must bind submissions, documents, evidence, decisions and
+-- provider requests/events to one user_id. Company membership, business_id and
+-- email are not substitutes for user ownership.
+-- Decisions remain append-only; status changes require specialized authority,
+-- audit provenance, idempotency and purpose-bound access.
+-- No document content, credentials, provider secrets or raw identity numbers
+-- may appear in logs or general audit records.

@@ -1,0 +1,1 @@
+{"schema":"eazinvoice.gate-c.evidence.v1","required":["runId","verificationId","requirement","expected","actual","status","stage","environmentId","artifactSha256","transactionOutcome","evidenceRef","qualification"],"statuses":["PASS","FAIL","BLOCKED","NOT EXECUTED","NOT APPLICABLE","SYNTHETIC ONLY","EVIDENCE INCOMPLETE"],"rule":"Skipped or blocked assertions are never PASS."}

@@ -161,13 +161,15 @@ function scopedState(inputState = {}, businessId) {
   const customerRefunds = (state.customerRefunds || []).filter((refund) => refund.businessId === businessId);
   const vendorPaymentReversals = (state.vendorPaymentReversals || []).filter((reversal) => reversal.businessId === businessId);
   const vendorRefunds = (state.vendorRefunds || []).filter((refund) => refund.businessId === businessId);
+  const expenses = (state.expenses || []).filter((expense) => expense.businessId === businessId);
+  const expenseReversals = (state.expenseReversals || []).filter((reversal) => reversal.businessId === businessId);
   const payments = (state.payments || []).filter((payment) => payment.businessId === businessId);
   const events = (state.financialEvents || []).filter((event) => event.businessId === businessId);
   const customers = (state.customers || []).filter((customer) => customer.businessId === businessId || invoices.some((invoice) => invoice.customerId === customer.id));
   const vendors = (state.vendors || []).filter((vendor) => vendor.businessId === businessId || vendorBills.some((bill) => bill.vendorId === vendor.id));
   const customerById = new Map(customers.map((customer) => [customer.id, customer]));
   const vendorById = new Map(vendors.map((vendor) => [vendor.id, vendor]));
-  return { accounts, accountById, journals, journalById, lines, invoices, vendorBills, creditNotes, vendorCredits, paymentReversals, customerRefunds, vendorPaymentReversals, vendorRefunds, payments, events, customerById, vendorById };
+  return { accounts, accountById, journals, journalById, lines, invoices, vendorBills, creditNotes, vendorCredits, paymentReversals, customerRefunds, vendorPaymentReversals, vendorRefunds, expenses, expenseReversals, payments, events, customerById, vendorById };
 }
 
 function sourceJournal(scoped, sourceType, sourceId) {
@@ -713,6 +715,7 @@ export function buildPurchaseRegister(state, businessId, options = {}) {
 }
 
 export function buildExpenseSummary(state, businessId, options = {}) {
+  const period = normalizePeriod(options);
   const purchaseRegister = buildPurchaseRegister(state, businessId, options);
   const rowsByAccount = purchaseRegister.rows.reduce((groups, row) => {
     const key = row.expenseAccountCode || "5100";
@@ -732,12 +735,59 @@ export function buildExpenseSummary(state, businessId, options = {}) {
   rows.forEach((row) => {
     row.netExpense = money(toMinor(row.taxableValue) - toMinor(row.creditAdjustments));
   });
+  const scoped = scopedState(state, businessId);
+  const directRowsByKey = new Map();
+  scoped.expenses.filter((expense) => inPeriod(expense.expenseDate || expense.accountingDate || expense.createdAt, period)).forEach((expense) => {
+    const key = expense.categoryId || expense.expenseAccountId || expense.expenseAccountCode || "uncategorised";
+    const account = scoped.accountById.get(expense.expenseAccountId) || {};
+    const reversalMinor = scoped.expenseReversals
+      .filter((reversal) => reversal.expenseId === expense.id && normalizeStatus(reversal.status || "posted") === "reversed" && inPeriod(reversal.reversalDate || reversal.createdAt, period))
+      .reduce((sum, reversal) => sum + toMinor(reversal.amount), 0);
+    const group = directRowsByKey.get(key) || {
+      expenseAccountCode: account.accountCode || expense.expenseAccountCode || "",
+      expenseAccountId: expense.expenseAccountId || "",
+      expenseCategory: expense.categoryName || "Uncategorised",
+      taxableValue: 0,
+      creditAdjustments: 0,
+      directExpenseAmount: 0,
+      directExpenseReversals: 0,
+      billCount: 0,
+      directExpenseCount: 0,
+    };
+    group.directExpenseAmount = money(toMinor(group.directExpenseAmount) + toMinor(expense.amount));
+    group.directExpenseReversals = money(toMinor(group.directExpenseReversals) + reversalMinor);
+    group.directExpenseCount += 1;
+    directRowsByKey.set(key, group);
+  });
+  const directRows = [...directRowsByKey.values()].map((row) => {
+    row.netExpense = money(toMinor(row.taxableValue) - toMinor(row.creditAdjustments) + toMinor(row.directExpenseAmount) - toMinor(row.directExpenseReversals));
+    return row;
+  });
+  const combinedRowsByKey = new Map(rows.map((row) => [row.expenseAccountCode || row.expenseCategory, row]));
+  directRows.forEach((directRow) => {
+    const key = directRow.expenseAccountCode || directRow.expenseCategory;
+    const existing = combinedRowsByKey.get(key);
+    if (!existing) combinedRowsByKey.set(key, directRow);
+    else {
+      existing.directExpenseAmount = money(toMinor(existing.directExpenseAmount) + toMinor(directRow.directExpenseAmount));
+      existing.directExpenseReversals = money(toMinor(existing.directExpenseReversals) + toMinor(directRow.directExpenseReversals));
+      existing.directExpenseCount += directRow.directExpenseCount;
+      existing.netExpense = money(toMinor(existing.taxableValue) - toMinor(existing.creditAdjustments) + toMinor(existing.directExpenseAmount) - toMinor(existing.directExpenseReversals));
+    }
+  });
+  const combinedRows = [...combinedRowsByKey.values()];
   return {
-    ...reportBase(businessId, "purchase_subledger", purchaseRegister.period, "bill_date"),
-    rows,
-    totalExpenses: money(addMinor(...rows.map((row) => row.taxableValue))),
-    creditAdjustments: money(addMinor(...rows.map((row) => row.creditAdjustments))),
-    netExpenses: money(addMinor(...rows.map((row) => row.netExpense))),
+    ...reportBase(businessId, "expense_and_purchase_subledger", period, "expense_or_bill_date"),
+    rows: combinedRows,
+    totalExpenses: money(addMinor(...combinedRows.map((row) => row.taxableValue), ...combinedRows.map((row) => row.directExpenseAmount))),
+    creditAdjustments: money(addMinor(...combinedRows.map((row) => row.creditAdjustments), ...combinedRows.map((row) => row.directExpenseReversals))),
+    netExpenses: money(addMinor(...combinedRows.map((row) => row.netExpense))),
+    directExpenseTotals: {
+      amount: money(addMinor(...combinedRows.map((row) => row.directExpenseAmount))),
+      reversals: money(addMinor(...combinedRows.map((row) => row.directExpenseReversals))),
+      count: combinedRows.reduce((sum, row) => sum + Number(row.directExpenseCount || 0), 0),
+    },
+    reportingAuthority: "Expense records for operational category detail; posted journal lines remain the financial-statement authority.",
   };
 }
 

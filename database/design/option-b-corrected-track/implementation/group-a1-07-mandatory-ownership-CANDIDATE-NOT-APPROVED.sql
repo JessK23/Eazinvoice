@@ -1,0 +1,17 @@
+-- CANDIDATE ONLY; final enforcement requires successful historical verification.
+ALTER TABLE eazinvoice_customers ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_vendors ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_invoices ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_invoice_items ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_payments ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_payment_allocations ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_purchase_orders ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_purchase_order_items ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_customers ALTER COLUMN business_id SET NOT NULL;
+ALTER TABLE eazinvoice_vendors ALTER COLUMN business_id SET NOT NULL;
+ALTER TABLE eazinvoice_invoices ALTER COLUMN business_id SET NOT NULL;
+ALTER TABLE eazinvoice_invoice_items ALTER COLUMN business_id SET NOT NULL;
+ALTER TABLE eazinvoice_payments ALTER COLUMN business_id SET NOT NULL;
+ALTER TABLE eazinvoice_payment_allocations ALTER COLUMN business_id SET NOT NULL;
+ALTER TABLE eazinvoice_purchase_orders ALTER COLUMN business_id SET NOT NULL;
+ALTER TABLE eazinvoice_purchase_order_items ALTER COLUMN business_id SET NOT NULL;

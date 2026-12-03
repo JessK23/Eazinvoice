@@ -1,0 +1,27 @@
+Archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-R2-C2-SOURCE-REVIEW.zip
+Entries: 12
+Bytes: 18372
+SHA-256: 63FE0B1A0C633D0808B92AA4C47DC05391DAC7D27B0F5ED1D140EAD3BCA2EC84
+ZIP integrity: PASS
+Duplicate paths: 0
+Missing required entries: 0
+Repository-relative required entries:
+- database/design/option-b-corrected-track/implementation/group-a3-03-financial-relationship-constraints-CANDIDATE-NOT-APPROVED.sql
+- database/design/option-b-corrected-track/implementation/group-a3-04-historical-financial-integrity-audit-CANDIDATE-NOT-APPROVED.sql
+- database/design/option-b-corrected-track/batch-a3-r2c2-source-authority.json
+- database/design/option-b-corrected-track/batch-a3-dependencies-DRAFT.json
+- docs/EAZINVOICE-FINANCIAL-SOURCE-AUTHORITY-AND-LINEAGE-AUDIT.md
+- docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-R2-C2-REPORT.md
+- tests/a3-r2c2-source-authority.test.js
+- tests/a3-r2c1-r2-architecture.test.js
+- tests/a3-structural.test.js
+- tests/a3-r4b-contract.test.js
+- tests/fixtures/option-b-a3-c2-r2a-posted-event.sql
+- tests/fixtures/option-b-a3-c2-r2a-concurrency.sql
+
+Reopened final saved ZIP: PASS
+Repository-to-archive required-path verification: PASS
+Focused offline tests: 28 passed, 0 failed
+Applicable offline suite: 317 passed, 0 failed, 0 skipped, 0 todo
+No credentials, database dumps, environment secrets or private keys included.
+Status remains PARTIAL: unresolved source labels, live catalog verification, historical audit, concurrency execution and migration lockout remain outstanding.

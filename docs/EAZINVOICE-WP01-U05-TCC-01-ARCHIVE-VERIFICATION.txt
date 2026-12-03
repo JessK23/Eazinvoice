@@ -1,0 +1,15 @@
+Repository archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-U05-TCC-01-SOURCE-REVIEW.zip
+Desktop archive: C:\Users\Jess\Desktop\EAZINVOICE-WP01-U05-TCC-01-SOURCE-REVIEW.zip
+Entries: 179
+Bytes: 233022
+Repository SHA-256: 30830BA67F506B5034CB016D73D41B92CF51E060B3BEDA21A298C5E427D443D0
+Desktop SHA-256: 30830BA67F506B5034CB016D73D41B92CF51E060B3BEDA21A298C5E427D443D0
+Copies identical: True
+Duplicate paths: 0
+ZIP integrity: PASS
+Definitive contract: present
+R4B specification: present
+TCC audit: present
+Unit05 current test: 26/26 PASS
+Unit06 current checkout test: NOT PRESENT; prior R4A evidence 39/39
+PostgreSQL/live verification: NOT PERFORMED

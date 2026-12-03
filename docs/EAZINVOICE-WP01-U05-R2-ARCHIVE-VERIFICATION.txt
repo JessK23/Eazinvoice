@@ -1,0 +1,29 @@
+EazInvoice WP01-U05-R2 archive verification
+
+Archive: docs/EAZINVOICE-WP01-U05-R2-SOURCE-REVIEW.zip
+Entries: 17
+Size (bytes): 19293
+SHA-256: E5C5CF382B6AC20C0DBC686FF4FD7F7AD7F3CF599DA0857F82C71BE3FA1059BC
+ZIP reopen/integrity: PASS
+Duplicate paths: 0
+Required artifact paths missing: 0
+Repository-to-archive path verification: PASS for all 17 entries
+
+Included historical sources: migrations 008, 009, 013, 023, 044.
+Included implementation: current Unit05 candidate and dependency descriptor.
+Included verification: separate Unit05 verifier and 23-test suite.
+Included evidence: U05-R2 report, legacy contract matrix, dependency matrix, U05-R1 report/matrices/audit.
+
+Offline test command:
+node --test tests/a3-unit05-source.test.js
+Result: 23 passed, 0 failed, 0 skipped.
+
+Applicable regression command:
+$files = rg --files tests | Where-Object { $_ -match 'option-b-phase-2b|option-b-gate-2b-a|a2-|a3-' -and $_ -match '\.(mjs|js)$' }; node --test $files
+Result: 381 passed, 0 failed, 0 skipped across 52 test files.
+
+Live PostgreSQL catalog verification: NOT EXECUTED.
+SQL/migration execution: NOT EXECUTED.
+Roles, grants, RLS, services and application operations: NOT MODIFIED.
+
+Classification: EAZINVOICE_BATCH_A3_WP01_U05_R2_PARTIAL

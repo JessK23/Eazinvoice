@@ -1,0 +1,13 @@
+WP01-R3E SOURCE-REVIEW VERIFICATION
+ZIP: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-R3E-SOURCE-REVIEW.zip
+Entries: 162
+Bytes: 222358
+SHA-256: 30B3D5EB9F175E179DF1D7D2A41ABFD14FB7D458D224F1D74CBD4A7BA3961DB6
+ZIP integrity: PASS
+Duplicate paths: 0
+Unsafe paths: 0
+Missing required artifacts: 0
+Missing Section 15 artifacts: 0
+Section 15 source artifacts included: 44/44
+Offline regression: 323 passed, 0 failed
+Status: EAZINVOICE_BATCH_A3_CONTROLLED_CLOSURE_WP01_R3E_PARTIAL

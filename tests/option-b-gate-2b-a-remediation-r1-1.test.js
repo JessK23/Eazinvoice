@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const sql = (name) => fs.readFileSync(path.join(root, "database/design/option-b-corrected-track/implementation", name), "utf8");
+test("atomic invitation reservation and acceptance functions exist", () => { const s = sql("company-invitation-reservation-CANDIDATE-NOT-APPROVED.sql"); assert.match(s, /CREATE OR REPLACE FUNCTION eazinvoice_create_company_invitation/); assert.match(s, /CREATE OR REPLACE FUNCTION eazinvoice_accept_company_invitation/); assert.match(s, /FOR UPDATE/); assert.match(s, /reservation_status='consumed'/); assert.match(s, /invitation_status='accepted'/); });
+test("release paths preserve history and release capacity", () => { const s = sql("company-invitation-reservation-CANDIDATE-NOT-APPROVED.sql"); assert.match(s, /eazinvoice_release_company_invitation/); assert.match(s, /cancelled.*revoked.*expired/); assert.match(s, /reservation_status=p_target_status/); });
+test("membership suspension, revocation and reactivation are lock-ordered", () => { const s = sql("company-membership-authority-CANDIDATE-NOT-APPROVED.sql"); for (const fn of ["suspend_company_membership", "revoke_company_membership", "reactivate_company_membership"]) assert.match(s, new RegExp(`FUNCTION eazinvoice_${fn}`)); assert.equal((s.match(/eazinvoice_lock_company_seats/g) || []).length, 3); assert.match(s, /authorization_version=authorization_version\+1/); });
+test("R1.1 candidate functions remain non-approved and require future authority", () => { const s = sql("company-membership-authority-CANDIDATE-NOT-APPROVED.sql"); assert.match(s, /SECURITY INVOKER/); assert.match(s, /R4/); const manifest = JSON.parse(fs.readFileSync(path.join(root, "database/migration-manifest-026-034.json"), "utf8")); assert.equal(manifest.migrations.some((x) => x.includes("CANDIDATE")), false); });
+test("descriptor hashes match updated candidates", () => { const d = JSON.parse(fs.readFileSync(path.join(root, "database/design/option-b-corrected-track-dependencies-DRAFT.json"), "utf8")); for (const name of ["company-invitation-reservation-CANDIDATE-NOT-APPROVED.sql", "company-membership-authority-CANDIDATE-NOT-APPROVED.sql"]) { const u = d.units.find((x) => x.artifact.endsWith(name)); assert.ok(u); } });

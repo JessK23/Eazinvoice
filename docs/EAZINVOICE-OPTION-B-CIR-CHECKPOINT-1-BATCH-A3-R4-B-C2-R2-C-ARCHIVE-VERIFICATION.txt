@@ -1,0 +1,40 @@
+EazInvoice Batch A3 R4-B C2 R2-C archive verification
+
+Archive: docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-R2-C-SOURCE-REVIEW.zip
+Entries: 276
+Size: 408551 bytes
+SHA-256: B060C61DF7B549C83E50A5B78DE191339793114F62208C3CE28DC22D4A2F941F
+ZIP integrity: PASS (reopened with System.IO.Compression.ZipFile)
+Duplicate paths: 0
+Required A3 units 01-08: present
+Required supplemental catalog gates: present
+Canonical company/schema and dependency descriptors: present
+Historical migration evidence required by the package: present
+Relevant application writers/readers: present
+Required A3 tests and fixtures: present
+R2-C report: present
+Missing required artifacts: 0
+Repository-to-archive SHA-256 comparison: 0 mismatches across 276 archived repository files
+Secrets/credentials/private keys/database dumps/personal records: excluded by packaging inputs
+
+Implementation evidence:
+- Unit 05 SQL changed to use per-relationship expected deferrability metadata.
+- Unit 05 descriptor hash is pinned to the resulting SQL bytes.
+- Offline tests added for the comment-only R2-A fixture and per-relationship deferrability expectations.
+
+Evidence limitations and blockers:
+- The posted-event fixture remains a placeholder and is intentionally not represented as complete executable acceptance.
+- Polymorphic source authority remains unresolved for applicable labels including provider_settlement and expense.
+- Full Unit 05 catalog dependency allowlisting, concurrency safety, and PostgreSQL catalog behavior remain unverified.
+- C1-R01 through C1-R10 and C2-01 through C2-05 remain partial/open where their closure evidence is incomplete.
+
+Offline results:
+- Focused structural/contract suite: 20 passed, 0 failed, 0 skipped, 0 todo.
+- Applicable suite command: node --test over tests matching option-b-phase-2b*, option-b-gate-2b-a*, a2-* and a3-*.
+- Applicable suite: 309 passed, 0 failed, 0 skipped, 0 todo.
+- git diff --check: no whitespace errors; Git emitted existing LF/CRLF normalization warnings.
+
+No PostgreSQL connection, SQL execution, migration, historical audit, role/grant/RLS change, service startup, Docker/VM operation, provider call, production access, or operational activation occurred.
+
+Classification: EAZINVOICE_OPTION_B_CIR_CHECKPOINT_1_BATCH_A3_R4_B_C2_R2_C_PARTIAL
+Batch A2 remains PARTIAL. Batch A3 remains PARTIAL. Stage 3 remains NO-GO.

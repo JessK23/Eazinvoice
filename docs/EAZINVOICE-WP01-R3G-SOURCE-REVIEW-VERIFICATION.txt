@@ -1,0 +1,12 @@
+path=C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-R3G-SOURCE-REVIEW.zip
+entries=70
+bytes=107392
+sha256=DE31C4F2AC9A08808B38FF2654B0EAD9A1AEB413C09C23D4DAE88D7FEFB7CD78
+duplicate_paths=0
+unsafe_paths=0
+required_missing=0
+archive_integrity=PASS
+focused_tests=6 passed, 0 failed
+full_applicable_tests=323 passed, 0 failed
+git_diff_check=PASS_WITH_EXISTING_LINE_ENDING_WARNINGS
+

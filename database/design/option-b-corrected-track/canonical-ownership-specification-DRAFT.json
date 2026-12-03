@@ -1,0 +1,4192 @@
+{
+  "version": 1,
+  "status": "design-only",
+  "execution": "disabled",
+  "identityRules": [
+    "user_id != business_id",
+    "business_id != company_id",
+    "no default-company inference"
+  ],
+  "tables": [
+    {
+      "table": "eazinvoice_accounting_authority_mappings",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/025_accounting_authority_alignment.sql",
+            "line": 23
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/025_accounting_authority_alignment.sql",
+            "line": 47
+          },
+          {
+            "path": "database/migrations/025_accounting_authority_alignment.sql",
+            "line": 48
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_accounting_authority_migrations"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_accounting_authority_migrations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/025_accounting_authority_alignment.sql",
+            "line": 7
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/025_accounting_authority_alignment.sql",
+            "line": 40
+          },
+          {
+            "path": "database/migrations/025_accounting_authority_alignment.sql",
+            "line": 41
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_accounting_period_history",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 32
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 29
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_accounting_periods",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 9
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 28
+          },
+          {
+            "path": "database/migrations/047_versioned_capability_accounting_period_rls_candidate.sql",
+            "line": 18
+          },
+          {
+            "path": "database/migrations/047_versioned_capability_accounting_period_rls_candidate.sql",
+            "line": 19
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+            "line": 6
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-period-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-period-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 6
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_api_keys",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/005_business_workspace_tables.sql",
+            "line": 70
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/010_api_key_hash_hardening.sql",
+            "line": 3
+          },
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 77
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_approval_requests",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/005_business_workspace_tables.sql",
+            "line": 49
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 76
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_audit_events",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/001_postgres_foundation.sql",
+            "line": 40
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/022_production_data_integrity_rls.sql",
+            "line": 28
+          }
+        ]
+      },
+      "classification": "global",
+      "classificationJustification": "global audit infrastructure",
+      "ownership": "specialized-authority",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_authoritative_sessions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/034_authoritative_sessions.sql",
+            "line": 4
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/034_authoritative_sessions.sql",
+            "line": 30
+          },
+          {
+            "path": "database/migrations/034_authoritative_sessions.sql",
+            "line": 31
+          },
+          {
+            "path": "database/migrations/034_authoritative_sessions.sql",
+            "line": 34
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_users"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_bank_accounts",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 20
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-bank-reconciliation-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_bank_reconciliation_matches",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+            "line": 78
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 23
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_bank_statement_import_batches",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+            "line": 24
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 21
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_bank_statement_lines",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+            "line": 44
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 22
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 82
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_business_audit_events",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/006_business_audit_events.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 80
+          },
+          {
+            "path": "database/migrations/027_company_bootstrap_authority.sql",
+            "line": 51
+          },
+          {
+            "path": "database/migrations/027_company_bootstrap_authority.sql",
+            "line": 52
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_business_memberships",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/canonical-membership-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 2
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_businesses",
+        "eazinvoice_users"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_business_number_counters",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 36
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 86
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 87
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_business_profiles",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 25
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 67
+          }
+        ]
+      },
+      "classification": "parent-business-owned",
+      "classificationJustification": "business profile source",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "candidate ownership trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_business_settings",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/005_business_workspace_tables.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 78
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_businesses",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/022_production_data_integrity_rls.sql",
+            "line": 99
+          },
+          {
+            "path": "database/migrations/022_production_data_integrity_rls.sql",
+            "line": 100
+          }
+        ]
+      },
+      "classification": "parent-business-owned",
+      "classificationJustification": "parent business authority",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "candidate ownership trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_candidate_allocation_reversals",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-mutators-CANDIDATE-NOT-APPROVED.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_candidate_company_ownership_requirements",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/canonical-ownership-compatibility-CANDIDATE-NOT-APPROVED.sql",
+            "line": 7
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_candidate_payment_reversals",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-mutators-CANDIDATE-NOT-APPROVED.sql",
+            "line": 17
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_candidate_refund_events",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-mutators-CANDIDATE-NOT-APPROVED.sql",
+            "line": 9
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_capability_revocations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/trusted-capability-foundation-CANDIDATE-NOT-APPROVED.sql",
+            "line": 10
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_trusted_capabilities"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_companies",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/canonical-company-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "company-owned",
+      "classificationJustification": "canonical company workspace; the row identity is id and dependent records carry company_id",
+      "ownership": "specialized-authority",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "canonical company id/business_id trigger is separately defined"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_businesses",
+        "eazinvoice_users"
+      ],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_company_entitlements",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-entitlement-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 2
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_companies"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_company_invitations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-invitation-reservation-CANDIDATE-NOT-APPROVED.sql",
+            "line": 8
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_business_memberships",
+        "eazinvoice_companies",
+        "eazinvoice_company_seat_reservations"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_company_kyc_decisions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 15
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Company KYC decision subject",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_company_kyc_submissions"
+      ],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_company_kyc_profiles",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 2
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+            "line": 39
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+            "line": 40
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Company KYC is workspace-scoped",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_companies"
+      ],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_company_kyc_submissions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 8
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+            "line": 18
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+            "line": 19
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Company KYC submission subject",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_company_kyc_profiles"
+      ],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_company_memberships",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/canonical-membership-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 8
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_business_memberships",
+        "eazinvoice_companies",
+        "eazinvoice_users"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_company_provisionings",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/026_company_provisioning.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/027_company_bootstrap_authority.sql",
+            "line": 18
+          },
+          {
+            "path": "database/migrations/027_company_bootstrap_authority.sql",
+            "line": 19
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_businesses"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_company_seat_reservations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-invitation-reservation-CANDIDATE-NOT-APPROVED.sql",
+            "line": 2
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_companies"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_compliance_obligations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+            "line": 82
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 26
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_compliance_rule_sets",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+            "line": 23
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_compliance_rules",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/006_compliance_engine_foundation.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_compliance_tasks",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/006_compliance_engine_foundation.sql",
+            "line": 23
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 79
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_credit_notes",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 14
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_customer_refunds",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+            "line": 72
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 18
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_customers",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 49
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 68
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-ownership-composite-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 16
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_documents",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/024_document_registry_foundation.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_financial_divergence_checks",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 47
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 93
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 94
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_financial_events",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+            "line": 91
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 9
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_financial_years",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 32
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_global_security_audit_events",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/035_global_security_audit.sql",
+            "line": 13
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/035_global_security_audit.sql",
+            "line": 27
+          }
+        ]
+      },
+      "classification": "global",
+      "classificationJustification": "global security audit infrastructure",
+      "ownership": "specialized-authority",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_invoice_items",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 113
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_invoices",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 76
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 70
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+            "line": 3
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 6
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 7
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-ownership-composite-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 18
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-ownership-composite-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 20
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_customers"
+      ],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_journal_entries",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/008_accounting_foundation.sql",
+            "line": 74
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 30
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 31
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 32
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 33
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 34
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 35
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 36
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 37
+          },
+          {
+            "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+            "line": 95
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 10
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 11
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 12
+          },
+          {
+            "path": "database/migrations/044_accounting_integrity_reversals_reconciliation.sql",
+            "line": 3
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-journal-ledger-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 4
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_journal_lines",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/009_accounting_journals_and_books.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 38
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 75
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_journal_entries",
+        "eazinvoice_ledger_accounts"
+      ],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_ledger_accounts",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/008_accounting_foundation.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 27
+          },
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 5
+          },
+          {
+            "path": "database/migrations/025_accounting_authority_alignment.sql",
+            "line": 3
+          },
+          {
+            "path": "database/migrations/027_company_bootstrap_authority.sql",
+            "line": 40
+          },
+          {
+            "path": "database/migrations/027_company_bootstrap_authority.sql",
+            "line": 41
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_ledger_entries",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/008_accounting_foundation.sql",
+            "line": 51
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 29
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_ledger_transactions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/008_accounting_foundation.sql",
+            "line": 27
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 28
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_legacy_snapshots",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/001_postgres_foundation.sql",
+            "line": 9
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_migrations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/001_postgres_foundation.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_opening_balance_details",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 61
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 31
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_opening_balance_sets",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 45
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 30
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_payment_allocations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/038_payment_allocations.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/038_payment_allocations.sql",
+            "line": 24
+          },
+          {
+            "path": "database/migrations/038_payment_allocations.sql",
+            "line": 25
+          },
+          {
+            "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+            "line": 15
+          },
+          {
+            "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+            "line": 17
+          },
+          {
+            "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+            "line": 23
+          },
+          {
+            "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+            "line": 25
+          },
+          {
+            "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+            "line": 4
+          },
+          {
+            "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+            "line": 6
+          },
+          {
+            "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+            "line": 12
+          },
+          {
+            "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+            "line": 14
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 12
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 13
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-payment-allocation-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 3
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+            "line": 4
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_invoices",
+        "eazinvoice_payment_allocations",
+        "eazinvoice_payments"
+      ],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_payment_refund_reservations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-payment-allocation-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 7
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_payment_reversals",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 16
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-refund-reversal-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_payments",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 183
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 72
+          },
+          {
+            "path": "database/migrations/015_vendor_bills_purchase_accounting.sql",
+            "line": 44
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 5
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 6
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 7
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+            "line": 4
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-idempotency-CANDIDATE-NOT-APPROVED.sql",
+            "line": 3
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_production_integrity_checks",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/022_production_data_integrity_rls.sql",
+            "line": 120
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_provider_events",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/036_razorpay_provider_events.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/037_razorpay_provider_event_outcomes.sql",
+            "line": 2
+          },
+          {
+            "path": "database/migrations/037_razorpay_provider_event_outcomes.sql",
+            "line": 3
+          },
+          {
+            "path": "database/migrations/037_razorpay_provider_event_outcomes.sql",
+            "line": 4
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_purchase_order_items",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 164
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_purchase_orders",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 132
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/007_purchase_order_payables.sql",
+            "line": 1
+          },
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 71
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_records",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/001_postgres_foundation.sql",
+            "line": 17
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/022_production_data_integrity_rls.sql",
+            "line": 21
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_reports",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 47
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 74
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_state_documents",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/002_postgres_state_document.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/022_production_data_integrity_rls.sql",
+            "line": 111
+          },
+          {
+            "path": "database/migrations/022_production_data_integrity_rls.sql",
+            "line": 112
+          },
+          {
+            "path": "database/migrations/043_global_state_service_role.sql",
+            "line": 15
+          },
+          {
+            "path": "database/migrations/043_global_state_service_role.sql",
+            "line": 16
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_subscriptions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 207
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 73
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_tax_registrations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+            "line": 5
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 24
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_tds_transactions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+            "line": 108
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 27
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_team_invitations",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/033_team_member_invitations_isolated_candidate.sql",
+            "line": 4
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/033_team_member_invitations_isolated_candidate.sql",
+            "line": 25
+          },
+          {
+            "path": "database/migrations/033_team_member_invitations_isolated_candidate.sql",
+            "line": 26
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_businesses"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_team_members",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/005_business_workspace_tables.sql",
+            "line": 22
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+            "line": 20
+          },
+          {
+            "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+            "line": 35
+          },
+          {
+            "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+            "line": 39
+          },
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 75
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_tenant_capability_secrets",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+            "line": 17
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+            "line": 25
+          },
+          {
+            "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+            "line": 26
+          },
+          {
+            "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+            "line": 27
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_transaction_authorization_context",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+            "line": 2
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_transaction_compliance_snapshots",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+            "line": 43
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 25
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_trusted_capabilities",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/trusted-capability-foundation-CANDIDATE-NOT-APPROVED.sql",
+            "line": 2
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_user_kyc_decisions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/user-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 14
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_user_kyc_submissions"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_user_kyc_profiles",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/user-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 2
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+            "line": 43
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+            "line": 44
+          }
+        ]
+      },
+      "classification": "user-owned",
+      "classificationJustification": "User KYC is account-scoped",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [
+          "user_id"
+        ],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "candidate ownership trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_users"
+      ],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_user_kyc_submissions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/user-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+            "line": 8
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+            "line": 14
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+            "line": 15
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_user_kyc_profiles",
+        "eazinvoice_users"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_users",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+            "line": 3
+          }
+        ]
+      },
+      "classification": "user-owned",
+      "classificationJustification": "individual account identity and User KYC subject",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [
+          "user_id"
+        ],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "candidate ownership trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_vendor_bills",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/015_vendor_bills_purchase_accounting.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 13
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_vendor_credits",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+            "line": 46
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 15
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_vendor_payment_reversals",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+            "line": 36
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 17
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_vendor_refunds",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+            "line": 109
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 19
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_vendors",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 21
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 69
+          }
+        ]
+      },
+      "classification": "company-owned",
+      "classificationJustification": "Group A structural decision: source proves direct company and parent-business ownership columns; historical population and activation remain separately gated.",
+      "ownership": "direct",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [
+          "business_id"
+        ],
+        "companyId": [
+          "company_id"
+        ]
+      },
+      "requiredCompositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": []
+    },
+    {
+      "table": "eazinvoice_year_end_close_history",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+            "line": 70
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 34
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_financial_years",
+        "eazinvoice_year_end_closes"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "eazinvoice_year_end_closes",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+            "line": 29
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 33
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "eazinvoice_financial_years"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "kyc_consents",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/042_kyc_authoritative_verification.sql",
+            "line": 10
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "kyc_verification_cases"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "kyc_decisions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/042_kyc_authoritative_verification.sql",
+            "line": 26
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 5
+          },
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 28
+          },
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 31
+          },
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 61
+          },
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 62
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "kyc_decisions",
+        "kyc_verification_cases"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "kyc_effective_decisions",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 17
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 63
+          },
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 64
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "kyc_decisions",
+        "kyc_verification_cases"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "kyc_evidence",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/042_kyc_authoritative_verification.sql",
+            "line": 20
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "kyc_verification_cases"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "kyc_provider_attempts",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/042_kyc_authoritative_verification.sql",
+            "line": 15
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "kyc_verification_cases"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "kyc_provider_events",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/042_kyc_authoritative_verification.sql",
+            "line": 32
+          }
+        ],
+        "alteredBy": []
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [
+        "kyc_verification_cases"
+      ],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    },
+    {
+      "table": "kyc_verification_cases",
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/042_kyc_authoritative_verification.sql",
+            "line": 2
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 59
+          },
+          {
+            "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+            "line": 60
+          }
+        ]
+      },
+      "classification": "historical-transition-dependent",
+      "classificationJustification": "Explicit source-reconciliation disposition: owner mapping and structural compatibility are required before activation.",
+      "ownership": "transition-dependent",
+      "requiredOwnership": {
+        "userId": [],
+        "businessId": [],
+        "companyId": []
+      },
+      "requiredCompositeUniqueKeys": [],
+      "requiredCompositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAuditChecks": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "dependencies": [],
+      "exceptions": [
+        "historical ownership mapping required"
+      ]
+    }
+  ]
+}

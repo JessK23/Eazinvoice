@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."); const dir=path.join(root,"database/design/option-b-corrected-track/implementation");
+test("R4.3.1 context is bound to backend and transaction identity",()=>{const s=fs.readFileSync(path.join(dir,"transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql"),"utf8"); for(const x of ["pg_backend_pid()","txid_current()","transaction_id","eazinvoice_establish_transaction_context","eazinvoice_current_company_authorized","FORCE ROW LEVEL SECURITY"]) assert.match(s,new RegExp(x.replace(/[()]/g,"\\$&"))); assert.doesNotMatch(s,/current_setting\(/);});
+test("R4.3.1 representative user/company predicates fail closed without context",()=>{const s=fs.readFileSync(path.join(dir,"transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql"),"utf8"); assert.match(s,/backend_pid=pg_backend_pid\(\)/); assert.match(s,/transaction_id=txid_current\(\)/); assert.match(s,/company_kyc_context_select/); assert.match(s,/user_kyc_context_select/);});
+test("R4.3.1 wrapper establishes context after database validation",()=>{const s=fs.readFileSync(path.join(root,"apps/api/src/trusted-authorized-transaction.mjs"),"utf8"); assert.ok(s.indexOf("eazinvoice_validate_capability") < s.indexOf("eazinvoice_establish_transaction_context"));});
+test("R4.3.1 candidate remains non-operational and migration-locked",()=>{const m=JSON.parse(fs.readFileSync(path.join(root,"database/migration-manifest-026-034.json"),"utf8")); assert.equal(m.migrations.some(x=>x.includes('CANDIDATE')),false); assert.match(fs.readFileSync(path.join(root,"scripts/migration-safety.mjs"),"utf8"),/execution is disabled/);});

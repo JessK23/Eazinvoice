@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "baselineVersion": "1.0",
+  "baselinePath": "docs/EAZINVOICE-MASTER-ARCHITECTURE-BASELINE-V1.0.md",
+  "baselineSha256": "66ED0EBEF2AB4AF26BF5BDF302953C13FA6137E1389D64DA8620F3E70BD55EF9",
+  "ownerApprovalDate": "2026-11-30",
+  "ownerApprovalPath": "docs/EAZINVOICE-MASTER-ARCHITECTURE-BASELINE-V1.0-OWNER-APPROVAL.md",
+  "ownerApprovalSha256": "BAE3CDF4105D74BFCB78D57988FE9C2747A317229AAB3BD1F1F683B8D1AD06D7",
+  "authorityIndexPath": "docs/EAZINVOICE-ARCHITECTURE-AUTHORITY-INDEX.md",
+  "targetArchitectureDirectory": "docs/eazinvoice-target-architecture/",
+  "targetArchitectureDocumentCount": 25,
+  "targetArchitectureInventory": "docs/EAZINVOICE-MASTER-ARCHITECTURE-BASELINE-SOURCE-INVENTORY.json",
+  "wp01R3DArchitectureVerification": "docs/EAZINVOICE-WP01-R3D-ARCHITECTURE-44-VERIFICATION.json",
+  "wp01R3DArchitectureVerificationCount": 44,
+  "policyReferences": [
+    "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+    "docs/EAZINVOICE-FINANCIAL-POSTING-AUTHORITY-AND-RECOGNITION-ADDENDUM-V1.0.md"
+  ],
+  "pendingRequirements": [
+    "All pending requirements explicitly recorded in the approved baseline remain open until independently accepted.",
+    "No database execution or operational activation is authorized by this adoption."
+  ],
+  "status": "adopted-offline-pending-independent-repository-acceptance",
+  "sourceVerification": "individual principal-source hashes recorded; target-directory inventory preserved; missing or changed artifacts remain explicit"
+}

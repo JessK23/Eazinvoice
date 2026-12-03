@@ -1,0 +1,9 @@
+Archive: docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-R1-SOURCE-REVIEW.zip
+Entries: 169
+Size: 257705 bytes
+SHA-256: C6D492856945433E33D1308103A2CEEA1C1037F5BE9D14BFD8F3AEE4F3709B56
+ZIP integrity: OpenRead succeeded
+Duplicate paths: 0
+Required review dependency scope: A2/A3 candidate SQL, gates, validators, tests, fixtures, reports and relevant source included
+Excluded: credentials, secrets, private keys, environment secrets, database dumps and personal records
+Classification: PARTIAL; no operational authorization is implied.

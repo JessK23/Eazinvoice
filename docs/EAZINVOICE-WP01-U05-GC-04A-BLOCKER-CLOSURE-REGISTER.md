@@ -1,0 +1,3 @@
+# Blocker Closure Register
+
+GC-A-B01: PARTIAL — prior wrappers recovered; compatibility documented. GC-A-B02: PARTIAL — synthetic Ed25519 boundary only; no independent production trust anchor. GC-A-B03: PARTIAL — synthetic exclusive claims; deployment durability/ACL unresolved. GC-A-B04: PARTIAL — preconnection checks only; postconnection identity unavailable. GC-A-B05: PARTIAL — fixed registry and 116 coverage gate; live collectors unavailable. GC-A-B06: PARTIAL — offline timeout/rollback harness; live transport semantics pending. GC-A-B07: PARTIAL — source migration inventory exists; blocked migration/runtime ledger state unresolved. GC-A-B08: PARTIAL — bound synthetic evidence; trusted runtime provenance unavailable.

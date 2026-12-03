@@ -1,0 +1,19 @@
+EazInvoice WP01-U05-R4A archive verification
+
+Repository archive: docs/EAZINVOICE-WP01-U05-R4A-SOURCE-REVIEW.zip
+Entries: 54
+Size: 70773 bytes
+SHA-256: 0925549B44A0E0B34A19A0831C64CF876F15304329242DA18F8D2108FDAAF5C9
+ZIP reopen/integrity: PASS
+Duplicate paths: 0
+Closure validator dependency included: scripts/a3-closure-register-validator.mjs
+
+Repository-only focused reproduction:
+- Unit05 suite: passed in isolated extraction.
+- Frozen Unit06 closure suite: blocked/fails in isolated extraction; the archive still lacks additional transitive dependencies required by the closure test. No implementation changes were made to compensate.
+
+Source evidence includes PostgreSQL REL_17_11 hashes and URLs in the R4A operator-contract document. The complete 44-artifact architecture inventory and full Unit06 residual register remain incomplete in the repository evidence available to this task.
+
+No Unit05/Unit06 SQL, verifier, test or descriptor was modified. No PostgreSQL connection, SQL execution, migration, role/grant, service, Docker, VM or production operation occurred.
+
+Classification: EAZINVOICE_BATCH_A3_WP01_U05_R4A_PARTIAL

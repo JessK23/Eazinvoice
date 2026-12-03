@@ -1,11 +1,11 @@
 import http from "node:http";
 import crypto from "node:crypto";
-import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { URL } from "node:url";
 import { createApi } from "./index.js";
+import { createLegacyFinancialStoreGuard } from "./legacy-financial-store-guard.js";
 import { createStore } from "./store.js";
 import {
   createCoreTableSyncPersistenceAdapter,
@@ -25,9 +25,19 @@ import {
   syncPurchaseOrderToCoreTable,
   syncSubscriptions,
 } from "./postgres-core-sync.js";
-import { hasPostgresConfig, validatePostgresConnection, validatePostgresSchema, withPostgresClient } from "./postgres.js";
+import { createConfiguredSessionAdapter, hasPostgresConfig, validatePostgresConnection, validatePostgresSchema, withPostgresClient, withPostgresConnection, withPostgresTransaction } from "./postgres.js";
 import { assertProductionConfig } from "./production-config.js";
+import { createSecureStartupDependencies } from "./secure-startup.js";
 import { createSessionStore } from "./session-store.js";
+import { AuthorizationError, createAuthorizationResolver, createServerSessionVerifier, PERMISSIONS } from "./authorization-contract.js";
+import { verifyDisposableDatabaseMarker } from "./e2e-bootstrap-guards.js";
+import { recordGlobalSessionRevocationAudit } from "./global-security-audit.js";
+import { createPostgresIdentityRepository } from "./postgres-identity-repository.js";
+import { createPostgresCompanyProvisioner } from "./postgres-company-provisioner.js";
+import { createPostgresBusinessSettingsRepository } from "./postgres-business-settings-repository.js";
+import { classifyRazorpaySubscriptionEvent, isStaleSubscriptionEvent } from "./razorpay-event-transition-policy.js";
+import { createPostgresSubscriptionRepository } from "./postgres-subscription-repository.js";
+import { createPostgresProviderEventRepository } from "./postgres-provider-event-repository.js";
 import { getFeatureRequirement, PLAN_CATALOG, resolvePlanUsageStatus } from "./plans.js";
 import {
   normalizeCountry,
@@ -36,6 +46,7 @@ import {
   isIndividualEntity,
   REQUIREMENT_PURPOSES,
   resolveFeatureEligibility,
+  resolveAccountActivationRequirements,
   resolveProfileRequirements,
 } from "./profile-requirements.js";
 import { sendSmtpMail } from "./smtp.js";
@@ -49,28 +60,38 @@ import {
 } from "./kyc-document-authority.js";
 import { generateBusinessDocumentPdfBytes } from "./business-document-pdf.js";
 import { archiveAuthoritativeBusinessDocumentPdf, findArchivedBusinessDocument, resolveBusinessDocumentFileName, safePdfDownloadName } from "./business-document-archive.js";
+import { createKycPersistenceService } from "./kyc-persistence-service.js";
+import { createKycDecisionAuthority } from "./kyc-decision-authority.js";
+import { createPostgresKycDecisionRepository } from "./postgres-kyc-decision-repository.js";
+import { createAccountingPeriodReadAdapter } from "./accounting-period-read-adapter.js";
+import { createAccountingPeriodWriteAdapters } from "./accounting-period-write-adapters.js";
+import { createPostgresCapabilityBroker, createVersionedCapabilityRequester } from "./postgres-capability-broker.js";
+import { createCompanyDataPlane } from "./company-data-plane.js";
+import { loadSecureApiLocalEnv } from "./local-env-loader.js";
 
-function loadLocalEnv() {
-  const envPath = [".env", ".env.example"]
-    .map((fileName) => path.join(process.cwd(), fileName))
-    .find((candidate) => fsSync.existsSync(candidate));
-  if (!envPath) return;
-  const raw = fsSync.readFileSync(envPath, "utf8");
-  for (const line of raw.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("#")) continue;
-    const eq = trimmed.indexOf("=");
-    if (eq === -1) continue;
-    const key = trimmed.slice(0, eq).trim();
-    let value = trimmed.slice(eq + 1).trim();
-    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
-      value = value.slice(1, -1);
-    }
-    if (!process.env[key]) process.env[key] = value;
+function normalizeCandidateAccountingPeriod(row) {
+  if (!row || typeof row !== "object" || Array.isArray(row)) throw new Error("Restricted accounting-period operation returned an invalid result.");
+  const value = (camel, snake = camel) => row[camel] !== undefined ? row[camel] : row[snake];
+  const normalized = {
+    id: value("id"),
+    businessId: value("businessId", "business_id"),
+    ownerUserId: value("ownerUserId", "owner_user_id"),
+    financialYear: value("financialYear", "financial_year"),
+    periodType: value("periodType", "period_type"),
+    periodKey: value("periodKey", "period_key"),
+    startDate: value("startDate", "start_date"),
+    endDate: value("endDate", "end_date"),
+    status: value("status"),
+    notes: value("notes"),
+  };
+  for (const field of ["id", "businessId", "periodType", "periodKey", "status"]) {
+    if (normalized[field] === undefined || normalized[field] === null || String(normalized[field]).trim() === "") throw new Error("Restricted accounting-period operation returned an incomplete result.");
   }
+  if (normalized.notes === undefined) normalized.notes = "";
+  return normalized;
 }
 
-loadLocalEnv();
+loadSecureApiLocalEnv();
 
 const ROOT = process.cwd();
 
@@ -780,6 +801,9 @@ function sendJson(res, status, payload) {
 }
 
 function knownRequestErrorStatus(error) {
+  if (error?.statusCode === 401) return 401;
+  if (error?.statusCode === 403) return 403;
+  if (error?.statusCode === 400) return 400;
   const message = String(error?.message || "");
   if (/Authentication required/i.test(message)) return 401;
   if (/access denied|team role cannot perform|Forbidden/i.test(message)) return 403;
@@ -999,6 +1023,9 @@ async function sanitizeAdminKycCompany(company = {}, uploadsDir = resolveUploads
     reviewStatus: lifecycle.reviewStatus,
     reviewNotes: company.reviewNotes || "",
     reviewedAt: company.reviewedAt || "",
+    verificationLabel: company.verificationLabel || "",
+    verificationMethod: company.verificationMethod || "",
+    submissionRevision: internationalReviewRevision(company),
     createdAt: company.createdAt || "",
     documents: await resolveCompanyKycDocuments(company, uploadsDir, options),
   };
@@ -1062,6 +1089,13 @@ function getAdminEmails() {
     "info@eazinvoice.com",
     "support@eazinvoice.com",
   ];
+  if (
+    String(process.env.NODE_ENV || "").trim().toLowerCase() === "test"
+    && String(process.env.EAZINVOICE_ENV || "").trim().toLowerCase() !== "production"
+    && String(process.env.EAZINVOICE_E2E_AUTH || "").trim().toLowerCase() === "true"
+  ) {
+    configured.push("global-admin@eazinvoice.test");
+  }
   return new Set(configured
     .flatMap((entry) => String(entry || "").split(","))
     .map((email) => email.trim().toLowerCase())
@@ -1073,17 +1107,24 @@ function usePostgresDashboardReports(options = {}) {
   const normalized = String(requested).trim().toLowerCase();
   if (["runtime", "json", "local", "false", "off"].includes(normalized)) return false;
   if (normalized === "postgres") return true;
-  return hasPostgresConfig();
+  return Boolean(options.tenantRuntimePool) && hasPostgresConfig();
 }
 
   async function resolvePlanSummary(api, user, previewPlan, options = {}) {
-    if (usePostgresEntitlements(options)) {
+    if (usePostgresEntitlements(options) || wantsPostgresStorage(options)) {
       try {
-        const summary = await summarizePostgresEntitlements(user, { previewPlan });
+        const summary = await summarizePostgresEntitlements(user, {
+          previewPlan,
+          businessId: options.businessId,
+          authoritativeFreeEntitlements: options.authoritativeFreeEntitlements === true,
+          kycReader: options.authoritativeKycReader,
+        });
         if (summary.available) return summary;
     } catch (error) {
-      console.warn("Postgres entitlement summary failed; falling back to runtime store.", error.message);
+        if (wantsPostgresStorage(options)) throw new Error("PostgreSQL subscription entitlements are unavailable.");
+        console.warn("Postgres entitlement summary failed; falling back to runtime store.", error.message);
     }
+      if (wantsPostgresStorage(options)) throw new Error("PostgreSQL subscription entitlements are unavailable.");
   }
     return api.getFreePlanSummary(user, { previewPlan });
   }
@@ -1122,30 +1163,32 @@ function usePostgresDashboardReports(options = {}) {
   }
 
 async function resolveUserSubscriptions(api, user, options = {}) {
-  if (usePostgresEntitlements(options)) {
+  if (usePostgresEntitlements(options) || wantsPostgresStorage(options)) {
     try {
       const result = await listPostgresSubscriptionsForUser(user.id);
       if (result.available) return result.subscriptions;
     } catch (error) {
+      if (wantsPostgresStorage(options)) throw new Error("PostgreSQL subscription entitlements are unavailable.");
       console.warn("Postgres subscription list failed; falling back to runtime store.", error.message);
     }
+    if (wantsPostgresStorage(options)) throw new Error("PostgreSQL subscription entitlements are unavailable.");
   }
   return api.listSubscriptions().filter((subscription) => subscription.userId === user.id);
 }
 
 function shouldSyncSubscriptionEntitlements(options = {}) {
   if (options.persist === false) return false;
-  return hasPostgresConfig() && (isCoreTableSyncEnabled(options) || usePostgresEntitlements(options));
+  return Boolean(options.tenantRuntimePool) && (isCoreTableSyncEnabled(options) || usePostgresEntitlements(options));
 }
 
 function shouldSyncInvoicePaymentReports(options = {}) {
   if (options.persist === false) return false;
-  return hasPostgresConfig() && (isCoreTableSyncEnabled(options) || usePostgresDashboardReports(options));
+  return Boolean(options.tenantRuntimePool) && (isCoreTableSyncEnabled(options) || usePostgresDashboardReports(options));
 }
 
 function shouldSyncPurchaseOrderReports(options = {}) {
   if (options.persist === false) return false;
-  return hasPostgresConfig() && (isCoreTableSyncEnabled(options) || usePostgresDashboardReports(options));
+  return Boolean(options.tenantRuntimePool) && (isCoreTableSyncEnabled(options) || usePostgresDashboardReports(options));
 }
 
 async function syncSchedulerInvoiceReportRows(result, source = "recurring-scheduler") {
@@ -1180,6 +1223,18 @@ async function syncSchedulerInvoiceReportRows(result, source = "recurring-schedu
 
 function adminRoleForEmail(email) {
   return getAdminEmails().has(String(email || "").trim().toLowerCase());
+}
+
+async function getUniqueUserByEmail(api, email) {
+  if (typeof api.findUserByEmail === "function") return api.findUserByEmail(email);
+  const matches = api.getUsersByEmail(String(email || ""));
+  if (matches.length > 1) {
+    const error = new Error("Multiple accounts match this email. Use the account's verified sign-in identity.");
+    error.code = "AMBIGUOUS_IDENTITY";
+    error.statusCode = 409;
+    throw error;
+  }
+  return matches[0] || null;
 }
 
 function adminPermissionsForEmail(email) {
@@ -1223,26 +1278,44 @@ function hasSubmittedKyc(company) {
   return requirement.complete && requirement.submitted;
 }
 
+function isInternationalCompany(company = {}) {
+  return normalizeCountry(company.country || company.kycCountry) !== "IN";
+}
+
+function internationalReviewRevision(company = {}) {
+  return crypto.createHash("sha256").update(JSON.stringify({
+    companyId: company.id || company.businessId || "",
+    country: company.country || company.kycCountry || "",
+    entityType: company.entityType || company.businessType || "",
+    identifierFingerprint: crypto.createHash("sha256").update(String(company.taxId || company.registrationNumber || "")).digest("hex"),
+    updatedAt: company.updatedAt || "",
+    documentIds: normalizeKycDocumentReferences(company.kycDocuments || []).map((entry) => entry.documentId),
+    documentNames: company.documentNames || [],
+  })).digest("hex");
+}
+
 function hasVerifiedKyc(company) {
   return resolveProfileRequirements({
     business: company,
     purpose: REQUIREMENT_PURPOSES.KYC_PAID_FEATURE,
   }).verified;
 }
-function evaluatePaidSubscriptionKycEligibility(api, user, { companyId = "", requireSpecificCompany = false } = {}) {
+async function evaluatePaidSubscriptionKycEligibility(api, user, { companyId = "", requireSpecificCompany = false, authoritativeKycStateRepository = null } = {}) {
   return evaluatePaidSubscriptionKycState(api, user, {
     companyId,
     requireSpecificCompany,
     requireVerified: true,
     missingStatusCode: 400,
+    authoritativeKycStateRepository,
   });
 }
 
-function evaluatePaidSubscriptionKycState(api, user, {
+async function evaluatePaidSubscriptionKycState(api, user, {
   companyId = "",
   requireSpecificCompany = false,
   requireVerified = false,
   missingStatusCode = 400,
+  authoritativeKycStateRepository = null,
 } = {}) {
   const companies = api.listCompanies(user);
   const normalizedCompanyId = String(companyId || "").trim();
@@ -1278,7 +1351,23 @@ function evaluatePaidSubscriptionKycState(api, user, {
     };
   }
 
-  const verified = hasVerifiedKyc(kycProfile);
+  let verified = hasVerifiedKyc(kycProfile);
+  if (requireVerified && authoritativeKycStateRepository?.getCompanyVerificationSnapshot) {
+    const snapshot = await authoritativeKycStateRepository.getCompanyVerificationSnapshot({
+      source: "server-authorized",
+      userId: user?.id,
+      businessId: kycProfile.businessId || kycProfile.id,
+      actorType: "AUTOMATED_SERVICE",
+      actorId: "feature-gate",
+    });
+    verified = Boolean(snapshot
+      && snapshot.businessId === (kycProfile.businessId || kycProfile.id)
+      && snapshot.currentState === "verified"
+      && snapshot.source === "online_provider"
+      && snapshot.evidenceValid === true
+      && snapshot.consentValid === true
+      && snapshot.manualOverride !== true);
+  }
   if (requireVerified && !verified) {
     return {
       ok: false,
@@ -1648,6 +1737,11 @@ function extractToken(req) {
   return null;
 }
 
+function mandatoryKycEnforcementEnabled(options = {}) {
+  if (options.mandatoryKycEnforcement === true) return true;
+  return ["1", "true", "yes", "on"].includes(String(process.env.EAZINVOICE_MANDATORY_KYC_ENFORCEMENT || "").trim().toLowerCase());
+}
+
 function isE2eAuthConfigured() {
   const env = String(process.env.EAZINVOICE_ENV || process.env.NODE_ENV || "development").trim().toLowerCase();
   return process.env.NODE_ENV === "test"
@@ -1846,12 +1940,168 @@ export function createServer(options = {}) {
     persist: options.persist !== false,
     persistenceAdapter,
   });
-  const api = createApi({ store });
+  const identityRepository = options.identityRepository
+    ?? (options.tenantRuntimePool
+      ? {
+          async findUserById(userId) {
+            return withPostgresClient((client) =>
+              createPostgresIdentityRepository({
+                query: client.query.bind(client),
+              }).findUserById(userId)
+            , { pool: options.tenantRuntimePool });
+          },
+          async listAuthorizedBusinesses(userId) {
+            return withPostgresClient((client) =>
+              createPostgresIdentityRepository({
+                query: client.query.bind(client),
+              }).listAuthorizedBusinesses(userId)
+            , { pool: options.tenantRuntimePool });
+          },
+          async findCompanyById(businessId) {
+            return withPostgresClient((client) =>
+              createPostgresIdentityRepository({
+                query: client.query.bind(client),
+              }).findCompanyById(businessId)
+            , { pool: options.tenantRuntimePool });
+          },
+          async resolveAuthorizedBusiness(userId, businessId) {
+            return withPostgresClient((client) =>
+              createPostgresIdentityRepository({
+                query: client.query.bind(client),
+              }).resolveAuthorizedBusiness(userId, businessId)
+            , { pool: options.tenantRuntimePool });
+          },
+        }
+      : null);
+  const companyProvisioner = options.companyProvisioner
+    ?? (options.tenantRuntimePool && process.env.EAZINVOICE_PROVISIONING_DATABASE_URL
+      ? createPostgresCompanyProvisioner({
+        connectionString: process.env.EAZINVOICE_PROVISIONING_DATABASE_URL,
+        expectedDatabaseName: process.env.EAZINVOICE_PROVISIONING_DATABASE_NAME,
+      })
+      : null);
+  const businessSettingsRepository = options.businessSettingsRepository
+    ?? (options.tenantRuntimePool
+      ? {
+        getByBusinessId: (businessId, ownerUserId) => withPostgresClient((client) => createPostgresBusinessSettingsRepository({ query: client.query.bind(client) }).getByBusinessId(businessId, ownerUserId), { pool: options.tenantRuntimePool }),
+        updateByBusinessId: (businessId, ownerUserId, patch) => withPostgresTransaction(async (client) => createPostgresBusinessSettingsRepository({ query: client.query.bind(client) }).updateByBusinessId(businessId, ownerUserId, patch), { pool: options.tenantRuntimePool, businessId, actorUserId: ownerUserId }),
+      }
+      : null);
+  const subscriptionRepository = options.subscriptionRepository
+    ?? (options.tenantRuntimePool
+      ? createPostgresSubscriptionRepository({
+        transaction: (callback) => withPostgresTransaction(callback, { pool: options.tenantRuntimePool, actorUserId: "verified-provider" }),
+      })
+      : null);
+  const providerEventRepository = options.providerEventRepository
+    ?? (options.tenantRuntimePool
+      ? createPostgresProviderEventRepository({
+        transaction: (callback) => withPostgresTransaction(callback, { pool: options.tenantRuntimePool, actorUserId: "verified-provider" }),
+      })
+      : null);
+  const guardedStore = createLegacyFinancialStoreGuard(store, {
+    enabled: options.acceptanceMode === "stage-1e-accounting" && options.legacyFinancialStoreGuard === true,
+    onViolation: options.onLegacyFinancialStoreViolation,
+  });
+  const authoritativeKycStateRepository = options.authoritativeKycStateRepository
+    || (options.tenantRuntimePool ? createKycPersistenceService({ pool: options.tenantRuntimePool }) : null);
+  const kycDecisionAuthority = options.kycDecisionAuthority
+    || (options.kycDecisionRepository ? createKycDecisionAuthority({ repository: options.kycDecisionRepository }) : null)
+    || (options.kycDecisionPool && options.kycDecisionWriterRole
+      ? createKycDecisionAuthority({
+        repository: createPostgresKycDecisionRepository({ pool: options.kycDecisionPool, expectedRole: options.kycDecisionWriterRole }),
+      })
+      : null);
+  const sessions = createSessionStore({ adapter: options.sessionAdapter ?? (process.env.EAZINVOICE_SESSION_DATABASE_URL ? createConfiguredSessionAdapter() : null) });
+  const authorizationResolver = identityRepository && (options.sessionAdapter || process.env.EAZINVOICE_SESSION_DATABASE_URL)
+    ? createAuthorizationResolver({
+      verifySession: createServerSessionVerifier({ getSession: (token) => sessions.get(token) }),
+      findUser: (userId) => identityRepository.findUserById(userId),
+      findCompany: (businessId) => identityRepository.findCompanyById(businessId),
+      findMembership: async ({ businessId, userId }) => identityRepository.resolveAuthorizedBusiness(userId, businessId),
+      verifyTrustedPrincipal: async () => null,
+    })
+    : null;
+  const restrictedAccountingPool = options.tenantRuntimePool || null;
+  const accountingDataPlane = options.companyDataPlane || (authorizationResolver && restrictedAccountingPool
+    ? createCompanyDataPlane({
+      pool: restrictedAccountingPool,
+      authorize: async ({ businessId, userId, permission }) => {
+        const actor = await identityRepository.findUserById(userId);
+        if (!actor || String(actor.account_status || actor.accountStatus || "").toLowerCase() !== "active") return null;
+        const company = await identityRepository.findCompanyById(businessId);
+        if (!company || String(company.status || "active").toLowerCase() !== "active") return null;
+        if (String(company.ownerUserId || company.owner_user_id || "") === userId) {
+          return { actorUserId: userId, businessId, authority: "company-owner", permission };
+        }
+        const membership = await identityRepository.resolveAuthorizedBusiness(userId, businessId);
+        if (!membership || String(membership.status || "").toLowerCase() !== "active") return null;
+        const expiresAt = membership.expiresAt || membership.expirationDate || membership.invitationExpiresAt;
+        if (expiresAt && new Date(expiresAt).getTime() <= Date.now()) return null;
+        const permissions = new Set(Array.isArray(membership.permissions) ? membership.permissions : []);
+        const role = String(membership.role || "").toLowerCase();
+        if (role === "owner" || role === "admin" || role === "accountant") permissions.add("accounting:read");
+        if (role === "owner" || role === "admin" || role === "accountant") permissions.add("accounting:write");
+        if (!permissions.has(permission)) return null;
+        return { actorUserId: userId, businessId, authority: "company-membership", permission, role };
+      },
+    })
+    : null);
+  const postgresAccountingMode = Boolean(options.tenantRuntimePool);
+  const accountingPeriodReadAdapter = authorizationResolver && postgresAccountingMode
+    ? createAccountingPeriodReadAdapter({
+      authorizeCompany: ({ sessionToken, businessId, permission }) => authorizationResolver.authorizeCompany({ sessionToken, businessId, permission }),
+      capabilityBroker: createPostgresCapabilityBroker({ pool: options.postgresBrokerPool }),
+      transaction: (context, operation) => withPostgresTransaction(operation, {
+        pool: options.tenantRuntimePool,
+        businessId: context.businessId,
+        actorUserId: context.actorUserId,
+        capability: context.capability,
+      }),
+    })
+    : null;
+  // Candidate-only composition. It is deliberately inert and never exposed to routes.
+  const versionedCapabilityRequester = options.enableVersionedCapabilityRequester === true
+    ? createVersionedCapabilityRequester({
+      authorizeCompany: authorizationResolver?.authorizeCompany,
+      pool: options.postgresBrokerPool,
+    })
+    : null;
+  const accountingPeriodWriteAdapters = options.enableAccountingPeriodWriteAdapters === true && versionedCapabilityRequester && postgresAccountingMode
+    ? createAccountingPeriodWriteAdapters({
+      authorizeCompany: ({ sessionToken, businessId, permission }) => authorizationResolver.authorizeCompany({ sessionToken, businessId, permission }),
+      versionedCapabilityRequester,
+      transaction: (context, operation) => withPostgresTransaction(operation, {
+        pool: options.tenantRuntimePool,
+        businessId: context.businessId,
+        actorUserId: context.actorUserId,
+        capability: context.capability,
+      }),
+    })
+    : null;
+  if (versionedCapabilityRequester && typeof options.onVersionedCapabilityRequesterConstructed === "function") {
+    options.onVersionedCapabilityRequesterConstructed(versionedCapabilityRequester);
+  }
+  if (accountingPeriodWriteAdapters && typeof options.onAccountingPeriodWriteAdaptersConstructed === "function") {
+    options.onAccountingPeriodWriteAdaptersConstructed(accountingPeriodWriteAdapters);
+  }
+  const candidateAccountingPeriodWritesEnabled = accountingPeriodWriteAdapters !== null;
+  const candidateAccountingPeriodUpdate = async ({ token, body } = {}) => {
+    if (!accountingPeriodWriteAdapters) throw new AuthorizationError("AUTHENTICATION_REQUIRED", "Restricted accounting-period writes are unavailable.");
+    const requiredFields = ["businessId", "periodId", "startDate", "endDate", "financialYear", "notes"];
+    if (requiredFields.some((field) => !Object.prototype.hasOwnProperty.call(body || {}, field))) throw new Error("Complete accounting-period update fields are required.");
+    const forbiddenFields = ["id", "ownerUserId", "owner_user_id", "status", "actorUserId", "workspaceOwnerUserId", "role", "permission", "authorization", "elevated"];
+    if (forbiddenFields.some((field) => Object.prototype.hasOwnProperty.call(body || {}, field))) throw new Error("Forbidden accounting-period update field.");
+    const result = await accountingPeriodWriteAdapters.update({ sessionToken: token, ...body });
+    return result?.rows?.[0] || result;
+  };
+  void versionedCapabilityRequester;
+  void accountingPeriodWriteAdapters;
+  const api = createApi({ store: guardedStore, identityRepository, companyProvisioner, businessSettingsRepository, subscriptionRepository, providerEventRepository, companyDataPlane: accountingDataPlane, accountingPeriodReadAdapter });
   const documentStorage = options.documentStorage ?? createDocumentStorage();
   const documentService = options.documentService ?? createDocumentService({ api, storage: documentStorage });
   const uploadsDir = documentStorage.rootDir || resolveUploadsDir();
   void documentService;
-  const sessions = createSessionStore();
   const oauthStates = createOAuthStateStore();
   const emailOtps = createEmailOtpStore();
   const useSupabaseEmailOtp = options.useSupabaseEmailOtp ?? isSupabaseEmailOtpConfigured();
@@ -1940,6 +2190,24 @@ export function createServer(options = {}) {
       companyId: providerEvidence.workspace.companyId || null,
       credentialVersionId: credentials.credentialVersionId || lineageCredentialVersionId,
     });
+    if (wantsPostgresStorage(options)) {
+      try {
+        await api.recordProviderEventOutcome({
+          provider: event.provider,
+          providerEventId: event.providerEventId,
+          providerOrderId: orderId,
+          providerPaymentId: paymentId,
+          eventType: event.eventType,
+          businessId: providerEvidence.business.id,
+          outcome: "PENDING_PROCESSING",
+          reasonCode: "LEGACY_FINANCIAL_TRANSACTION_BOUNDARY",
+          processingStatus: "pending_processing",
+          metadata: { source: "invoice-payment-request-recovery", paymentRequestId: providerEvidence.paymentRequest.id },
+        });
+      } catch (error) {
+        return { event: await api.updateProviderEvent(event.id, { processingStatus: "retryable_failure", errorCategory: "persistence", errorCode: "EVENT_EVIDENCE_UNAVAILABLE", lastError: error.message }) };
+      }
+    }
     const claim = await api.claimProviderEvent(event.id, {
       workerId: options.workerId || `server:${process.pid}`,
       leaseMs: options.leaseMs,
@@ -1990,7 +2258,14 @@ export function createServer(options = {}) {
         synced: false,
       };
     }
-    const subscriptions = api.listSubscriptions().filter((entry) => entry.userId === userId);
+    const authoritative = subscriptionRepository
+      ? await listPostgresSubscriptionsForUser(userId)
+      : { available: true, subscriptions: api.listSubscriptions().filter((entry) => entry.userId === userId) };
+    if (!authoritative.available) throw new Error("Authoritative subscription records are unavailable.");
+    const subscriptions = authoritative.subscriptions;
+    if (subscriptionRepository) {
+      return { synced: true, subscriptions: subscriptions.length, source: "postgres" };
+    }
     await withPostgresClient(async (client) => {
       await client.query("BEGIN");
       try {
@@ -2082,7 +2357,7 @@ export function createServer(options = {}) {
   }
 
   async function syncBusinessWorkspaceRows(source = "business-workspace-write") {
-    if (options.persist === false || !hasPostgresConfig() || !isCoreTableSyncEnabled(options)) {
+    if (options.persist === false || !options.tenantRuntimePool || !isCoreTableSyncEnabled(options)) {
       return {
         synced: false,
       };
@@ -2422,7 +2697,7 @@ export function createServer(options = {}) {
     return { ...result, businessWorkspaceSync };
   }
 
-  async function activateVerifiedRazorpayOrder(orderMeta, paymentId, orderId) {
+  async function activateVerifiedRazorpayOrder(orderMeta, paymentId, orderId, providerEvent = null) {
     if (!orderMeta) return null;
     const now = new Date().toISOString();
     await api.updateBillingOrder(orderId, {
@@ -2433,9 +2708,10 @@ export function createServer(options = {}) {
 
     if (orderMeta.kind === "subscription") {
       const subscriptionUser = api.getUserById(orderMeta.userId);
-      const eligibility = evaluatePaidSubscriptionKycEligibility(api, subscriptionUser, {
+      const eligibility = await evaluatePaidSubscriptionKycEligibility(api, subscriptionUser, {
         companyId: orderMeta.companyId || "",
         requireSpecificCompany: Boolean(orderMeta.companyId),
+        authoritativeKycStateRepository,
       });
       if (!eligibility.ok) {
         return {
@@ -2447,14 +2723,15 @@ export function createServer(options = {}) {
         };
       }
 
-      const existing = api.listSubscriptions().find((subscription) => (
-        subscription.gatewayOrderId === orderId || subscription.gatewayPaymentId === paymentId
-      ));
+      const existing = await api.findSubscriptionByGatewayReference({
+        gatewayOrderId: orderId,
+        gatewayPaymentId: paymentId,
+      });
       if (existing) {
         const entitlementSync = await syncUserSubscriptionEntitlements(existing.userId, "razorpay-duplicate-verification");
         return { ok: true, type: "subscription", subscription: existing, duplicate: true, entitlementSync };
       }
-      const subscription = await api.createSubscription({
+      const activationInput = {
         subscriberType: "individual",
         subscriberName: subscriptionUser?.name || subscriptionUser?.email || "Subscriber",
         companyId: orderMeta.companyId || eligibility.companyId || null,
@@ -2470,7 +2747,14 @@ export function createServer(options = {}) {
         gateway: "razorpay",
         gatewayPaymentId: paymentId,
         gatewayOrderId: orderId,
-      });
+        provider: "razorpay",
+        verifiedPayment: true,
+      };
+      const activation = providerEvent
+        ? await api.createVerifiedSubscriptionWithProviderEvent(activationInput, providerEvent)
+        : { subscription: await api.createVerifiedSubscription(activationInput), duplicate: false };
+      if (activation.duplicate) return { ok: true, type: "subscription", subscription: activation.subscription, duplicate: true };
+      const subscription = activation.subscription;
       const entitlementSync = await syncUserSubscriptionEntitlements(subscription.userId, "razorpay-activation");
       await recordBusinessAudit(subscriptionUser, {
         ownerUserId: subscription.userId,
@@ -2545,86 +2829,116 @@ export function createServer(options = {}) {
     const ownerEmail = String(body.email || e2eEmail("owner")).trim().toLowerCase();
     const betaOwnerEmail = String(body.betaOwnerEmail || e2eEmail("beta-owner")).trim().toLowerCase();
     const passwordHash = hashPassword(String(body.password || "EazInvoice-E2E-Only-Password-2026"));
-    const owner = await api.createUser({
-      name: String(body.name || "P2C Alpha Books"),
-      email: ownerEmail,
-      phone: "+919999999991",
-      mobileVerified: true,
-      emailVerified: true,
-      passwordHash,
-      subscriberType: "company",
-      registrant: {
-        name: "P2C E2E Owner",
-        designation: "Owner",
+    const fixture = await store.createE2eFixture({
+      owner: {
+        name: String(body.name || "P2C Alpha Books"),
         email: ownerEmail,
         phone: "+919999999991",
+        mobileVerified: true,
+        emailVerified: true,
+        passwordHash,
+        subscriberType: "company",
+        registrant: {
+          name: "P2C E2E Owner",
+          designation: "Owner",
+          email: ownerEmail,
+          phone: "+919999999991",
+        },
+        role: "user",
       },
-      role: "user",
-    });
-    const betaOwner = await api.createUser({
-      name: String(body.betaBusinessName || "P2C Beta Books"),
-      email: betaOwnerEmail,
-      phone: "+919999999992",
-      mobileVerified: true,
-      emailVerified: true,
-      passwordHash,
-      subscriberType: "company",
-      registrant: {
-        name: "P2C E2E Beta Owner",
-        designation: "Owner",
+      betaOwner: {
+        name: String(body.betaBusinessName || "P2C Beta Books"),
         email: betaOwnerEmail,
         phone: "+919999999992",
+        mobileVerified: true,
+        emailVerified: true,
+        passwordHash,
+        subscriberType: "company",
+        registrant: {
+          name: "P2C E2E Beta Owner",
+          designation: "Owner",
+          email: betaOwnerEmail,
+          phone: "+919999999992",
+        },
+        role: "user",
       },
-      role: "user",
+      ownerSubscription: {
+        plan: "business", amount: 9999, monthlyAmount: 999, annualAmount: 9999,
+        currency: "INR", billingCycle: "yearly", status: "active",
+      },
+      betaSubscription: {
+        plan: "business", amount: 9999, monthlyAmount: 999, annualAmount: 9999,
+        currency: "INR", billingCycle: "yearly", status: "active",
+      },
+    },
+    { testOnly: true, trustedCaller: "guarded-e2e-session", allowPartialExistingUsers: true },
+    );
+    if (String(process.env.EAZINVOICE_E2E_PG_BOOTSTRAP || "").trim().toLowerCase() !== "true") {
+      throw new Error("Disposable PostgreSQL fixture bootstrap is not enabled.");
+    }
+    const adminEmail = String(body.adminEmail || "").trim().toLowerCase();
+    if (!adminEmail) throw new Error("Disposable global administrator email is required.");
+    let adminUser = api.getUserByEmail(adminEmail);
+    if (adminUser && adminUser.role !== "admin") throw new Error("Disposable administrator identity is not global-admin authorized.");
+    if (!adminUser) {
+      adminUser = api.createUser({
+        name: "Disposable EazInvoice Administrator",
+        email: adminEmail,
+        phone: "+919999999993",
+        mobileVerified: true,
+        emailVerified: true,
+        passwordHash,
+        subscriberType: "individual",
+        role: "admin",
+      });
+    }
+    const expectedDatabaseMarker = String(process.env.EAZINVOICE_E2E_PG_MARKER || "");
+    const bootstrapDatabaseUrl = String(process.env.EAZINVOICE_E2E_BOOTSTRAP_DATABASE_URL || "").trim();
+    if (!bootstrapDatabaseUrl) throw new Error("Disposable PostgreSQL fixture bootstrap requires EAZINVOICE_E2E_BOOTSTRAP_DATABASE_URL.");
+    await withPostgresConnection(bootstrapDatabaseUrl, async (client) => {
+      await verifyDisposableDatabaseMarker((text) => client.query(text), expectedDatabaseMarker);
+      await client.query("BEGIN");
+      try {
+        for (const user of [fixture.owner, fixture.betaOwner, adminUser]) {
+          await client.query(
+            `insert into eazinvoice_users
+              (id, email, canonical_email, name, phone, subscriber_type, account_status,
+               email_verified, mobile_verified, is_admin, record, created_at, updated_at)
+             values ($1, $2, lower($2), $3, $4, $5, $6, $7, $8, $9, $10::jsonb,
+                     coalesce($11::timestamptz, now()), now())
+             on conflict (id) do update set
+               email = excluded.email, canonical_email = excluded.canonical_email,
+               name = excluded.name, phone = excluded.phone,
+               subscriber_type = excluded.subscriber_type,
+               account_status = excluded.account_status,
+               email_verified = excluded.email_verified,
+               mobile_verified = excluded.mobile_verified,
+               is_admin = excluded.is_admin,
+               record = excluded.record, updated_at = now()`,
+            [
+              String(user.id), String(user.email || ""), String(user.name || ""),
+              String(user.phone || ""), String(user.subscriberType || "free"),
+              String(user.accountStatus || "active"), Boolean(user.emailVerified),
+              Boolean(user.mobileVerified), user.role === "admin" || user.isAdmin === true,
+              JSON.stringify(user), user.createdAt || null,
+            ],
+          );
+        }
+        await client.query("COMMIT");
+      } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+      }
     });
-    const alphaBusiness = store.getBusinessById(owner.id);
-    const betaBusiness = store.getBusinessById(betaOwner.id);
-    await api.createSubscription({
-      subscriberType: "company",
-      subscriberName: owner.name,
-      userId: owner.id,
-      businessId: alphaBusiness?.id || null,
-      plan: "business",
-      amount: 9999,
-      monthlyAmount: 999,
-      annualAmount: 9999,
-      currency: "INR",
-      billingCycle: "yearly",
-      status: "active",
-      gateway: "e2e_local",
-      gatewayOrderId: `e2e_${owner.id}`,
-      gatewayPaymentId: `e2e_pay_${owner.id}`,
-    });
-    await api.createSubscription({
-      subscriberType: "company",
-      subscriberName: betaOwner.name,
-      userId: betaOwner.id,
-      businessId: betaBusiness?.id || null,
-      plan: "business",
-      amount: 9999,
-      monthlyAmount: 999,
-      annualAmount: 9999,
-      currency: "INR",
-      billingCycle: "yearly",
-      status: "active",
-      gateway: "e2e_local",
-      gatewayOrderId: `e2e_${betaOwner.id}`,
-      gatewayPaymentId: `e2e_pay_${betaOwner.id}`,
-    });
-    await store.createTeamMember({
-      ownerUserId: betaOwner.id,
-      businessId: betaBusiness?.id || null,
-      name: owner.name,
-      email: owner.email,
-      role: "accountant",
-      status: "active",
-      invitedByUserId: betaOwner.id,
-      acceptedUserId: owner.id,
-      inviteDeliveryStatus: "not_sent_e2e",
-    });
-    const token = sessions.create(owner);
+    const { owner, betaOwner, alphaBusiness, betaBusiness } = fixture;
+    const token = await sessions.create(owner);
+    const betaToken = await sessions.create(betaOwner);
+    const adminToken = await sessions.create(adminUser);
     return {
       token,
+      betaToken,
+      adminToken,
+      adminUser,
       user: owner,
       workspaces: api.listBusinessWorkspaces(owner),
       fixtures: {
@@ -2655,7 +2969,7 @@ export function createServer(options = {}) {
 
     if (url.pathname === "/profile/requirements" && req.method === "GET") {
       const requirementToken = extractToken(req);
-      const requirementSessionUser = requirementToken ? sessions.get(requirementToken) : null;
+      const requirementSessionUser = requirementToken ? await sessions.get(requirementToken) : null;
       const requirementUser = requirementSessionUser ? api.getUserById(requirementSessionUser.id) || requirementSessionUser : null;
       if (!requirementUser) {
         sendJson(res, 401, { error: "Unauthorized" });
@@ -2700,6 +3014,38 @@ export function createServer(options = {}) {
           featureRequiresKyc,
           documentType,
         }),
+      });
+      return;
+    }
+
+    if (url.pathname === "/account/activation" && req.method === "GET") {
+      const activationToken = extractToken(req);
+      const requestedBusinessId = String(url.searchParams.get("businessId") || "").trim();
+      if (!authorizationResolver || !requestedBusinessId || !activationToken) {
+        sendJson(res, !activationToken ? 401 : 400, { error: !activationToken ? "Unauthorized" : "An explicit businessId is required." });
+        return;
+      }
+      let authorization;
+      try {
+        authorization = await authorizationResolver.authorizeCompany({ sessionToken: activationToken, businessId: requestedBusinessId, permission: PERMISSIONS.READ });
+      } catch (error) {
+        if (error instanceof AuthorizationError && ["AUTHENTICATION_REQUIRED", "ACCOUNT_NOT_ACTIVE"].includes(error.code)) {
+          sendJson(res, 401, { error: "Unauthorized" });
+          return;
+        }
+        if (error instanceof AuthorizationError && ["COMPANY_NOT_FOUND", "COMPANY_INACTIVE", "MEMBERSHIP_NOT_AUTHORIZED", "PERMISSION_DENIED"].includes(error.code)) {
+          sendJson(res, 403, { error: "Company access denied" });
+          return;
+        }
+        throw error;
+      }
+      const activation = resolveAccountActivationRequirements({
+        user: authorization.user,
+        companies: [authorization.company],
+      });
+      sendJson(res, 200, {
+        enforcementEnabled: mandatoryKycEnforcementEnabled(options),
+        activation,
       });
       return;
     }
@@ -2855,7 +3201,46 @@ export function createServer(options = {}) {
           return;
         }
         if (orderMeta) {
-          const activated = await activateVerifiedRazorpayOrder(orderMeta, paymentId, orderId);
+          const transition = classifyRazorpaySubscriptionEvent({
+            eventType: event,
+            providerEventId,
+            providerPaymentId: paymentId,
+            paymentStatus: String(payload.status || payload.payment_status || "").toLowerCase(),
+            amountValid: true,
+            currencyValid: true,
+          });
+          if (!transition.mutateSubscription || isStaleSubscriptionEvent({
+            currentPaymentId: orderMeta.gatewayPaymentId || "",
+            providerPaymentId: paymentId,
+          })) {
+            if (wantsPostgresStorage(options)) {
+              if (!providerEventId) {
+                sendJson(res, 400, { error: "Verified Razorpay event identity is required." });
+                return;
+              }
+              try {
+                await api.recordProviderEventOutcome({
+                  provider: "razorpay", providerEventId, providerOrderId: orderId, providerPaymentId: paymentId,
+                  eventType: event, businessId: orderMeta.businessId || null, subscriptionId: orderMeta.subscriptionId || null,
+                  outcome: transition.action === "pending" ? "PENDING_POLICY" : "IGNORED_STALE",
+                  reasonCode: transition.reason || "stale-event", processingStatus: "recorded",
+                  metadata: { source: "subscription-order-webhook" },
+                });
+              } catch {
+                sendJson(res, 503, { error: "Razorpay event evidence could not be durably recorded." });
+                return;
+              }
+            }
+            sendJson(res, 202, { ok: true, accepted: true, transition: transition.action, reason: transition.reason || "stale-event" });
+            return;
+          }
+          if (wantsPostgresStorage(options) && !providerEventId) {
+            sendJson(res, 400, { error: "Verified Razorpay subscription webhook is missing its provider event identity." });
+            return;
+          }
+          const activated = await activateVerifiedRazorpayOrder(orderMeta, paymentId, orderId, wantsPostgresStorage(options)
+            ? { provider: "razorpay", providerEventId, eventType: event }
+            : null);
           if (!activated) {
             sendJson(res, 404, { error: "Razorpay order could not be activated" });
             return;
@@ -2895,7 +3280,13 @@ export function createServer(options = {}) {
       try {
         const body = await readBody(req);
         const mode = body.mode || "login";
-        const existing = api.getUserByEmail(body.email ?? "");
+        let existing;
+        try {
+          existing = await getUniqueUserByEmail(api, body.email ?? "");
+        } catch {
+          sendJson(res, 400, { error: "Unable to process this account request.", code: "IDENTITY_RESOLUTION_FAILED" });
+          return;
+        }
         if (mode === "signup" && existing) {
           sendJson(res, 409, {
             error: "You have already registered. Please login.",
@@ -2999,7 +3390,13 @@ export function createServer(options = {}) {
         sendJson(res, 401, { error: error.message });
         return;
       }
-      const existing = api.getUserByEmail(body.email ?? "");
+      let existing;
+      try {
+        existing = await getUniqueUserByEmail(api, body.email ?? "");
+      } catch (error) {
+        sendJson(res, 400, { error: "Unable to process this account request.", code: "IDENTITY_RESOLUTION_FAILED" });
+        return;
+      }
       let passwordHash;
       let registrant;
       const normalizedPhone = normalizePhone(body.phone);
@@ -3038,14 +3435,20 @@ export function createServer(options = {}) {
         sendJson(res, 503, { error: "Registration is temporarily unavailable. Please try again.", code: "REGISTRATION_UNAVAILABLE" });
         return;
       }
-      const token = sessions.create(user);
+      const token = await sessions.create(user);
       sendJson(res, 201, { user, token });
       return;
     }
 
     if (url.pathname === "/auth/login" && req.method === "POST") {
       const body = await readBody(req);
-      const existing = api.getUserByEmail(body.email ?? "");
+      let existing;
+      try {
+        existing = await getUniqueUserByEmail(api, body.email ?? "");
+      } catch (error) {
+        sendJson(res, 401, { error: "Invalid email, password, or OTP", code: "IDENTITY_RESOLUTION_FAILED" });
+        return;
+      }
       if (!existing) {
         sendJson(res, 401, { error: "Invalid email, password, or OTP" });
         return;
@@ -3085,14 +3488,20 @@ export function createServer(options = {}) {
           emailVerified: true,
         })
         : null);
-      const token = sessions.create(user);
+      const token = await sessions.create(user);
       sendJson(res, 200, { user, token });
       return;
     }
 
     if (url.pathname === "/auth/password-reset" && req.method === "POST") {
       const body = await readBody(req);
-      const existing = api.getUserByEmail(body.email ?? "");
+      let existing;
+      try {
+        existing = await getUniqueUserByEmail(api, body.email ?? "");
+      } catch (error) {
+        sendJson(res, 400, { error: "Unable to reset password. Check the email and OTP, then try again.", code: "IDENTITY_RESOLUTION_FAILED" });
+        return;
+      }
       if (!existing) {
         sendJson(res, 400, { error: "Unable to reset password. Check the email and OTP, then try again." });
         return;
@@ -3259,7 +3668,13 @@ export function createServer(options = {}) {
         return;
       }
 
-      const existing = api.getUserByEmail(profile.email || "");
+      let existing;
+      try {
+        existing = await getUniqueUserByEmail(api, profile.email || "");
+      } catch (error) {
+        failAuth("Unable to complete authenticated identity resolution.");
+        return;
+      }
       const user = existing
         ? promoteAdmin(await api.updateUserAuthDetails(existing.id, { emailVerified: true }))
         : promoteAdmin(await api.createUser({
@@ -3269,7 +3684,7 @@ export function createServer(options = {}) {
           role: adminRoleForEmail(profile.email) ? "admin" : "user",
           permissions: adminPermissionsForEmail(profile.email),
         }));
-      const token = sessions.create(user);
+      const token = await sessions.create(user);
 
       if (oauthClient === "mobile") {
         const deepLinkBase = String(process.env.MOBILE_APP_URL || "eazinvoice://auth/callback").trim();
@@ -3443,9 +3858,16 @@ if (url.pathname === "/wordpress/connection" && req.method === "POST") {
       return;
     }
 
+    if (url.pathname === "/auth/logout" && req.method === "POST") {
+      const logoutToken = extractToken(req);
+      if (logoutToken) await sessions.revoke(logoutToken);
+      sendJson(res, 200, { ok: true });
+      return;
+    }
+
     const token = extractToken(req);
-    const sessionUser = token ? sessions.get(token) : null;
-    const user = sessionUser ? api.getUserById(sessionUser.id) || sessionUser : null;
+    const sessionUser = token ? await sessions.get(token) : null;
+    const user = sessionUser ? await api.resolveAuthenticatedUser(sessionUser.id, sessionUser) : null;
     if (!user) {
       sendJson(res, 401, { error: "Unauthorized" });
       return;
@@ -3469,6 +3891,75 @@ if (url.pathname === "/wordpress/connection" && req.method === "POST") {
           planPreview: previewPlan,
         },
       });
+      return;
+    }
+
+    if (mandatoryKycEnforcementEnabled(options)) {
+      const activation = resolveAccountActivationRequirements({
+        user,
+        companies: api.listCompanies(user),
+      });
+      const activationAllowedPaths = new Set([
+        "/account/activation",
+        "/profile/requirements",
+        "/auth/logout",
+      ]);
+      if (!activation.complete && !activationAllowedPaths.has(url.pathname)) {
+        sendJson(res, 428, {
+          error: "Complete Account Activation before operational access.",
+          code: "ACCOUNT_ACTIVATION_REQUIRED",
+          activation,
+        });
+        return;
+      }
+    }
+
+    if (url.pathname === "/admin/sessions/revoke" && req.method === "POST") {
+      if (!isConfiguredAdminUser(user)) {
+        sendJson(res, 403, { error: "Forbidden" });
+        return;
+      }
+      const body = await readBody(req);
+      const targetToken = String(body.sessionToken || "").trim();
+      if (!targetToken || targetToken.length > 512) {
+        sendJson(res, 400, { error: "A valid target session is required." });
+        return;
+      }
+      try {
+        await sessions.revoke(targetToken, { userId: user.id, scope: "global-admin" });
+      } catch (error) {
+        sendJson(res, 503, { error: "Session revocation is temporarily unavailable." });
+        return;
+      }
+      const targetReference = crypto.createHash("sha256").update(targetToken, "utf8").digest("hex");
+      try {
+        if (wantsPostgresStorage(options)) {
+          await recordGlobalSessionRevocationAudit({
+            actorUserId: user.id,
+            targetSessionReference: targetReference,
+            metadata: { scope: "global-admin" },
+            idempotencyKey: `session.revoked:${user.id}:${targetReference}`,
+          });
+        } else {
+          await api.recordBusinessAuditEvent(user, {
+            category: "security",
+            action: "session.revoked",
+            outcome: "success",
+            targetType: "session",
+            targetId: targetReference,
+            message: "An administrator revoked an authenticated session.",
+            metadata: { scope: "global-admin", targetSessionReference: targetReference },
+          });
+        }
+      } catch (error) {
+        console.error("ADMIN_SESSION_REVOCATION_AUDIT_FAILURE", {
+          code: error?.code || "AUDIT_PERSISTENCE_FAILURE",
+          message: String(error?.message || "audit persistence failed").replace(/[\r\n]+/g, " ").slice(0, 240),
+        });
+        sendJson(res, 503, { error: "Session was revoked, but the security audit could not be persisted." });
+        return;
+      }
+      sendJson(res, 200, { ok: true });
       return;
     }
 
@@ -3859,23 +4350,98 @@ if (url.pathname === "/wordpress/connection" && req.method === "POST") {
         return;
       }
       const companyId = url.pathname.split("/")[3];
-      const action = String(url.searchParams.get("action") || "approve").toLowerCase();
-      const body = await readBody(req).catch(() => ({}));
-      const reason = String(body.reason || body.notes || "").trim();
-      if (action === "reject" && !reason) {
-        sendJson(res, 400, { error: "Rejection reason is required." });
-        return;
-      }
-      const updated = await api.updateCompanyKyc(companyId, {
-        kycStatus: action === "approve" ? "verified" : "rejected",
-        reviewStatus: action === "approve" ? "approved" : "rejected",
-        reviewNotes: reason || (action === "approve" ? "KYC approved" : "KYC rejected"),
-        reviewedAt: new Date().toISOString(),
-      });
-      if (!updated) {
+      const action = String(url.searchParams.get("action") || "").toLowerCase();
+      const company = api.listCompanies().find((entry) => entry.id === companyId);
+      if (!company) {
         sendJson(res, 404, { error: "Company not found" });
         return;
       }
+      if (action === "approve") {
+        if (!isInternationalCompany(company)) {
+          sendJson(res, 403, { error: "Indian company approval requires authoritative online verification.", code: "ONLINE_VERIFICATION_REQUIRED" });
+          return;
+        }
+        const body = await readBody(req).catch(() => ({}));
+        const expectedRevision = internationalReviewRevision(company);
+        if (body.submissionRevision && body.submissionRevision !== expectedRevision) {
+          sendJson(res, 409, { error: "The submission changed. Reload the review before deciding.", code: "STALE_REVIEW_REVISION" });
+          return;
+        }
+        const requirements = resolveProfileRequirements({ business: company, purpose: REQUIREMENT_PURPOSES.KYC_PAID_FEATURE });
+        const documents = await resolveCompanyKycDocuments(company, uploadsDir, { api, documentService, reconcile: true });
+        if (!requirements.complete || !documents.length || documents.some((document) => document.available === false)) {
+          sendJson(res, 400, { error: "International company profile and all submitted documents must be complete and accessible before approval.", code: "INCOMPLETE_REVIEW_SUBMISSION" });
+          return;
+        }
+        if (!kycDecisionAuthority) {
+          sendJson(res, 503, { error: "Authoritative KYC decision persistence is unavailable.", code: "KYC_AUTHORITY_UNAVAILABLE" });
+          return;
+        }
+        const decision = await kycDecisionAuthority.submit({ userId: user.id, permissions: user.permissions || [] }, {
+          businessId: company.businessId || company.id,
+          subjectUserId: company.ownerUserId,
+          decision: "approved",
+          verificationMethod: "manual_review",
+          reason: String(body.notes || "").trim() || "KYC approved by authorized reviewer",
+          decisionId: body.decisionId,
+        });
+        if (!decision) {
+          sendJson(res, 503, { error: "Authoritative KYC decision was not committed.", code: "KYC_DECISION_NOT_COMMITTED" });
+          return;
+        }
+        const updated = await api.updateCompanyKyc(companyId, {
+          kycStatus: "verified",
+          reviewStatus: "approved",
+          reviewNotes: String(body.notes || "").trim(),
+          reviewedAt: new Date().toISOString(),
+          reviewedByUserId: user.id,
+          verificationMethod: "manual_platform_review",
+          authoritativeDecisionId: decision.decisionId,
+          verificationLabel: "Verified by EazInvoice",
+          verificationSubmissionRevision: expectedRevision,
+        });
+        await recordBusinessAudit(user, { businessId: company.businessId || company.id, eventType: "international_kyc_review", action: "approved", metadata: { companyId, submissionRevision: expectedRevision, reviewerUserId: user.id } }, { previewPlan }, "international-kyc-review-approved");
+        sendJson(res, 200, await sanitizeAdminKycCompany(updated, uploadsDir, { api, documentService }));
+        return;
+      }
+      if (!["reject", "revoke", "request_documents"].includes(action)) {
+        sendJson(res, 400, { error: "Unsupported KYC review action.", code: "UNSUPPORTED_KYC_REVIEW_ACTION" });
+        return;
+      }
+      const body = await readBody(req).catch(() => ({}));
+      const reason = String(body.reason || body.notes || "").trim();
+      if (!reason && action !== "request_documents") {
+        sendJson(res, 400, { error: "A review reason is required." });
+        return;
+      }
+      const reviewState = action === "request_documents" ? "additional_documents_required" : "rejected";
+      if (["reject", "revoke"].includes(action) && !kycDecisionAuthority) {
+        sendJson(res, 503, { error: "Authoritative KYC decision persistence is unavailable.", code: "KYC_AUTHORITY_UNAVAILABLE" });
+        return;
+      }
+      if (["reject", "revoke"].includes(action)) {
+        const decision = await kycDecisionAuthority.submit({ userId: user.id, permissions: user.permissions || [] }, {
+          businessId: company.businessId || company.id,
+          subjectUserId: company.ownerUserId,
+          decision: action === "revoke" ? "revoked" : "rejected",
+          verificationMethod: "manual_review",
+          reason,
+          decisionId: body.decisionId,
+        });
+        if (!decision) {
+          sendJson(res, 503, { error: "Authoritative KYC decision was not committed.", code: "KYC_DECISION_NOT_COMMITTED" });
+          return;
+        }
+      }
+      const updated = await api.updateCompanyKyc(companyId, {
+        kycStatus: reviewState,
+        reviewStatus: reviewState,
+        reviewNotes: reason,
+        reviewedAt: new Date().toISOString(),
+        reviewedByUserId: user.id,
+        verificationMethod: "manual_platform_review",
+      });
+      await recordBusinessAudit(user, { businessId: company.businessId || company.id, eventType: "international_kyc_review", action, metadata: { companyId, reviewerUserId: user.id, reason } }, { previewPlan }, `international-kyc-review-${action}`);
       sendJson(res, 200, await sanitizeAdminKycCompany(updated, uploadsDir, { api, documentService }));
       return;
     }
@@ -3942,6 +4508,14 @@ if (url.pathname === "/wordpress/connection" && req.method === "POST") {
           sendJson(res, status, { error: error.message || "Invalid upload payload" });
           return;
         }
+      }
+      if (targetCompany && isInternationalCompany(targetCompany)) {
+        await api.updateCompanyKyc(targetCompany.id, {
+          kycStatus: "pending_review",
+          reviewStatus: "pending_review",
+          kycMode: "manual-international",
+          reviewNotes: "",
+        });
       }
       sendJson(res, 201, { files: stored });
       return;
@@ -4018,10 +4592,18 @@ if (url.pathname.startsWith("/admin/users/") && req.method === "PATCH") {
     }
 
     if (url.pathname === "/companies" && req.method === "GET") {
-      sendJson(res, 200, api.listCompanies(user, {
+      try {
+        sendJson(res, 200, await api.listAuthorizedCompanies(user, {
         previewPlan,
         workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
+        businessId: url.searchParams.get("businessId") || null,
       }));
+      } catch (error) {
+        sendJson(res, error?.code === "TENANT_ACCESS_DENIED" ? 403 : 400, {
+          error: error.message,
+          ...(error?.code ? { code: error.code } : {}),
+        });
+      }
       return;
     }
 
@@ -4058,7 +4640,8 @@ if (url.pathname.startsWith("/admin/users/") && req.method === "PATCH") {
       }
       const legacyDerived = deriveLegacyKycMetadataFromReferences(authoritativeKycDocuments);
 
-      sendJson(res, 201, api.createCompany({
+      try {
+        const created = await api.createCompanyForUser(user, {
         ...body,
         ownerUserId: workspace.ownerUserId,
         businessId: workspace.businessId,
@@ -4078,7 +4661,14 @@ if (url.pathname.startsWith("/admin/users/") && req.method === "PATCH") {
           country: body.country || body.kycCountry,
           entityType,
         }),
-      }));
+        });
+        sendJson(res, 201, created);
+      } catch (error) {
+        sendJson(res, error?.code === "PROVISIONING_UNAVAILABLE" ? 503 : 400, {
+          error: error.message,
+          ...(error?.code ? { code: error.code } : {}),
+        });
+      }
       return;
     }
 
@@ -4164,11 +4754,16 @@ if (url.pathname === "/customers" && req.method === "GET") {
 
     if (url.pathname === "/customers" && req.method === "POST") {
       const body = await readBody(req);
-      if (!await sendPlanLimitIfBlocked(res, api, user, previewPlan, options, { customers: 1 })) return;
+      const workspace = api.resolveRecordsWorkspaceAccess(user, {
+        previewPlan,
+        workspaceOwnerUserId: body.workspaceOwnerUserId || null,
+        businessId: body.businessId || null,
+      }, "writeRecords");
+      if (!await sendPlanLimitIfBlocked(res, api, workspace.owner, previewPlan, { ...options, businessId: workspace.businessId }, { customers: 1 })) return;
       sendJson(res, 201, api.createCustomer({
         ...body,
-        ownerUserId: body.workspaceOwnerUserId || user.id,
-        businessId: body.businessId || null,
+        ownerUserId: workspace.ownerUserId,
+        businessId: workspace.businessId,
       }, { user, previewPlan, workspaceOwnerUserId: body.workspaceOwnerUserId || null, businessId: body.businessId || null }));
       return;
     }
@@ -4322,11 +4917,12 @@ if (url.pathname === "/customers" && req.method === "GET") {
             sendJson(res, 400, { error: "Choose a valid paid plan." });
             return;
           }
-          const eligibility = evaluatePaidSubscriptionKycState(api, user, {
+          const eligibility = await evaluatePaidSubscriptionKycState(api, user, {
             companyId: body.companyId || "",
             requireSpecificCompany: Boolean(body.companyId),
             requireVerified: true,
             missingStatusCode: 409,
+            authoritativeKycStateRepository,
           });
           if (!eligibility.ok) {
             sendJson(res, eligibility.statusCode || 409, {
@@ -4485,11 +5081,12 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname === "/subscriptions" && req.method === "POST") {
       const body = await readBody(req);
       if (isPaidPlan(body)) {
-        const eligibility = evaluatePaidSubscriptionKycState(api, user, {
+        const eligibility = await evaluatePaidSubscriptionKycState(api, user, {
           companyId: body.companyId || "",
           requireSpecificCompany: Boolean(body.companyId),
           requireVerified: false,
           missingStatusCode: 400,
+          authoritativeKycStateRepository,
         });
         if (!eligibility.ok) {
           sendJson(res, eligibility.statusCode || 400, {
@@ -4539,7 +5136,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
       const subscriptionLifecycleMatch = url.pathname.match(/^\/subscriptions\/([^/]+)\/(cancel|renew|downgrade)$/);
       if (subscriptionLifecycleMatch && req.method === "POST") {
         const [, subscriptionId, action] = subscriptionLifecycleMatch;
-        const existing = api.getSubscription(subscriptionId);
+        const existing = await api.getAuthoritativeSubscription(subscriptionId);
         if (!existing) {
           sendJson(res, 404, { error: "Subscription not found" });
           return;
@@ -4562,9 +5159,10 @@ if (url.pathname === "/customers" && req.method === "GET") {
           });
           if (renewingPaidPlan) {
             const subscriptionUser = api.getUserById(existing.userId);
-            const eligibility = evaluatePaidSubscriptionKycEligibility(api, subscriptionUser, {
+            const eligibility = await evaluatePaidSubscriptionKycEligibility(api, subscriptionUser, {
               companyId: existing.companyId || body.companyId || "",
               requireSpecificCompany: Boolean(existing.companyId || body.companyId),
+              authoritativeKycStateRepository,
             });
             if (!eligibility.ok) {
               sendJson(res, eligibility.statusCode, {
@@ -4594,9 +5192,10 @@ if (url.pathname === "/customers" && req.method === "GET") {
           }
           if (isPaidPlan({ plan: targetPlan.plan, amount: annualPlanCharge(targetPlan) })) {
             const subscriptionUser = api.getUserById(existing.userId);
-            const eligibility = evaluatePaidSubscriptionKycEligibility(api, subscriptionUser, {
+            const eligibility = await evaluatePaidSubscriptionKycEligibility(api, subscriptionUser, {
               companyId: existing.companyId || body.companyId || "",
               requireSpecificCompany: Boolean(existing.companyId || body.companyId),
+              authoritativeKycStateRepository,
             });
             if (!eligibility.ok) {
               sendJson(res, eligibility.statusCode, {
@@ -4657,7 +5256,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     }
 
     if (url.pathname === "/accounting/summary" && req.method === "GET") {
-      if (!hasPostgresConfig()) {
+      if (!options.tenantRuntimePool) {
         sendJson(res, 200, {
           available: false,
           reason: "Postgres is not configured.",
@@ -4692,6 +5291,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
         const body = await readBody(req);
         const workspace = api.resolveRecordsWorkspaceAccess(user, {
           previewPlan,
+          businessId: body.businessId || body.companyId || null,
           workspaceOwnerUserId: body.workspaceOwnerUserId || null,
         }, "writeRecords");
         sendJson(res, 201, await api.createLedgerAccount(user, body, {
@@ -4717,11 +5317,39 @@ if (url.pathname === "/customers" && req.method === "GET") {
 
     if (url.pathname === "/accounting/event-ledger" && req.method === "GET") {
       try {
-        sendJson(res, 200, api.listAccountingEventLedger(user, {
+        sendJson(res, 200, await api.listAccountingEventLedger(user, {
           previewPlan,
           workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
           businessId: url.searchParams.get("businessId") || null,
         }));
+      } catch (error) {
+        sendJson(res, knownRequestErrorStatus(error), { error: error.message });
+      }
+      return;
+    }
+
+    if (url.pathname === "/accounting/ledger-transactions" && req.method === "GET") {
+      try {
+        sendJson(res, 200, await api.listLedgerTransactions(user, Object.fromEntries(url.searchParams.entries())));
+      } catch (error) {
+        sendJson(res, knownRequestErrorStatus(error), { error: error.message });
+      }
+      return;
+    }
+
+    if (url.pathname === "/accounting/reconciliation" && req.method === "GET") {
+      try {
+        sendJson(res, 200, await api.reconcileAccounting(user, Object.fromEntries(url.searchParams.entries())));
+      } catch (error) {
+        sendJson(res, knownRequestErrorStatus(error), { error: error.message });
+      }
+      return;
+    }
+
+    if (url.pathname === "/accounting/journals/reverse" && req.method === "POST") {
+      try {
+        const body = await readBody(req);
+        sendJson(res, 201, await api.reverseJournal(user, body, { businessId: body.businessId || null }));
       } catch (error) {
         sendJson(res, knownRequestErrorStatus(error), { error: error.message });
       }
@@ -4742,6 +5370,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
         const body = await readBody(req);
         const workspace = api.resolveRecordsWorkspaceAccess(user, {
           previewPlan,
+          businessId: body.businessId || body.companyId || null,
           workspaceOwnerUserId: body.workspaceOwnerUserId || null,
         }, "writeRecords");
         sendJson(res, 201, await api.createJournalEntry(user, body, {
@@ -4809,7 +5438,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     ]);
     if (financialReportRoutes.has(url.pathname) && req.method === "GET") {
       try {
-        sendJson(res, 200, api.getFinancialReport(user, financialReportRoutes.get(url.pathname), {
+        sendJson(res, 200, await api.getFinancialReport(user, financialReportRoutes.get(url.pathname), {
           previewPlan,
           workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
           businessId: url.searchParams.get("businessId") || null,
@@ -4940,6 +5569,45 @@ if (url.pathname === "/customers" && req.method === "GET") {
       } catch (error) {
         sendJson(res, knownRequestErrorStatus(error), { error: error.message });
       }
+      return;
+    }
+
+    if (url.pathname === "/expense-categories" && req.method === "GET") {
+      try {
+        sendJson(res, 200, await api.listExpenseCategories(user, {
+          previewPlan,
+          includeInactive: url.searchParams.get("includeInactive") === "true",
+          workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
+          businessId: url.searchParams.get("businessId") || null,
+        }));
+      } catch (error) { sendJson(res, knownRequestErrorStatus(error), { error: error.message }); }
+      return;
+    }
+
+    if (url.pathname === "/expense-categories" && req.method === "POST") {
+      try {
+        const body = await readBody(req);
+        sendJson(res, 201, await api.createExpenseCategory(user, body, {
+          previewPlan,
+          workspaceOwnerUserId: body.workspaceOwnerUserId || null,
+          businessId: body.businessId || null,
+        }));
+      } catch (error) { sendJson(res, knownRequestErrorStatus(error), { error: error.message }); }
+      return;
+    }
+
+    if (url.pathname.startsWith("/expense-categories/") && req.method === "PATCH") {
+      try {
+        const id = decodeURIComponent(url.pathname.split("/")[2] || "");
+        const body = await readBody(req);
+        const result = await api.updateExpenseCategory(id, user, body, {
+          previewPlan,
+          workspaceOwnerUserId: body.workspaceOwnerUserId || null,
+          businessId: body.businessId || null,
+        });
+        if (!result) sendJson(res, 404, { error: "Expense category not found" });
+        else sendJson(res, 200, result);
+      } catch (error) { sendJson(res, knownRequestErrorStatus(error), { error: error.message }); }
       return;
     }
 
@@ -5193,7 +5861,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname === "/customer-refunds" && req.method === "POST") {
       try {
         const body = await readBody(req);
-        sendJson(res, 201, api.createCustomerRefund(body, {
+        sendJson(res, 201, await api.createCustomerRefund(body, {
           user,
           previewPlan,
           workspaceOwnerUserId: body.workspaceOwnerUserId || null,
@@ -5235,7 +5903,8 @@ if (url.pathname === "/customers" && req.method === "GET") {
 
     if (url.pathname === "/accounting/periods" && req.method === "GET") {
       try {
-        sendJson(res, 200, api.listAccountingPeriods(user, {
+        sendJson(res, 200, await api.listAccountingPeriods(user, {
+          sessionToken: token,
           previewPlan,
           workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
           businessId: url.searchParams.get("businessId") || null,
@@ -5249,10 +5918,23 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname === "/accounting/periods" && req.method === "POST") {
       try {
         const body = await readBody(req);
-        sendJson(res, 201, api.getOrCreateAccountingPeriod(user, body, {
+        const businessId = String(body.businessId || "").trim();
+        if (!authorizationResolver) throw new AuthorizationError("AUTHENTICATION_REQUIRED", "Accounting authorization is unavailable.");
+        if (candidateAccountingPeriodWritesEnabled) {
+          const result = await accountingPeriodWriteAdapters.create({ sessionToken: token, ...body, businessId });
+          sendJson(res, 201, normalizeCandidateAccountingPeriod(result?.rows?.[0] || result));
+          return;
+        }
+        const authorization = await authorizationResolver.authorizeCompany({
+          sessionToken: token,
+          businessId,
+          permission: PERMISSIONS.ACCOUNTING_WRITE,
+        });
+        const authorizedUser = { ...user, ...(authorization.user || {}), id: authorization.actorUserId };
+        sendJson(res, 201, await api.getOrCreateAccountingPeriod(authorizedUser, { ...body, businessId, actorUserId: authorization.actorUserId }, {
           previewPlan,
-          workspaceOwnerUserId: body.workspaceOwnerUserId || null,
-          businessId: body.businessId || null,
+          workspaceOwnerUserId: null,
+          businessId,
         }));
       } catch (error) {
         sendJson(res, knownRequestErrorStatus(error), { error: error.message });
@@ -5262,7 +5944,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
 
     if (url.pathname === "/accounting/periods/readiness" && req.method === "GET") {
       try {
-        sendJson(res, 200, api.getAccountingPeriodReadiness(user, {
+        sendJson(res, 200, await api.getAccountingPeriodReadiness(user, {
           accountingDate: url.searchParams.get("accountingDate") || url.searchParams.get("date") || "",
           businessId: url.searchParams.get("businessId") || null,
         }, {
@@ -5279,10 +5961,34 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname === "/accounting/periods/status" && req.method === "POST") {
       try {
         const body = await readBody(req);
-        sendJson(res, 200, api.changeAccountingPeriodStatus(user, body, {
+        const businessId = String(body.businessId || "").trim();
+        if (!authorizationResolver) throw new AuthorizationError("AUTHENTICATION_REQUIRED", "Accounting authorization is unavailable.");
+        if (candidateAccountingPeriodWritesEnabled) {
+          const action = String(body.action || body.status || "").trim().toLowerCase();
+          if (!["soft_close", "close", "reopen"].includes(action)) {
+            const error = new Error("Unsupported accounting-period status transition.");
+            error.statusCode = 400;
+            throw error;
+          }
+          if (!String(body.reason || body.notes || "").trim()) {
+            const error = new Error("A period close/reopen reason is required.");
+            error.statusCode = 400;
+            throw error;
+          }
+          const result = await accountingPeriodWriteAdapters.transition({ sessionToken: token, ...body, businessId, action });
+          sendJson(res, 200, normalizeCandidateAccountingPeriod(result?.rows?.[0] || result));
+          return;
+        }
+        const authorization = await authorizationResolver.authorizeCompany({
+          sessionToken: token,
+          businessId,
+          permission: PERMISSIONS.ACCOUNTING_WRITE,
+        });
+        const authorizedUser = { ...user, ...(authorization.user || {}), id: authorization.actorUserId };
+        sendJson(res, 200, await api.changeAccountingPeriodStatus(authorizedUser, { ...body, businessId, actorUserId: authorization.actorUserId }, {
           previewPlan,
-          workspaceOwnerUserId: body.workspaceOwnerUserId || null,
-          businessId: body.businessId || null,
+          workspaceOwnerUserId: null,
+          businessId,
         }));
       } catch (error) {
         sendJson(res, knownRequestErrorStatus(error), { error: error.message });
@@ -5292,7 +5998,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
 
     if (url.pathname === "/accounting/opening-balances" && req.method === "GET") {
       try {
-        sendJson(res, 200, api.listOpeningBalanceSets(user, {
+        sendJson(res, 200, await api.listOpeningBalanceSets(user, {
           previewPlan,
           workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
           businessId: url.searchParams.get("businessId") || null,
@@ -5306,7 +6012,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname === "/accounting/opening-balances" && req.method === "POST") {
       try {
         const body = await readBody(req);
-        sendJson(res, 201, api.createOpeningBalanceSet(user, body, {
+        sendJson(res, 201, await api.createOpeningBalanceSet(user, body, {
           previewPlan,
           workspaceOwnerUserId: body.workspaceOwnerUserId || null,
           businessId: body.businessId || null,
@@ -5671,7 +6377,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
 
     if (url.pathname === "/business/workspaces" && req.method === "GET") {
       try {
-        sendJson(res, 200, api.listBusinessWorkspaces(user));
+        sendJson(res, 200, await api.listBusinessWorkspaces(user));
       } catch (error) {
         sendJson(res, 400, { error: error.message });
       }
@@ -5898,7 +6604,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
 
     if (url.pathname === "/business/settings" && req.method === "GET") {
       try {
-        sendJson(res, 200, api.getBusinessSettings(user, {
+        sendJson(res, 200, await api.getBusinessSettings(user, {
           previewPlan,
           workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
           companyId: url.searchParams.get("companyId") || null,
@@ -6706,7 +7412,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     }
 
     if (url.pathname === "/invoices" && req.method === "GET") {
-      sendJson(res, 200, api.listInvoices(user, {
+      sendJson(res, 200, await api.listInvoices(user, {
         previewPlan,
         workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
         businessId: url.searchParams.get("businessId") || null,
@@ -6717,7 +7423,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     }
 
     if (url.pathname === "/payments" && req.method === "GET") {
-      sendJson(res, 200, api.listPayments(user, {
+      sendJson(res, 200, await api.listPayments(user, {
         previewPlan,
         workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
         businessId: url.searchParams.get("businessId") || null,
@@ -6941,7 +7647,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     }
 
     if (url.pathname === "/payment-allocations" && req.method === "GET") {
-      sendJson(res, 200, api.listPaymentAllocations(user, {
+      sendJson(res, 200, await api.listPaymentAllocations(user, {
         previewPlan,
         workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
         businessId: url.searchParams.get("businessId") || null,
@@ -6996,17 +7702,15 @@ if (url.pathname === "/customers" && req.method === "GET") {
       const workspace = api.resolveRecordsWorkspaceAccess(user, {
         previewPlan,
         workspaceOwnerUserId: body.workspaceOwnerUserId || null,
+        businessId: body.businessId || null,
       }, "writeRecords");
-      const entitlement = await sendPlanLimitIfBlocked(res, api, workspace.owner, previewPlan, options, {
-        invoicesPerMonth: 1,
-      });
-      if (!entitlement) return;
+      const planSummary = await resolvePlanSummary(api, workspace.owner, previewPlan, { ...options, businessId: workspace.businessId });
       try {
         const invoice = await api.createInvoice({
           ...body,
           ownerUserId: workspace.ownerUserId,
           businessId: workspace.businessId,
-        }, { user, previewPlan, planLimits: entitlement.limits, workspaceOwnerUserId: workspace.ownerUserId, businessId: workspace.businessId });
+        }, { user, previewPlan, planLimits: planSummary.limits, workspaceOwnerUserId: workspace.ownerUserId, businessId: workspace.businessId });
         const reportSync = await syncInvoiceReportRows(invoice, "invoice-create");
         sendJson(res, 201, { ...invoice, reportSync });
       } catch (error) {
@@ -7046,7 +7750,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname.startsWith("/invoices/") && url.pathname.endsWith("/finalize") && req.method === "POST") {
       const id = url.pathname.split("/")[2];
       const body = sanitizeStandardInvoiceFeatures(api, user, previewPlan, await readBody(req).catch(() => ({})));
-      const existing = api.getInvoice(id, user, {
+      const existing = await api.getInvoice(id, user, {
         previewPlan,
         workspaceOwnerUserId: body.workspaceOwnerUserId || null,
         businessId: body.businessId || null,
@@ -7060,7 +7764,11 @@ if (url.pathname === "/customers" && req.method === "GET") {
         workspaceOwnerUserId: body.workspaceOwnerUserId || existing.ownerUserId || null,
         businessId: body.businessId || existing.businessId || null,
       }, "writeRecords");
-      const entitlement = await resolveWriteEntitlement(api, workspace.owner, previewPlan, options);
+      const planSummary = await resolvePlanSummary(api, workspace.owner, previewPlan, { ...options, businessId: workspace.businessId });
+      const invoiceLimitKey = planSummary.plan === "free"
+        ? (planSummary.verification?.authoritative ? "finalizedInvoicesPerMonth" : "finalizedInvoicesTotal")
+        : "invoicesPerMonth";
+      const entitlement = await resolveWriteEntitlement(api, workspace.owner, previewPlan, { ...options, businessId: workspace.businessId }, { [invoiceLimitKey]: 1 });
       try {
         const invoice = await api.finalizeInvoice(id, body, { user, previewPlan, planLimits: entitlement.limits, workspaceOwnerUserId: workspace.ownerUserId, businessId: workspace.businessId });
         const reportSync = await syncInvoiceReportRows(invoice, "invoice-finalize");
@@ -7082,7 +7790,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
 
     if (url.pathname.startsWith("/invoices/") && url.pathname.endsWith("/pdf") && req.method === "GET") {
       const id = url.pathname.split("/")[2];
-      const invoice = api.getInvoice(id, user, {
+      const invoice = await api.getInvoice(id, user, {
         previewPlan,
         workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
         businessId: url.searchParams.get("businessId") || null,
@@ -7097,7 +7805,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
 
     if (url.pathname.startsWith("/invoices/") && url.pathname.endsWith("/archived-pdf") && req.method === "GET") {
       const id = url.pathname.split("/")[2];
-      const invoice = api.getInvoice(id, user, {
+      const invoice = await api.getInvoice(id, user, {
         previewPlan,
         workspaceOwnerUserId: url.searchParams.get("workspaceOwnerUserId") || null,
         businessId: url.searchParams.get("businessId") || null,
@@ -7147,7 +7855,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname.startsWith("/invoices/") && url.pathname.endsWith("/whatsapp") && req.method === "POST") {
       const id = url.pathname.split("/")[2];
       const body = await readBody(req).catch(() => ({}));
-      const existing = api.getInvoice(id, user, {
+      const existing = await api.getInvoice(id, user, {
         previewPlan,
         workspaceOwnerUserId: body.workspaceOwnerUserId || null,
         businessId: body.businessId || null,
@@ -7189,7 +7897,7 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname.startsWith("/invoices/") && url.pathname.endsWith("/payments") && req.method === "POST") {
       const id = url.pathname.split("/")[2];
       const body = await readBody(req);
-      const existing = api.getInvoice(id, user, {
+      const existing = await api.getInvoice(id, user, {
         previewPlan,
         workspaceOwnerUserId: body.workspaceOwnerUserId || null,
         businessId: body.businessId || null,
@@ -7253,9 +7961,10 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname.startsWith("/invoices/") && url.pathname.endsWith("/payment-link") && req.method === "POST") {
       const id = url.pathname.split("/")[2];
       const body = await readBody(req).catch(() => ({}));
-      const existing = api.getInvoice(id, user, {
+      const existing = await api.getInvoice(id, user, {
         previewPlan,
         workspaceOwnerUserId: body.workspaceOwnerUserId || null,
+        businessId: body.businessId || null,
       });
       if (!existing) {
         sendJson(res, 404, { error: "Not found" });
@@ -7330,9 +8039,10 @@ if (url.pathname === "/customers" && req.method === "GET") {
     if (url.pathname.startsWith("/invoices/") && req.method === "PATCH") {
       const id = url.pathname.split("/")[2];
       const body = sanitizeStandardInvoiceFeatures(api, user, previewPlan, await readBody(req));
-      const existing = api.getInvoice(id, user, {
+      const existing = await api.getInvoice(id, user, {
         previewPlan,
         workspaceOwnerUserId: body.workspaceOwnerUserId || null,
+        businessId: body.businessId || null,
       });
       if (!existing) {
         sendJson(res, 404, { error: "Not found" });
@@ -7342,9 +8052,9 @@ if (url.pathname === "/customers" && req.method === "GET") {
         previewPlan,
         workspaceOwnerUserId: body.workspaceOwnerUserId || existing.ownerUserId || null,
       }, "writeRecords");
-      const entitlement = await resolveWriteEntitlement(api, workspace.owner, previewPlan, options);
+      const planSummary = await resolvePlanSummary(api, workspace.owner, previewPlan, { ...options, businessId: workspace.businessId });
       try {
-        const invoice = await api.updateInvoice(id, body, { user, previewPlan, planLimits: entitlement.limits, workspaceOwnerUserId: workspace.ownerUserId });
+        const invoice = await api.updateInvoice(id, body, { user, previewPlan, planLimits: planSummary.limits, workspaceOwnerUserId: workspace.ownerUserId, businessId: workspace.businessId });
         const reportSync = await syncInvoiceReportRows(invoice, "invoice-update");
         sendJson(res, 200, { ...invoice, reportSync });
       } catch (error) {
@@ -7388,13 +8098,13 @@ if (url.pathname === "/customers" && req.method === "GET") {
         workspaceOwnerUserId: body.workspaceOwnerUserId || null,
         businessId: body.businessId || null,
       }, "writeRecords");
-      const entitlement = await resolveWriteEntitlement(api, workspace.owner, previewPlan, options);
+      const planSummary = await resolvePlanSummary(api, workspace.owner, previewPlan, { ...options, businessId: workspace.businessId });
       try {
         const purchaseOrder = await api.createPurchaseOrder({
           ...body,
           ownerUserId: workspace.ownerUserId,
           businessId: workspace.businessId,
-        }, { user, previewPlan, planLimits: entitlement.limits, workspaceOwnerUserId: workspace.ownerUserId, businessId: workspace.businessId });
+        }, { user, previewPlan, planLimits: planSummary.limits, workspaceOwnerUserId: workspace.ownerUserId, businessId: workspace.businessId });
         const reportSync = await syncPurchaseOrderReportRows(purchaseOrder, "purchase-order-create");
         sendJson(res, 201, { ...purchaseOrder, reportSync });
       } catch (error) {
@@ -7420,7 +8130,11 @@ if (url.pathname === "/customers" && req.method === "GET") {
         workspaceOwnerUserId: body.workspaceOwnerUserId || existing.ownerUserId || null,
         businessId: body.businessId || existing.businessId || null,
       }, "writeRecords");
-      const entitlement = await resolveWriteEntitlement(api, workspace.owner, previewPlan, options);
+      const planSummary = await resolvePlanSummary(api, workspace.owner, previewPlan, { ...options, businessId: workspace.businessId });
+      const poLimitKey = planSummary.plan === "free"
+        ? (planSummary.verification?.authoritative ? "finalizedPurchaseOrdersPerMonth" : "finalizedPurchaseOrdersTotal")
+        : "invoicesPerMonth";
+      const entitlement = await resolveWriteEntitlement(api, workspace.owner, previewPlan, { ...options, businessId: workspace.businessId }, { [poLimitKey]: 1 });
       try {
         const purchaseOrder = await api.issuePurchaseOrder(id, body, { user, previewPlan, planLimits: entitlement.limits, workspaceOwnerUserId: workspace.ownerUserId, businessId: workspace.businessId });
         const reportSync = await syncPurchaseOrderReportRows(purchaseOrder, "purchase-order-issue");
@@ -7683,22 +8397,48 @@ function setupProviderRecoveryScheduler(server) {
 
 export async function createServerAsync(options = {}) {
   assertProductionConfig(options);
+  if (wantsPostgresStorage(options) && process.env.DATABASE_URL && options.rejectAmbientPostgresConfig !== false) {
+    throw new Error("Ambient DATABASE_URL is forbidden during secure startup.");
+  }
+  if (options.acceptanceMode === "kyc-4b") {
+    if (!options.tenantRuntimePool) throw new Error("KYC-4B acceptance requires an explicit tenantRuntimePool.");
+    if (!options.sessionAdapter) throw new Error("KYC-4B acceptance requires an explicit sessionAdapter.");
+    if (process.env.EAZINVOICE_SESSION_DATABASE_URL) throw new Error("KYC-4B acceptance forbids ambient EAZINVOICE_SESSION_DATABASE_URL.");
+    if (!options.companyDataPlane) throw new Error("KYC-4B acceptance requires an explicit company data plane.");
+  }
+  try {
   if (!options.store && options.persist !== false && wantsPostgresStorage(options)) {
-    await validatePostgresConnection();
-    const schema = await validatePostgresSchema();
+    if (!options.startupReadPool) {
+      throw new Error("Secure PostgreSQL startup requires an explicitly injected startupReadPool.");
+    }
+    await validatePostgresConnection({ pool: options.startupReadPool });
+    const schema = await validatePostgresSchema(undefined, { pool: options.startupReadPool });
     if (!schema.compatible) {
       throw new Error(`Postgres schema is not compatible. Required migration ${schema.requiredMigration}; current ${schema.currentMigration || "none"}.`);
     }
-    const persistenceAdapter = await createPostgresPersistenceAdapter();
-    return createServer({
+    const persistenceAdapter = await createPostgresPersistenceAdapter({
+      writeCeilingGuardFactory: options.postgresWriteCeilingGuardFactory,
+      globalStateService: options.globalStateService,
+    });
+    const server = createServer({
       ...options,
       persistenceAdapter,
     });
+    return server;
   }
-  return createServer(options);
+  const server = createServer(options);
+  return server;
+  } catch (error) {
+    throw error;
+  }
 }
 
 export function startServer(port = 3001) {
+  if (wantsPostgresStorage()) {
+    throw new Error(
+      "PostgreSQL startup requires verified restricted-role dependencies. Use startServerAsync()."
+    );
+  }
   const server = createServer();
   server.listen(port);
   setupRecurringScheduler(server);
@@ -7707,13 +8447,37 @@ export function startServer(port = 3001) {
   return server;
 }
 
-export async function startServerAsync(port = 3001) {
-  const server = await createServerAsync();
-  server.listen(port);
-  setupRecurringScheduler(server);
-  setupBusinessNotificationScheduler(server);
-  setupProviderRecoveryScheduler(server);
-  return server;
+export async function startServerAsync(port = 3001, options = {}) {
+  const dependencies = await createSecureStartupDependencies();
+
+  try {
+    const server = await createServerAsync({
+      ...options,
+      startupReadPool: dependencies.startupReadPool,
+      tenantRuntimePool: dependencies.tenantRuntimePool,
+      globalStateService: dependencies.globalStateService,
+    });
+
+    server.once("close", () => {
+      void dependencies.close().catch((error) => {
+        console.error("Secure PostgreSQL pool cleanup failed:", error.message);
+      });
+    });
+
+    server.listen(port);
+    // Schedulers are tenant/application-runtime consumers. They must not
+    // start when only global-state and startup-read dependencies exist.
+    if (options.tenantRuntimePool || options.companyDataPlane) {
+      setupRecurringScheduler(server);
+      setupBusinessNotificationScheduler(server);
+      setupProviderRecoveryScheduler(server);
+    }
+
+    return server;
+  } catch (error) {
+    await dependencies.close();
+    throw error;
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

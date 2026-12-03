@@ -1,0 +1,12 @@
+Archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-MASTER-ARCHITECTURE-BASELINE-SOURCE-REVIEW.zip
+Entries: 44
+Bytes: 60479
+SHA-256: F4BFEEF2B58BAB4FDDC88D9304D5DF1FBF0A61211CE1E3E7DABCA63705A03D8A
+ZIP integrity: PASS
+Duplicate paths: 0
+Missing required entries: 0
+Target architecture documents recovered: 25
+Repository-relative path preservation: PASS
+No nested archives, credentials, private keys, dumps, environment secrets or personal records included.
+Architecture baseline approval: PENDING owner and independent reviewer.
+Status: recovery partial; no policy approval created.

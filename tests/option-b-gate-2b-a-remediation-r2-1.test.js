@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dir = path.join(root, "database/design/option-b-corrected-track/implementation");
+test("balance reconciliation records the stored-versus-derived conflict", () => { const report = fs.readFileSync(path.join(root, "docs/EAZINVOICE-OPTION-B-AUTHORITATIVE-FINANCIAL-BALANCE-RECONCILIATION.md"), "utf8"); assert.match(report, /hybrid model/i); assert.match(report, /owner decisions/i); });
+test("payment allocation candidate is atomic and company-scoped", () => { const s = fs.readFileSync(path.join(dir, "company-payment-allocation-integrity-CANDIDATE-NOT-APPROVED.sql"), "utf8"); assert.match(s, /FOR UPDATE/); assert.match(s, /company_id/); assert.match(s, /allocated_amount/); assert.match(s, /paid_amount=paid_amount/); assert.match(s, /balance_amount=balance_amount/); assert.match(s, /idempotency_key/); });
+test("allocation candidate rejects invalid amounts, currency and balances", () => { const s = fs.readFileSync(path.join(dir, "company-payment-allocation-integrity-CANDIDATE-NOT-APPROVED.sql"), "utf8"); assert.match(s, /p_amount <= 0/); assert.match(s, /currency IS DISTINCT FROM/); assert.match(s, /balance_amount/); assert.match(s, /sum\(allocated_amount\)/); });
+test("R2.1 candidate is hashed and excluded from operational discovery", () => { const d = JSON.parse(fs.readFileSync(path.join(root, "database/design/option-b-corrected-track-dependencies-DRAFT.json"), "utf8")); const u = d.units.find((x) => x.artifact.endsWith("company-payment-allocation-integrity-CANDIDATE-NOT-APPROVED.sql")); assert.ok(u); assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "database/design", u.artifact))).digest("hex").toUpperCase(), u.sha256); const m = JSON.parse(fs.readFileSync(path.join(root, "database/migration-manifest-026-034.json"), "utf8")); assert.equal(m.migrations.some((x) => x.includes("CANDIDATE")), false); });
+test("migration safety lockout remains fail closed", () => { const s = fs.readFileSync(path.join(root, "scripts/migration-safety.mjs"), "utf8"); assert.match(s, /requireProtectedTrustAnchor/); assert.match(s, /execution is disabled/); });

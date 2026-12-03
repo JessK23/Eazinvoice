@@ -1,0 +1,8 @@
+{
+  "version":"1.0",
+  "blockers":[
+    {"id":"BLK-R4B-DEPENDENCY-TRIGGER","requirement":"A3-WP01-R4B-R3/R4","evidence":"Current Unit05 candidate still uses count/lower-bound dependency and trigger checks","impact":"WP01 independent acceptance blocked","required_action":"Implement exact 40 outgoing tuples, 32 trigger roles and 32 incoming tuples offline","authorization":"Existing Unit05 scope"},
+    {"id":"BLK-LIVE-POSTGRESQL","requirement":"All live catalog, RLS, privilege and behavioral verification","evidence":"No live operations authorized","impact":"Offline readiness cannot become operational acceptance","required_action":"Separate explicit live authorization"},
+    {"id":"BLK-FROZEN-UNIT06","requirement":"Any Unit06 source modification","evidence":"Unit06 references are protected/frozen","impact":"Changes require explicit release authorization","required_action":"Owner authorization if modification becomes necessary"}
+  ]
+}

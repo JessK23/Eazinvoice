@@ -1,0 +1,14 @@
+Repository archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-U05-TCC-02-SOURCE-REVIEW.zip
+Desktop archive: C:\Users\Jess\Desktop\EAZINVOICE-WP01-U05-TCC-02-SOURCE-REVIEW.zip
+Entries: 208
+Bytes: 292965
+Repository SHA-256: 0839C963F2FA93F9B8A7E09F9775207DC69988CA09482C2965BA2EA0C5CB937E
+Desktop SHA-256: 0839C963F2FA93F9B8A7E09F9775207DC69988CA09482C2965BA2EA0C5CB937E
+Copies identical: True
+Duplicate paths: 0
+ZIP integrity: PASS
+Supplied baseline SHA-256: F1F91F148E1D5ECFBF6CD842D01F136D8CF2D7E6DEB38097EF532758DF5BCFEA
+Corrected contract: present
+Originating SQL modified: NO
+Full recovered Unit06 reproduction: DEFERRED; source not in current checkout
+Live PostgreSQL: NOT PERFORMED

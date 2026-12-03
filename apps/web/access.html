@@ -104,8 +104,8 @@
               <div><h2>Individual / Entity Identity</h2><p class="hint">These identity fields continue to use the existing account profile record.</p></div>
             </div>
             <div class="grid two">
-              <label>PAN Number <input name="panNumber" placeholder="ABCDE1234F" /></label>
-              <label>Aadhaar Number <input name="aadhaarNumber" inputmode="numeric" placeholder="12-digit Aadhaar number" /></label>
+              <label><span id="personalIdentityLabel">PAN Number</span> <input name="panNumber" placeholder="ABCDE1234F" /></label>
+              <label>Aadhaar (last 4 digits) <input name="aadhaarLast4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="Last 4 digits" /></label>
             </div>
           </div>
           <div class="panel soft-panel">
@@ -120,14 +120,33 @@
           <div class="actions"><button class="primary" type="submit">Update Account Profile</button></div>
           <span id="profileStatus" class="status"></span>
         </form>
+        <div class="panel soft-panel">
+          <div class="panel-head compact"><div><h2 id="personalVerificationHeading">Personal KYC</h2><p id="personalVerificationHint" class="hint">Validate personal identity details after saving your Account Profile.</p></div></div>
+          <div id="personalVerificationStatus" class="verification-status-grid" aria-live="polite"></div>
+        </div>
       </section>
 
       <section class="access-pane" data-pane="company" data-surface-owner="business-profile" data-surface-purpose="business-identity" hidden>
         <form id="companyAccessForm" class="stack">
           <div class="panel-head compact">
             <div><h2>Business / Entity Profile</h2><p id="companyAccessHint" class="hint">Add or update the business identity associated with this account.</p></div>
+            <label id="businessProfileCompanySelector" hidden>Selected company
+              <select id="businessProfileCompanySelect"></select>
+            </label>
           </div>
           <div class="grid two">
+            <label>Company Country
+              <select name="country" required>
+                <option value="IN">India</option>
+                <option value="US">United States</option>
+                <option value="AE">United Arab Emirates</option>
+                <option value="SG">Singapore</option>
+                <option value="GB">United Kingdom</option>
+                <option value="AU">Australia</option>
+                <option value="CA">Canada</option>
+                <option value="OTHER">Other country</option>
+              </select>
+            </label>
             <label>Business Name <input name="name" required /></label>
             <label>Business Type <input name="businessType" placeholder="Agency, trader, consultant" /></label>
             <label>Entity Type
@@ -135,12 +154,32 @@
                 <option value="company">Company</option>
                 <option value="freelancer">Freelancer</option>
                 <option value="consultant">Consultant</option>
-                <option value="group">Group / Nonprofit</option>
+                <option value="contractor">Contractor</option>
+                <option value="group_of_companies">Group of Companies</option>
+                <option value="nonprofit">Nonprofit</option>
+                <option value="group">Group / Nonprofit (legacy)</option>
               </select>
             </label>
-            <label class="toggle-line"><input name="gstRegistered" type="checkbox" /> GST registered</label>
-            <label>GSTIN <input name="gstNumber" /></label>
-            <label>PAN <input name="panNumber" /></label>
+            <label>Legal Structure
+              <select name="legalStructure" required>
+                <option value="">Not specified</option>
+                <option value="proprietorship">Proprietorship</option>
+                <option value="private_limited">Private Limited Company</option>
+                <option value="public_limited">Public Limited Company</option>
+                <option value="llp">LLP</option>
+                <option value="trust">Trust</option>
+                <option value="society">Society</option>
+                <option value="section_8">Section 8 / Nonprofit Company</option>
+              </select>
+            </label>
+            <label id="gstNumberField"><span>GSTIN</span> <input name="gstNumber" /></label>
+            <label id="registrationNumberField"><span>Registration Number</span> <input name="registrationNumber" /></label>
+            <label id="udyamNumberField"><span>Udyam Registration Number</span> <input name="udyamNumber" /></label>
+            <label id="aadhaarLast4Field"><span>Personal Aadhaar (last 4 digits)</span> <input name="aadhaarLast4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="Last 4 digits" /></label>
+            <label id="businessPanField"><span>PAN</span> <input name="panNumber" /></label>
+            <label id="internationalTaxIdField" hidden><span>Country Tax ID / National ID</span> <input name="taxId" /></label>
+            <label id="addressProofField" hidden><span>Address Proof Reference</span> <input name="addressProof" /></label>
+            <label id="documentNamesField" class="full" hidden><span>Required Company Documents</span> <input name="documentFiles" type="file" multiple accept=".pdf,.png,.jpg,.jpeg" /><small class="hint">Documents remain pending until an authorised verifier records evidence.</small></label>
             <label>Phone <input name="phone" inputmode="tel" /></label>
             <label>Email <input name="email" type="email" /></label>
             <label>State <input name="state" /></label>
@@ -152,10 +191,14 @@
           <div class="actions"><button class="primary" type="submit">Save Business Profile</button></div>
           <span id="companyStatus" class="status"></span>
         </form>
+        <div class="panel soft-panel">
+          <div class="panel-head compact"><div><h2 id="businessVerificationHeading">KYC</h2><p id="businessVerificationHint" class="hint">Validate applicable identity and registration details for the selected entity type. Provider-backed verification is authoritative.</p></div></div>
+          <div id="businessVerificationStatus" class="verification-status-grid" aria-live="polite"></div>
+        </div>
       </section>
     </section>
   </main>
 
-  <script src="./access.js?v=20260919-phase2-account-separation"></script>
+  <script src="./access.js?v=20261105-international-company-1"></script>
 </body>
 </html>

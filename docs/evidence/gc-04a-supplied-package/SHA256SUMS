@@ -1,0 +1,5 @@
+737934b6a7aa31b801a8aa6a2bdcf2d06b8a4e8453bed9e2a886551c418f7a6e  docs/GC-04A-PARTIAL.md
+e6b7349023ee8b493f35af609c4c498652b357229d01d75712899e2e78ea8b07  docs/GC-04A-source-inventory.json
+ccd042c904b35a920bc4925105a808ce290d14891abfa978dcb07e6eabcc72eb  evidence/gc04-tests.log
+6d8e481b6868ae6d08f7ce8dcab0b319a001551e00559ee34ec352145c33732f  scripts/gate-c-infrastructure.mjs
+01d91ce086413df3796ee5b6593997b32ac7b4f001216a2a601489684a6a98f8  tests/gate-c-infrastructure.test.mjs

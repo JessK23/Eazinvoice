@@ -1,0 +1,46 @@
+{
+  "status":"candidate-only",
+  "execution":"disabled",
+  "policyAddendum":"FIN-28..FIN-32",
+  "preserves":"FIN-01..FIN-27",
+  "historicalEvidence":[
+    {"id":"H-013-EVENT-UQ","path":"database/migrations/013_financial_events_accounting_posting.sql","lines":"21-25","definition":"UNIQUE (business_id,idempotency_key) with no predicate; historical NULL behavior is PostgreSQL uniqueness behavior."},
+    {"id":"H-023-JOURNAL-UQ","path":"database/migrations/023_transactional_financial_persistence.sql","lines":"67-69","definition":"UNIQUE (business_id,financial_event_id) with explicit non-null/non-empty predicate."},
+    {"id":"H-023-DIVERGENCE","path":"database/migrations/023_transactional_financial_persistence.sql","lines":"47-61,93-98","definition":"financial_divergence_checks uses bigserial bigint id and nullable business_id with business-scoped RLS."},
+    {"id":"H-008-RELATIONS","path":"database/migrations/008_accounting_foundation.sql","lines":"3-74","definition":"Ledger resources and columns; ledger-entry FK identities are not declared in this file and require subsequent-source verification."},
+    {"id":"W-ACCOUNTING","path":"apps/api/src/accounting-service.js","lines":"175-1078","definition":"Event-first application writers and source literals."},
+    {"id":"W-SYNC","path":"apps/api/src/postgres-financial-sync.js","lines":"49-54,160-243","definition":"Delete/reinsert synchronization and journal-before-event persistence path; Checkpoint 2 blocker."},
+    {"id":"R-REPORTING","path":"apps/api/src/financial-reporting-service.js","lines":"147-155,1091-1221","definition":"Posted-journal reporting and source-type reconciliation readers."}
+  ],
+  "resources":[
+    {"id":"ledger_accounts","relation":"eazinvoice_ledger_accounts","pk":"id text","scope":"company"},
+    {"id":"ledger_transactions","relation":"eazinvoice_ledger_transactions","pk":"id text","scope":"company"},
+    {"id":"ledger_entries","relation":"eazinvoice_ledger_entries","pk":"id text","scope":"company"},
+    {"id":"journal_entries","relation":"eazinvoice_journal_entries","pk":"id text","scope":"company"},
+    {"id":"journal_lines","relation":"eazinvoice_journal_lines","pk":"id text","scope":"company"},
+    {"id":"financial_events","relation":"eazinvoice_financial_events","pk":"id text","scope":"company"},
+    {"id":"financial_divergence_checks","relation":"eazinvoice_financial_divergence_checks","pk":"id bigint","scope":"platform-or-business evidence; company scope only where source-backed"}
+  ],
+  "uniqueTargets":[
+    {"id":"UQ-ACCOUNT-CODE","relation":"eazinvoice_ledger_accounts","columns":["company_id","account_code"],"predicate":"company-scoped duplicate audit; same code across companies allowed"},
+    {"id":"UQ-EVENT-IDEMPOTENCY-HISTORICAL","relation":"eazinvoice_financial_events","columns":["business_id","idempotency_key"],"predicate":null,"historical":true},
+    {"id":"UQ-JOURNAL-EVENT-HISTORICAL","relation":"eazinvoice_journal_entries","columns":["business_id","financial_event_id"],"predicate":"business_id IS NOT NULL AND financial_event_id IS NOT NULL AND financial_event_id <> ''","historical":true},
+    {"id":"UQ-TRANSACTION-ID","relation":"eazinvoice_ledger_transactions","columns":["company_id","id"],"predicate":null},
+    {"id":"UQ-ACCOUNT-ID","relation":"eazinvoice_ledger_accounts","columns":["company_id","id"],"predicate":null},
+    {"id":"UQ-JOURNAL-ID","relation":"eazinvoice_journal_entries","columns":["company_id","id"],"predicate":null},
+    {"id":"UQ-EVENT-ID","relation":"eazinvoice_financial_events","columns":["company_id","id"],"predicate":null}
+  ],
+  "relationships":[
+    {"id":"FK-ENTRY-TRANSACTION","child":["company_id","transaction_id"],"parent":["company_id","id"],"childRelation":"eazinvoice_ledger_entries","parentRelation":"eazinvoice_ledger_transactions","legacy":"unresolved; 008 declares columns only","phase":"pre-audit then validated"},
+    {"id":"FK-ENTRY-ACCOUNT","child":["company_id","account_id"],"parent":["company_id","id"],"childRelation":"eazinvoice_ledger_entries","parentRelation":"eazinvoice_ledger_accounts","legacy":"unresolved; 008 declares columns only","phase":"pre-audit then validated"},
+    {"id":"FK-LINE-JOURNAL","child":["company_id","journal_id"],"parent":["company_id","id"],"childRelation":"eazinvoice_journal_lines","parentRelation":"eazinvoice_journal_entries","legacy":"subsequent-source verification required","phase":"pre-audit then validated"},
+    {"id":"FK-LINE-ACCOUNT","child":["company_id","account_id"],"parent":["company_id","id"],"childRelation":"eazinvoice_journal_lines","parentRelation":"eazinvoice_ledger_accounts","legacy":"subsequent-source verification required","phase":"pre-audit then validated"},
+    {"id":"FK-JOURNAL-EVENT","child":["company_id","financial_event_id"],"parent":["company_id","id"],"childRelation":"eazinvoice_journal_entries","parentRelation":"eazinvoice_financial_events","legacy":"nullable event reference","phase":"deferred/staged"},
+    {"id":"FK-EVENT-JOURNAL","child":["company_id","journal_id"],"parent":["company_id","id"],"childRelation":"eazinvoice_financial_events","parentRelation":"eazinvoice_journal_entries","legacy":"not present in historical source","phase":"deferred/staged"}
+  ],
+  "dependencyGraph":{"order":["historical-resource-preflight","unit01-ownership-preparation","post-resource-catalog","pre-uniqueness","unit02-unique-targets","post-unique-catalog","unit03-relationships","unit04-audit","unit05-reconciliation","unit06-validation","post-validation-catalog","unit07-mandatory-ownership","unit08-immutability"],"edges":[["historical-resource-preflight","unit01-ownership-preparation"],["unit01-ownership-preparation","post-resource-catalog"],["post-resource-catalog","pre-uniqueness"],["pre-uniqueness","unit02-unique-targets"],["unit02-unique-targets","post-unique-catalog"],["post-unique-catalog","unit03-relationships"],["unit03-relationships","unit04-audit"],["unit04-audit","unit05-reconciliation"],["unit05-reconciliation","unit06-validation"],["unit06-validation","post-validation-catalog"],["post-validation-catalog","unit07-mandatory-ownership"],["unit07-mandatory-ownership","unit08-immutability"]]},
+  "sourceTypes":["invoice","payment","payment_allocation","payment_allocation_reversal","customer_payment_reversal","customer_refund","vendor_bill","vendor_payment","vendor_payment_reversal","vendor_refund","sales_credit_note","vendor_credit","expense","expense_reversal","provider_settlement"],
+  "acceptanceScenarios":["same account code across companies succeeds","duplicate account code within company rejects","event-first pending-to-posted linkage","complete journal balance","cross-company relationship rejects","historical unconditional event idempotency semantics preserved","journal-event historical predicate preserved","duplicate recognition prevented","destructive sync excluded from authoritative writer","rollback on failed posting"],
+  "checkpoint2Blockers":["replaceTable delete/reinsert synchronization must not become authoritative","businessId-only reporting must be company-compatible","live PostgreSQL catalog and historical data verification required"],
+  "r4bStatus":"candidate implementation; operational activation disabled"
+}

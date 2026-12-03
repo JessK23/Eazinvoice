@@ -1,0 +1,18 @@
+U05-R3 offline test evidence
+
+node --test tests/a3-unit05-source.test.js
+26 passed, 0 failed, 0 skipped
+
+Applicable JavaScript/ESM regression selection:
+$files = rg --files tests | Where-Object { $_ -match 'option-b-phase-2b|option-b-gate-2b-a|a2-|a3-' -and $_ -match '\.(mjs|js)$' }; node --test $files
+384 passed, 0 failed, 0 skipped
+
+The prior R2 baseline was 381; R3 adds three named adversarial Unit05 tests, producing 384.
+
+node --check scripts/a3-unit05-source-verifier.mjs
+PASS
+
+git diff --check
+PASS with pre-existing line-ending warnings only.
+
+No PostgreSQL connection, SQL execution, migration, role, grant, service, Docker, VM, provider or production operation occurred.

@@ -1,0 +1,5 @@
+Desktop contract hash: 27EA2B64835D33123CBF158598E196EDD4A9F522110695B1FB80A22F7DEAA9B6
+Parsed counts: present=8; absent=4; outgoing=40; incoming=32; trigger_roles=32
+Original Desktop contract modified: NO
+Historical source inspection: COMPLETE for reviewed declarations
+Live catalog verification: NOT PERFORMED

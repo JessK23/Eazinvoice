@@ -50,6 +50,20 @@ import { buildAiCommand } from "./ai-assistant.js";
 import { runEazInvoiceAiAgent } from "./ai-agent.js";
 import { tryBuildAiCommandWithLlm } from "./ai-llm.js";
 import { shouldReevaluateVerifiedKyc } from "./kyc-materiality.js";
+import {
+  changeAccountingPeriodStatusPostgres,
+  createOpeningBalanceSetPostgres,
+  getAccountingPeriodReadinessPostgres,
+  getOrCreateAccountingPeriodPostgres,
+  listAccountingPeriodsPostgres,
+  listOpeningBalanceSetsPostgres,
+} from "./postgres-accounting-foundation.js";
+import { listPostgresLedgerTransactions, reconcilePostgresAccounting, reversePostgresJournal } from "./postgres-accounting-integrity.js";
+import { createPostgresInvoiceRepository } from "./postgres-invoice-repository.js";
+import { createPostgresPaymentRepository } from "./postgres-payment-repository.js";
+import { createPostgresPaymentReversalRepository } from "./postgres-payment-reversal-repository.js";
+import { postCustomerCompensatingJournal } from "./postgres-accounting-journal-poster.js";
+import { hasAuthoritativeOnlineKycVerification } from "./profile-requirements.js";
 
 function normalizeUsageMonth(input) {
   const value = String(input || "").trim();
@@ -75,12 +89,50 @@ function summarizeAiLogs(logs) {
 
 export function createApi(deps = {}) {
   const store = deps.store ?? createStore();
+  const identityRepository = deps.identityRepository ?? null;
+  const companyProvisioner = deps.companyProvisioner ?? null;
+  const accountingEventRepository = deps.accountingEventRepository ?? null;
+  const businessSettingsRepository = deps.businessSettingsRepository ?? null;
+  const subscriptionRepository = deps.subscriptionRepository ?? null;
+  const providerEventRepository = deps.providerEventRepository ?? null;
+  const companyDataPlane = deps.companyDataPlane ?? null;
+  const invoiceRepository = deps.invoiceRepository ?? (companyDataPlane ? createPostgresInvoiceRepository({ companyDataPlane }) : null);
+  const paymentRepository = deps.paymentRepository ?? (companyDataPlane ? createPostgresPaymentRepository({ companyDataPlane }) : null);
+  const accountingJournalPoster = deps.accountingJournalPoster ?? (companyDataPlane ? postCustomerCompensatingJournal : null);
+  const paymentReversalRepository = deps.paymentReversalRepository ?? (companyDataPlane ? createPostgresPaymentReversalRepository({ companyDataPlane, postJournal: accountingJournalPoster }) : null);
 
   function settleMutation(result, onSuccess = (value) => value) {
     return result && typeof result.then === "function" ? result.then(onSuccess) : onSuccess(result);
   }
 
+  function requireFinancialDataPlane(operation) {
+    if (identityRepository) {
+      const error = new Error(`${operation} is not yet migrated to the PostgreSQL company data plane.`);
+      error.code = "FINANCIAL_DATA_PLANE_MIGRATION_REQUIRED";
+      throw error;
+    }
+  }
+
   return {
+    async resolveAuthenticatedUser(userId, fallbackUser = null) {
+      if (!identityRepository) return fallbackUser || (userId ? store.getUserById(userId) : null);
+      const authoritative = await identityRepository.findUserById(userId);
+      if (!authoritative) return null;
+      return {
+        ...authoritative,
+        ...(authoritative.record && typeof authoritative.record === "object" ? authoritative.record : {}),
+        id: authoritative.id,
+        email: authoritative.email || authoritative.canonical_email,
+        accountStatus: authoritative.account_status || authoritative.accountStatus,
+        isAdmin: authoritative.is_admin ?? authoritative.isAdmin,
+      };
+    },
+
+    async findUserByEmail(email) {
+      if (identityRepository?.findUserByEmail) return identityRepository.findUserByEmail(email);
+      return store.getUserByEmail(email);
+    },
+
     healthCheck() {
       return {
         ok: true,
@@ -135,15 +187,37 @@ export function createApi(deps = {}) {
     },
 
     getFreePlanSummary(user, options = {}) {
-      const usage = user ? store.countUsageForUser(user) : store.countUsage();
+      const selectedBusinessId = String(options.businessId || "").trim();
+      const business = selectedBusinessId ? store.getBusinessById(selectedBusinessId) : null;
+      const authoritativeVerified = Boolean(business && hasAuthoritativeOnlineKycVerification(business));
+      const freeUsage = selectedBusinessId && business
+        ? store.countFreePlanUsageForBusiness(selectedBusinessId)
+        : null;
+      const usage = user && !selectedBusinessId ? store.countUsageForUser(user) : (freeUsage || (user ? store.countUsageForUser(user) : store.countUsage()));
+      if (freeUsage) usage.customers = freeUsage.activeCustomers;
       const subscriptions = user ? store.listSubscriptionsForUser(user.id) : [];
       const activeSubscription = getActiveSubscription(subscriptions);
       const previewPlan = options.previewPlan ? getPlanDefinition(options.previewPlan) : null;
       const activePlan = previewPlan || getActivePlanDefinition(subscriptions);
+      const limits = activePlan.plan === "free" && selectedBusinessId
+        ? (authoritativeVerified
+          ? {
+            ...activePlan.limits,
+            customers: 100,
+            finalizedInvoicesPerMonth: 25,
+            finalizedPurchaseOrdersPerMonth: 25,
+          }
+          : {
+            ...activePlan.limits,
+            customers: 3,
+            finalizedInvoicesTotal: 5,
+            finalizedPurchaseOrdersTotal: 3,
+          })
+        : activePlan.limits;
       return {
         plan: activePlan.plan,
         label: activePlan.label,
-        limits: activePlan.limits,
+        limits,
         features: activePlan.features,
         highlights: activePlan.highlights,
         subscription: activeSubscription,
@@ -158,8 +232,9 @@ export function createApi(deps = {}) {
         },
         catalog: listPlans(),
         usage,
-        usageDetails: buildPlanUsageDetails(usage, activePlan.limits),
-        status: resolvePlanUsageStatus(usage, activePlan.limits, { planLabel: activePlan.label }),
+        usageDetails: buildPlanUsageDetails(usage, limits),
+        status: resolvePlanUsageStatus(usage, limits, { planLabel: activePlan.label }),
+        verification: { authoritative: authoritativeVerified },
       };
     },
 
@@ -223,6 +298,12 @@ export function createApi(deps = {}) {
     resolveRecordsWorkspaceAccess(user, options = {}, permission = "read") {
       const ownerUserId = options.workspaceOwnerUserId || options.ownerUserId || user?.id || null;
       const business = options.businessId ? store.getBusinessById(options.businessId) : null;
+      if (options.businessId && !business) {
+        throw new Error("Business workspace access denied");
+      }
+      if (business && user?.role === "admin" && business.ownerUserId !== user.id) {
+        throw new Error("Company membership is required for financial workspace access");
+      }
       if (!user?.id) {
         return {
           ownerUserId: business?.ownerUserId || ownerUserId,
@@ -272,6 +353,49 @@ export function createApi(deps = {}) {
       };
     },
 
+    resolveAccountingWorkspace(user, options = {}, permission = "read") {
+      const requestedBusinessId = options.businessId || options.companyId || null;
+      if (!user?.id) {
+        throw new Error("Authentication required for accounting access");
+      }
+      if (!requestedBusinessId) {
+        throw new Error("An explicit company is required for accounting access");
+      }
+      const requestedBusiness = store.getBusinessById(requestedBusinessId);
+      if (!requestedBusiness) {
+        throw new Error("Business workspace access denied");
+      }
+      if (user.role === "admin" && requestedBusiness.ownerUserId !== user.id) {
+        throw new Error("Company membership is required for accounting access");
+      }
+      if (identityRepository && !companyDataPlane) {
+        throw new Error("PostgreSQL company data plane is required for accounting access");
+      }
+      const workspace = this.resolveRecordsWorkspaceAccess(user, {
+        ...options,
+        businessId: requestedBusinessId,
+        // The owner identifier is a compatibility value for persistence only;
+        // it must never select or authorize the accounting company.
+        workspaceOwnerUserId: null,
+      }, permission);
+      if (workspace.access?.source === "admin") {
+        throw new Error("Company membership is required for accounting access");
+      }
+      if (!workspace.businessId || (requestedBusinessId && workspace.businessId !== requestedBusinessId)) {
+        throw new Error("Business workspace access denied");
+      }
+      return {
+        ...workspace,
+        options: {
+          ...options,
+          companyDataPlane,
+          businessId: workspace.businessId,
+          companyId: workspace.businessId,
+          workspaceOwnerUserId: workspace.ownerUserId,
+        },
+      };
+    },
+
     getUserPlanLimits(user, options = {}) {
       let limits = null;
       if (options.previewPlan) limits = getPlanDefinition(options.previewPlan).limits;
@@ -315,6 +439,51 @@ export function createApi(deps = {}) {
         ownerUserId: business?.ownerUserId || ownerUserId,
         businessId: business?.id || input.businessId || null,
       });
+    },
+
+    async createCompanyForUser(user, input = {}) {
+      if (!user?.id) throw new Error("Authentication required");
+      if (companyProvisioner) {
+        return companyProvisioner.provisionCompany({
+          ...input,
+          ownerUserId: user.id,
+          actorUserId: user.id,
+          verifiedActorUserId: user.id,
+        });
+      }
+      if (identityRepository) {
+        const error = new Error("PostgreSQL company provisioning is not configured.");
+        error.code = "PROVISIONING_UNAVAILABLE";
+        throw error;
+      }
+      return this.createCompany({ ...input, ownerUserId: user.id });
+    },
+
+    async listAuthorizedCompanies(user, options = {}) {
+      if (identityRepository) {
+        if (!user?.id) throw new Error("Authentication required");
+        const memberships = await identityRepository.listAuthorizedBusinesses(user.id);
+        const requestedBusinessId = options.businessId || null;
+        const visible = requestedBusinessId
+          ? memberships.filter((entry) => entry.id === requestedBusinessId || entry.business_id === requestedBusinessId)
+          : memberships;
+        if (requestedBusinessId && visible.length === 0) {
+          const error = new Error("Company access denied.");
+          error.code = "TENANT_ACCESS_DENIED";
+          throw error;
+        }
+        return visible.map((entry) => ({
+          ...(entry.record && typeof entry.record === "object" ? entry.record : {}),
+          id: entry.id,
+          businessId: entry.business_id || entry.businessId || entry.id,
+          name: entry.name,
+          legalName: entry.legal_name || entry.legalName || entry.name,
+          status: entry.status,
+          role: entry.role,
+          membershipStatus: entry.membership_status || entry.membershipStatus,
+        }));
+      }
+      return this.listCompanies(user, options);
     },
 
     listCompanies(user, options = {}) {
@@ -577,6 +746,8 @@ export function createApi(deps = {}) {
     },
 
     createInvoice(input, options = {}) {
+      if (invoiceRepository && options.businessId && options.user?.id) return invoiceRepository.create({ ...input, businessId: options.businessId, actorUserId: options.user.id });
+      requireFinancialDataPlane("Invoice creation");
       const actor = options.user || (input.actorUserId ? store.getUserById(input.actorUserId) : null) || (input.ownerUserId ? store.getUserById(input.ownerUserId) : null);
       const workspace = this.resolveRecordsWorkspaceAccess(actor, {
         ...options,
@@ -705,8 +876,18 @@ export function createApi(deps = {}) {
       if (email === ownerEmail || email === actorEmail) {
         throw new Error("You cannot add the workspace owner/admin email as a sub-user. Please use a different email address for Accountant or Viewer access.");
       }
-      const existingUser = store.listUsers().find((entry) => String(entry.email || "").trim().toLowerCase() === email);
-      if (existingUser?.role === "admin") {
+      const planDefinition = getPlanDefinition(this.getFreePlanSummary(access.owner).plan);
+      const occupiedSeats = store.listTeamMembersForWorkspace(access.ownerUserId)
+        .filter((member) => member.businessId === access.businessId
+          && ["active", "invited"].includes(String(member.status || "").toLowerCase())
+          && !(member.status === "invited" && member.inviteExpiresAt && new Date(member.inviteExpiresAt).getTime() <= Date.now()))
+        .length;
+      if (occupiedSeats >= Number(planDefinition.additionalTeamMembers || 0)) throw new Error(`${planDefinition.label} plan has no available team-member seats for this company.`);
+      const matchingUsers = store.getUsersByEmail(email);
+      if (matchingUsers.length > 1) {
+        throw new Error("This email matches multiple user identities. Resolve the identity conflict before adding workspace access.");
+      }
+      if (matchingUsers.some((entry) => entry.role === "admin" || entry.isAdmin === true)) {
         throw new Error("Admin email addresses cannot be added as Accountant or Viewer sub-users.");
       }
       const existingMember = store.listTeamMembersForWorkspace(access.ownerUserId).find((member) => (
@@ -733,6 +914,16 @@ export function createApi(deps = {}) {
         ...options,
         workspaceOwnerUserId: ownerUserId,
       }, "manageTeam");
+      if (updates.status === "active" && current?.status !== "active") {
+        const access = this.requireBusinessWorkspaceAccess(user, { ...options, workspaceOwnerUserId: ownerUserId }, "manageTeam");
+        const planDefinition = getPlanDefinition(this.getFreePlanSummary(access.owner).plan);
+        const occupiedSeats = store.listTeamMembersForWorkspace(ownerUserId)
+          .filter((member) => member.businessId === access.businessId && member.id !== memberId
+            && ["active", "invited"].includes(String(member.status || "").toLowerCase())
+            && !(member.status === "invited" && member.inviteExpiresAt && new Date(member.inviteExpiresAt).getTime() <= Date.now()))
+          .length;
+        if (occupiedSeats >= Number(planDefinition.additionalTeamMembers || 0)) throw new Error(`${planDefinition.label} plan has no available team-member seats for reactivation.`);
+      }
       if (updates.role !== undefined && !["accountant", "viewer"].includes(String(updates.role || "").trim().toLowerCase())) {
         throw new Error("Sub-users can only be assigned Accountant or Viewer access.");
       }
@@ -746,8 +937,21 @@ export function createApi(deps = {}) {
       });
     },
 
-    listBusinessWorkspaces(user) {
+    async listBusinessWorkspaces(user) {
       if (!user?.id) throw new Error("Authentication required");
+      if (identityRepository) {
+        const memberships = await identityRepository.listAuthorizedBusinesses(user.id);
+        return memberships.map((entry) => ({
+          ...(entry.record && typeof entry.record === "object" ? entry.record : {}),
+          id: entry.id,
+          businessId: entry.business_id || entry.businessId || entry.id,
+          name: entry.name,
+          legalName: entry.legal_name || entry.legalName || entry.name,
+          status: entry.status,
+          role: entry.role,
+          membershipStatus: entry.membership_status || entry.membershipStatus,
+        }));
+      }
       return store.listBusinessWorkspacesForUser(user);
     },
 
@@ -761,8 +965,33 @@ export function createApi(deps = {}) {
       return store.transferBusinessOwnership(businessId, newOwnerUserId, input);
     },
 
-    getBusinessSettings(user, options = {}) {
+    async getBusinessSettings(user, options = {}) {
       const access = this.requireBusinessWorkspaceAccess(user, options, "read");
+      if (businessSettingsRepository) {
+        const row = await businessSettingsRepository.getByBusinessId(access.businessId, access.ownerUserId);
+        if (!row) return {
+          id: "",
+          ownerUserId: access.ownerUserId,
+          companyId: options.companyId || access.companyId || null,
+          businessId: access.businessId,
+          emailSettings: {},
+          paymentSettings: {},
+          complianceProfile: {},
+          workspaceAccess: access,
+        };
+        const record = row.record && typeof row.record === "object" ? row.record : {};
+        return {
+          ...record,
+          id: row.id,
+          ownerUserId: row.owner_user_id || access.ownerUserId,
+          companyId: row.company_id || access.companyId || access.businessId,
+          businessId: access.businessId,
+          emailSettings: record.emailSettings || {},
+          paymentSettings: record.paymentSettings || {},
+          complianceProfile: record.complianceProfile || {},
+          workspaceAccess: access,
+        };
+      }
       return store.getBusinessSettingsForUser(access.owner, options.companyId || access.companyId || null, access.businessId || null) || {
         id: "",
         ownerUserId: access.ownerUserId,
@@ -800,6 +1029,7 @@ export function createApi(deps = {}) {
     },
 
     createProviderSettlement(user, input = {}, options = {}) {
+      requireFinancialDataPlane("Provider settlements");
       const access = this.requireBusinessWorkspaceAccess(user, {
         ...options,
         businessId: input.businessId || options.businessId || null,
@@ -812,11 +1042,13 @@ export function createApi(deps = {}) {
     },
 
     getProviderSettlement(user, id, options = {}) {
+      requireFinancialDataPlane("Provider settlement reads");
       const access = this.requireBusinessWorkspaceAccess(user, options, "read");
       return store.getProviderSettlement(id, { businessId: access.businessId });
     },
 
     listProviderSettlements(user, options = {}) {
+      requireFinancialDataPlane("Provider settlement reads");
       const access = this.requireBusinessWorkspaceAccess(user, options, "read");
       return store.listProviderSettlements({ businessId: access.businessId, provider: options.provider });
     },
@@ -871,7 +1103,23 @@ export function createApi(deps = {}) {
       return store.getRawBusinessSettingsForUser(access.owner, options.companyId || access.companyId || null, access.businessId || null)?.emailSettings || {};
     },
 
-    updateBusinessSettings(user, input = {}, options = {}) {
+    async updateBusinessSettings(user, input = {}, options = {}) {
+      if (businessSettingsRepository && identityRepository) {
+        if (!user?.id) throw new Error("Authentication required");
+        const businessId = input.businessId || options.businessId || input.companyId || options.companyId || "";
+        const access = await identityRepository.resolveAuthorizedBusiness(user.id, businessId);
+        if (!access || !["owner", "admin"].includes(String(access.role || "").toLowerCase())) {
+          const error = new Error("Company access denied.");
+          error.code = "TENANT_ACCESS_DENIED";
+          throw error;
+        }
+        const patch = { ...input };
+        delete patch.businessId;
+        delete patch.companyId;
+        delete patch.workspaceOwnerUserId;
+        const updated = await businessSettingsRepository.updateByBusinessId(businessId, user.id, patch);
+        return { ...(updated?.record || {}), id: updated?.id, ownerUserId: user.id, businessId };
+      }
       const access = this.requireBusinessWorkspaceAccess(user, {
         ...options,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user?.id,
@@ -1149,14 +1397,14 @@ export function createApi(deps = {}) {
 
     getAccountingSummary(user, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
-      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return getAccountingSummary(workspace.owner, options);
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      return getAccountingSummary(workspace.owner, { ...workspace.options, actorUserId: user.id, identityRepository });
     },
 
     getLedgerAccounts(user, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
-      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return getLedgerAccounts(workspace.owner, options);
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      return getLedgerAccounts(workspace.owner, { ...workspace.options, actorUserId: user.id, identityRepository });
     },
 
     getProviderFeeAccountAuthority(user, options = {}) {
@@ -1167,31 +1415,52 @@ export function createApi(deps = {}) {
 
     createLedgerAccount(user, input = {}, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
-      const workspace = this.resolveRecordsWorkspaceAccess(user, {
+      const workspace = this.resolveAccountingWorkspace(user, {
         ...options,
+        businessId: input.businessId || input.companyId || options.businessId || options.companyId || null,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user.id,
       }, "writeRecords");
-      return createLedgerAccount(workspace.owner, input, options);
+      return createLedgerAccount(workspace.owner, input, { ...workspace.options, actorUserId: user.id, identityRepository });
     },
 
     getJournalEntries(user, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
-      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return getJournalEntries(workspace.owner, options);
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      return getJournalEntries(workspace.owner, { ...workspace.options, actorUserId: user.id, identityRepository });
     },
 
     createJournalEntry(user, input = {}, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
-      const workspace = this.resolveRecordsWorkspaceAccess(user, {
+      const workspace = this.resolveAccountingWorkspace(user, {
         ...options,
+        businessId: input.businessId || input.companyId || options.businessId || options.companyId || null,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user.id,
       }, "writeRecords");
-      return createJournalEntry(workspace.owner, input, options);
+      return createJournalEntry(workspace.owner, input, { ...workspace.options, actorUserId: user.id, identityRepository });
     },
 
-    listAccountingEventLedger(user, options = {}) {
+    async listAccountingEventLedger(user, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
-      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      if (companyDataPlane) {
+        const events = accountingEventRepository
+          ? await accountingEventRepository.listEvents({ ...options, businessId: workspace.businessId })
+          : [];
+        return { businessId: workspace.businessId, financialEvents: events, reconciliation: await reconcilePostgresAccounting({ ...options, businessId: workspace.businessId, actorUserId: user.id, companyDataPlane }) };
+      }
+      if (accountingEventRepository && deps.accountingEventLedgerReady === true) {
+        return accountingEventRepository.listEvents({ ...options, businessId: workspace.businessId });
+      }
+      if (identityRepository) {
+        if (companyDataPlane) {
+          const error = new Error("PostgreSQL accounting event ledger is not yet migrated for company-data-plane mode.");
+          error.code = "ACCOUNTING_EVENT_LEDGER_MIGRATION_REQUIRED";
+          throw error;
+        }
+        const error = new Error("PostgreSQL accounting event ledger is not yet available.");
+        error.code = "ACCOUNTING_EVENT_LEDGER_UNAVAILABLE";
+        throw error;
+      }
       return {
         businessId: workspace.businessId,
         accounts: store.listLedgerAccountsForBusiness(workspace.businessId || workspace.ownerUserId),
@@ -1203,6 +1472,9 @@ export function createApi(deps = {}) {
 
     createManualAccountingJournal(user, input = {}, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
+      if (companyDataPlane) {
+        throw new Error("Manual journal operations must use the PostgreSQL company-data-plane journal endpoint.");
+      }
       const workspace = this.resolveRecordsWorkspaceAccess(user, {
         ...options,
         businessId: input.businessId || options.businessId || null,
@@ -1219,6 +1491,20 @@ export function createApi(deps = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
       const businessId = workspace.businessId || options.businessId;
       if (!businessId) throw new Error("Business is required for financial reporting.");
+      if (companyDataPlane) {
+        const accountingOptions = {
+          ...options,
+          businessId,
+          companyId: businessId,
+          workspaceOwnerUserId: workspace.ownerUserId,
+          companyDataPlane,
+          actorUserId: user.id,
+          identityRepository,
+        };
+        if (reportType === "trial-balance") return getAccountingSummary(workspace.owner, accountingOptions);
+        if (reportType === "general-ledger") return getLedgerAccounts(workspace.owner, accountingOptions);
+        throw new Error(`Financial report '${reportType}' is unavailable until its PostgreSQL source is migrated.`);
+      }
       const state = store.exportState();
       const reportOptions = {
         from: options.from,
@@ -1306,20 +1592,41 @@ export function createApi(deps = {}) {
 
     getBookEntries(user, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
-      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return getBookEntries(workspace.owner, options);
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      return getBookEntries(workspace.owner, { ...workspace.options, actorUserId: user.id, identityRepository });
     },
 
     getGstComplianceSummary(user, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
-      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return getGstComplianceSummary(workspace.owner, options);
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      return getGstComplianceSummary(workspace.owner, { ...workspace.options, actorUserId: user.id, identityRepository });
     },
 
     getLedgerAccountEntries(user, accountId, options = {}) {
       if (!user?.id) throw new Error("Authentication required");
-      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return getLedgerAccountEntries(workspace.owner, accountId, options);
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      return getLedgerAccountEntries(workspace.owner, accountId, { ...workspace.options, actorUserId: user.id, identityRepository });
+    },
+
+    listLedgerTransactions(user, options = {}) {
+      if (!user?.id) throw new Error("Authentication required");
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      if (!companyDataPlane) throw new Error("PostgreSQL company-data-plane ledger is required.");
+      return listPostgresLedgerTransactions(options, { ...workspace.options, businessId: workspace.businessId, actorUserId: user.id, companyDataPlane });
+    },
+
+    reconcileAccounting(user, options = {}) {
+      if (!user?.id) throw new Error("Authentication required");
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      if (!companyDataPlane) throw new Error("PostgreSQL company-data-plane reconciliation is required.");
+      return reconcilePostgresAccounting({ ...workspace.options, businessId: workspace.businessId, actorUserId: user.id, companyDataPlane });
+    },
+
+    reverseJournal(user, input = {}, options = {}) {
+      if (!user?.id) throw new Error("Authentication required");
+      const workspace = this.resolveAccountingWorkspace(user, { ...options, businessId: input.businessId || options.businessId }, "writeRecords");
+      if (!companyDataPlane) throw new Error("PostgreSQL company-data-plane reversal is required.");
+      return reversePostgresJournal(input, { ...workspace.options, businessId: workspace.businessId, actorUserId: user.id, companyDataPlane });
     },
 
     updateComplianceTask(user, taskId, input = {}, options = {}) {
@@ -1886,6 +2193,10 @@ export function createApi(deps = {}) {
       return store.getUserByEmail(email);
     },
 
+    getUsersByEmail(email) {
+      return store.getUsersByEmail(email);
+    },
+
     updateUserAuthDetails(userId, updates) {
       return store.updateUserAuthDetails(userId, updates);
     },
@@ -1895,7 +2206,34 @@ export function createApi(deps = {}) {
     },
 
     createSubscription(input) {
+      if (subscriptionRepository) return subscriptionRepository.createLifecycle(input);
       return store.createSubscription(input);
+    },
+
+    async createVerifiedSubscription(input) {
+      if (subscriptionRepository) {
+        const result = await subscriptionRepository.applyVerifiedPayment(input);
+        return result.subscription;
+      }
+      return store.createSubscription(input);
+    },
+
+    async createVerifiedSubscriptionWithProviderEvent(input, event) {
+      if (subscriptionRepository) return subscriptionRepository.applyVerifiedPaymentWithEvent(input, event);
+      return { subscription: store.createSubscription(input), duplicate: false };
+    },
+
+    async recordProviderEventOutcome(input) {
+      if (!providerEventRepository) return null;
+      return providerEventRepository.recordOutcome(input);
+    },
+
+    async findSubscriptionByGatewayReference(input) {
+      if (subscriptionRepository) return subscriptionRepository.findByGatewayReference(input);
+      return store.listSubscriptions().find((entry) => (
+        (input.gatewayOrderId && entry.gatewayOrderId === input.gatewayOrderId)
+        || (input.gatewayPaymentId && entry.gatewayPaymentId === input.gatewayPaymentId)
+      )) || null;
     },
 
     createBillingOrder(input) {
@@ -1931,24 +2269,50 @@ export function createApi(deps = {}) {
       return user ? store.listSubscriptionsForUser(user.id) : [];
     },
 
+    async getAuthoritativeSubscription(id) {
+      if (subscriptionRepository) return subscriptionRepository.findById(id);
+      return store.getSubscription(id);
+    },
+
     getSubscription(id) {
       return store.getSubscription(id);
     },
 
     updateSubscription(id, updates = {}) {
+      if (subscriptionRepository) return subscriptionRepository.updateLifecycle(id, updates);
       return store.updateSubscription(id, updates);
     },
 
     cancelSubscription(id, input = {}) {
+      if (subscriptionRepository) return subscriptionRepository.updateLifecycle(id, {
+        status: "cancelled",
+        expiresAt: input.expiresAt || new Date().toISOString(),
+        cancelledAt: input.cancelledAt || new Date().toISOString(),
+        cancellationReason: input.reason || input.cancellationReason || "",
+      });
       return store.cancelSubscription(id, input);
     },
 
     renewSubscription(id, input = {}) {
+      if (subscriptionRepository) return subscriptionRepository.updateLifecycle(id, {
+        ...input,
+        status: "active",
+        expiresAt: input.expiresAt,
+        renewedAt: new Date().toISOString(),
+      });
       return store.renewSubscription(id, input);
     },
 
     expireSubscriptions(now) {
+      if (subscriptionRepository) throw new Error("PostgreSQL expiry requires an explicit subscription selection.");
       return store.expireSubscriptions(now);
+    },
+
+    async expireAuthoritativeSubscription(id, now, options = {}) {
+      if (!subscriptionRepository) return this.expireSubscriptions(now);
+      return subscriptionRepository.expireOne(id, now, {
+        reconciliationReady: options.reconciliationReady === true,
+      });
     },
 
     listMonetization() {
@@ -1965,7 +2329,7 @@ export function createApi(deps = {}) {
 
     summarizePostgresReports(user, filters = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, filters, "read");
-      return summarizePostgresReports(workspace.owner, filters);
+      return summarizePostgresReports(workspace.owner, { ...filters, actorUserId: user.id, identityRepository });
     },
 
     summarizeMonetization() {
@@ -1973,6 +2337,8 @@ export function createApi(deps = {}) {
     },
 
     listInvoices(user, options = {}) {
+      if (invoiceRepository && options.businessId && user?.id) return invoiceRepository.list({ businessId: options.businessId, actorUserId: user.id, archived: options.archived || options.archive || "" });
+      requireFinancialDataPlane("Invoice reads");
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
       const archivedMode = String(options.archived || options.archive || "").toLowerCase();
       const includeArchived = archivedMode === "all" || options.includeArchived === true;
@@ -1989,12 +2355,16 @@ export function createApi(deps = {}) {
     },
 
     getInvoice(id, user, options = {}) {
+      if (invoiceRepository && options.businessId && user?.id) return invoiceRepository.get({ id, businessId: options.businessId, actorUserId: user.id });
+      requireFinancialDataPlane("Invoice reads");
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
       const invoice = store.listInvoices().find((entry) => entry.id === id);
       if (workspace.businessId && invoice && (invoice.businessId === workspace.businessId || invoice.ownerUserId === workspace.ownerUserId)) return invoice;
       return store.getInvoice(id, workspace.owner);
     },
     getInvoiceOutstandingAmount(id, user, options = {}) {
+      if (invoiceRepository && options.businessId && user?.id) return invoiceRepository.outstanding({ id, businessId: options.businessId, actorUserId: user.id });
+      requireFinancialDataPlane("Invoice balance reads");
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
       return store.getInvoiceOutstandingAmount(id, {
         businessId: workspace.businessId || options.businessId || null,
@@ -2002,6 +2372,8 @@ export function createApi(deps = {}) {
       });
     },
     updateInvoice(id, updates, options = {}) {
+      if (invoiceRepository && options.businessId && options.user?.id) return invoiceRepository.update({ id, updates, businessId: options.businessId, actorUserId: options.user.id });
+      requireFinancialDataPlane("Invoice updates");
       const actor = options.user || (updates.actorUserId ? store.getUserById(updates.actorUserId) : null);
       const current = store.getInvoice(id);
       const workspace = this.resolveRecordsWorkspaceAccess(actor || (current?.ownerUserId ? store.getUserById(current.ownerUserId) : null), {
@@ -2013,6 +2385,7 @@ export function createApi(deps = {}) {
       return store.updateInvoice(id, updates, this.getUserPlanLimits(workspace.owner, options));
     },
     finalizeInvoice(id, updates = {}, options = {}) {
+      requireFinancialDataPlane("Invoice finalization");
       const actor = options.user || (updates.actorUserId ? store.getUserById(updates.actorUserId) : null);
       const current = store.getInvoice(id);
       const workspace = this.resolveRecordsWorkspaceAccess(actor || (current?.ownerUserId ? store.getUserById(current.ownerUserId) : null), {
@@ -2028,6 +2401,7 @@ export function createApi(deps = {}) {
       }, this.getUserPlanLimits(workspace.owner, options));
     },
     deleteInvoice(id, user, options = {}) {
+      requireFinancialDataPlane("Invoice deletion");
       const current = store.getInvoice(id);
       const workspace = this.resolveRecordsWorkspaceAccess(user, {
         ...options,
@@ -2038,6 +2412,7 @@ export function createApi(deps = {}) {
       return store.deleteInvoice(id, visible.ownerUserId ? store.getUserById(visible.ownerUserId) : workspace.owner);
     },
     archiveInvoice(id, input = {}, options = {}) {
+      requireFinancialDataPlane("Invoice archival");
       const actor = options.user || (input.actorUserId ? store.getUserById(input.actorUserId) : null);
       const current = store.getInvoice(id);
       if (current?.businessId && (input.businessId || options.businessId) && current.businessId !== (input.businessId || options.businessId)) {
@@ -2053,6 +2428,7 @@ export function createApi(deps = {}) {
       return store.archiveInvoice(id, input, actor || workspace.owner);
     },
     restoreInvoice(id, input = {}, options = {}) {
+      requireFinancialDataPlane("Invoice restoration");
       const actor = options.user || (input.actorUserId ? store.getUserById(input.actorUserId) : null);
       const current = store.getInvoice(id);
       if (current?.businessId && (input.businessId || options.businessId) && current.businessId !== (input.businessId || options.businessId)) {
@@ -2068,6 +2444,7 @@ export function createApi(deps = {}) {
       return store.restoreInvoice(id, input, actor || workspace.owner);
     },
     recordInvoicePayment(id, input = {}, options = {}) {
+      requireFinancialDataPlane("Invoice payments");
       const current = store.getInvoice(id);
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (current?.ownerUserId ? store.getUserById(current.ownerUserId) : null), {
         ...options,
@@ -2078,6 +2455,7 @@ export function createApi(deps = {}) {
       return store.recordInvoicePayment(id, input);
     },
     recordCustomerReceipt(input = {}, options = {}) {
+      requireFinancialDataPlane("Customer receipts");
       const customer = store.getCustomer(input.customerId);
       if (!customer) return null;
       const workspace = this.resolveRecordsWorkspaceAccess(
@@ -2096,6 +2474,7 @@ export function createApi(deps = {}) {
       });
     },
     createInvoicePaymentLink(id, input = {}, options = {}) {
+      requireFinancialDataPlane("Invoice payment links");
       const invoice = store.getInvoice(id);
       if (invoice && !["draft", "deleted", "cancelled", "void"].includes(String(invoice.status || "").toLowerCase())) {
         const workspace = this.resolveRecordsWorkspaceAccess(options.user || input.user || (invoice.ownerUserId ? store.getUserById(invoice.ownerUserId) : null), {
@@ -2108,10 +2487,22 @@ export function createApi(deps = {}) {
       }
       return store.createInvoicePaymentLink(id, input);
     },
+    createPayment(input = {}, options = {}) {
+      if (paymentRepository && options.businessId && options.user?.id) return paymentRepository.create({ ...input, businessId: options.businessId, actorUserId: options.user.id });
+      requireFinancialDataPlane("Payment creation");
+      return store.recordGatewayPayment(input);
+    },
+    getPayment(id, user, options = {}) {
+      if (paymentRepository && options.businessId && user?.id) return paymentRepository.get({ id, businessId: options.businessId, actorUserId: user.id });
+      requireFinancialDataPlane("Payment reads");
+      return store.listPaymentsForUser(null).find((entry) => entry.id === id) || null;
+    },
     recordGatewayPayment(input) {
       return store.recordGatewayPayment(input);
     },
     listPayments(user, options = {}) {
+      if (paymentRepository && options.businessId && user?.id) return paymentRepository.list({ businessId: options.businessId, actorUserId: user.id });
+      requireFinancialDataPlane("Payment reads");
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
       if (workspace.businessId) {
         return store.listPaymentsForUser(null).filter((payment) => payment.businessId === workspace.businessId || payment.ownerUserId === workspace.ownerUserId);
@@ -2119,6 +2510,8 @@ export function createApi(deps = {}) {
       return store.listPaymentsForUser(workspace.owner);
     },
     listPaymentAllocations(user, options = {}) {
+      if (paymentRepository && options.businessId && user?.id) return paymentRepository.listAllocations({ businessId: options.businessId, actorUserId: user.id });
+      requireFinancialDataPlane("Payment-allocation reads");
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
       return store.listPaymentAllocations({
         ...options,
@@ -2127,6 +2520,8 @@ export function createApi(deps = {}) {
       });
     },
     createPaymentAllocation(input = {}, options = {}) {
+      if (paymentRepository && options.businessId && options.user?.id) return paymentRepository.allocate({ ...input, businessId: options.businessId, actorUserId: options.user.id });
+      requireFinancialDataPlane("Payment allocations");
       const payment = store.listPaymentsForUser(null).find((entry) => entry.id === input.paymentId);
       if (!payment) throw new Error("Payment is required for allocation.");
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (payment.ownerUserId ? store.getUserById(payment.ownerUserId) : null), {
@@ -2141,6 +2536,7 @@ export function createApi(deps = {}) {
       });
     },
     reversePaymentAllocation(id, input = {}, options = {}) {
+      requireFinancialDataPlane("Payment-allocation reversals");
       const allocation = store.listPaymentAllocations({ includeReversed: true }).find((entry) => entry.id === id);
       if (!allocation) return null;
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (allocation.ownerUserId ? store.getUserById(allocation.ownerUserId) : null), {
@@ -2155,6 +2551,7 @@ export function createApi(deps = {}) {
       });
     },
     getPaymentUnappliedAmount(id, options = {}) {
+      requireFinancialDataPlane("Payment balance reads");
       const payment = store.listPaymentsForUser(null).find((entry) => entry.id === id);
       if (!payment) return null;
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (payment.ownerUserId ? store.getUserById(payment.ownerUserId) : null), {
@@ -2165,6 +2562,7 @@ export function createApi(deps = {}) {
       return store.getPaymentUnappliedAmount(id, { businessId: workspace.businessId || payment.businessId });
     },
     listPaymentRequests(user, options = {}) {
+      requireFinancialDataPlane("Payment-request reads");
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
       return store.listPaymentRequests({
         ...options,
@@ -2174,6 +2572,7 @@ export function createApi(deps = {}) {
       });
     },
     getPaymentRequest(id, user, options = {}) {
+      requireFinancialDataPlane("Payment-request reads");
       const current = store.getPaymentRequest(id);
       if (!current) return null;
       const workspace = this.resolveRecordsWorkspaceAccess(user, {
@@ -2209,6 +2608,7 @@ export function createApi(deps = {}) {
       });
     },
     bindPaymentRequestProviderIntent(id, user, input = {}, options = {}) {
+      requireFinancialDataPlane("Provider payment intents");
       const current = store.getPaymentRequest(id);
       if (!current) return null;
       const workspace = this.resolveRecordsWorkspaceAccess(user, {
@@ -2237,6 +2637,7 @@ export function createApi(deps = {}) {
       });
     },
     markPaymentRequestProviderIntentRecoveryRequired(id, user, input = {}, options = {}) {
+      requireFinancialDataPlane("Provider payment recovery");
       const current = store.getPaymentRequest(id);
       if (!current) return null;
       const workspace = this.resolveRecordsWorkspaceAccess(user, {
@@ -2265,6 +2666,7 @@ export function createApi(deps = {}) {
       });
     },
     createPaymentRequest(input = {}, options = {}) {
+      requireFinancialDataPlane("Payment requests");
       const invoice = store.getInvoice(input.invoiceId);
       if (!invoice) return null;
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (invoice.ownerUserId ? store.getUserById(invoice.ownerUserId) : null), {
@@ -2304,6 +2706,7 @@ export function createApi(deps = {}) {
       });
     },
     cancelPaymentRequest(id, input = {}, options = {}) {
+      requireFinancialDataPlane("Payment-request cancellation");
       const current = store.getPaymentRequest(id);
       if (!current) return null;
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (current.workspaceOwnerUserId ? store.getUserById(current.workspaceOwnerUserId) : null), {
@@ -2358,10 +2761,13 @@ export function createApi(deps = {}) {
       return store.listProviderRecoveryEvents(options);
     },
     listInvoicePayments(invoiceId) {
+      requireFinancialDataPlane("Invoice payment reads");
       return store.listInvoicePayments(invoiceId);
     },
 
     reverseCustomerPayment(input = {}, options = {}) {
+      if (paymentReversalRepository && options.businessId && options.user?.id) return paymentReversalRepository.reverseCustomerPayment({ ...input, businessId: options.businessId, actorUserId: options.user.id });
+      requireFinancialDataPlane("Customer payment reversals");
       const payment = store.listPaymentsForUser(null).find((entry) => entry.id === input.originalPaymentId || entry.id === input.paymentId);
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (payment?.ownerUserId ? store.getUserById(payment.ownerUserId) : null), {
         ...options,
@@ -2377,6 +2783,7 @@ export function createApi(deps = {}) {
     },
 
     reverseVendorPayment(input = {}, options = {}) {
+      requireFinancialDataPlane("Vendor payment reversals");
       const payment = store.listPaymentsForUser(null).find((entry) => entry.id === input.originalPaymentId || entry.id === input.paymentId);
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (payment?.ownerUserId ? store.getUserById(payment.ownerUserId) : null), {
         ...options,
@@ -2392,6 +2799,8 @@ export function createApi(deps = {}) {
     },
 
     createCustomerRefund(input = {}, options = {}) {
+      if (paymentReversalRepository && options.businessId && options.user?.id) return paymentReversalRepository.createCustomerRefund({ ...input, businessId: options.businessId, actorUserId: options.user.id });
+      requireFinancialDataPlane("Customer refunds");
       const creditNote = store.getCreditNote(input.sourceCreditNoteId || input.creditNoteId);
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (creditNote?.ownerUserId ? store.getUserById(creditNote.ownerUserId) : null), {
         ...options,
@@ -2407,6 +2816,7 @@ export function createApi(deps = {}) {
     },
 
     createVendorRefund(input = {}, options = {}) {
+      requireFinancialDataPlane("Vendor refunds");
       const vendorCredit = store.getVendorCredit(input.sourceVendorCreditId || input.vendorCreditId);
       const workspace = this.resolveRecordsWorkspaceAccess(options.user || (vendorCredit?.ownerUserId ? store.getUserById(vendorCredit.ownerUserId) : null), {
         ...options,
@@ -2515,6 +2925,28 @@ export function createApi(deps = {}) {
       }, "writeRecords");
       return store.createExpense({ ...input, businessId: workspace.businessId, actorUserId: user?.id || input.actorUserId || "" });
     },
+    listExpenseCategories(user, options = {}) {
+      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
+      return store.listExpenseCategoriesForBusiness(workspace.businessId, { includeInactive: options.includeInactive === true });
+    },
+    createExpenseCategory(user, input = {}, options = {}) {
+      const workspace = this.resolveRecordsWorkspaceAccess(user, {
+        ...options,
+        workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user?.id,
+        businessId: input.businessId || options.businessId || null,
+      }, "writeRecords");
+      return store.createExpenseCategory({ ...input, businessId: workspace.businessId, actorUserId: user?.id || "" });
+    },
+    updateExpenseCategory(id, user, input = {}, options = {}) {
+      const current = store.listExpenseCategoriesForBusiness(input.businessId || options.businessId || "", { includeInactive: true }).find((entry) => entry.id === id);
+      const workspace = this.resolveRecordsWorkspaceAccess(user || (current?.createdByUserId ? store.getUserById(current.createdByUserId) : null), {
+        ...options,
+        workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || current?.businessId || user?.id,
+        businessId: input.businessId || options.businessId || current?.businessId || null,
+      }, "writeRecords");
+      if (!current || current.businessId !== workspace.businessId) return null;
+      return store.updateExpenseCategory(id, { ...input, actorUserId: user?.id || "" });
+    },
     listExpenses(user, options = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
       return store.listExpensesForUser(workspace.owner, workspace.businessId);
@@ -2617,11 +3049,11 @@ export function createApi(deps = {}) {
     },
     listBankAccounts(user, options = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return store.listBankAccountsForUser(workspace.owner, workspace.businessId);
+      return store.listBankAccountsForUser(user, workspace.businessId);
     },
     getBankAccount(id, user, options = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      const account = store.getBankAccount(id, workspace.owner);
+      const account = store.getBankAccount(id, user, workspace.businessId);
       if (!account || (workspace.businessId && account.businessId !== workspace.businessId)) return null;
       return account;
     },
@@ -2641,17 +3073,17 @@ export function createApi(deps = {}) {
     },
     listBankStatementLines(user, options = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return store.listBankStatementLinesForUser(workspace.owner, workspace.businessId, options.bankAccountId || "");
+      return store.listBankStatementLinesForUser(user, workspace.businessId, options.bankAccountId || "");
     },
     suggestBankMatches(user, statementLineId, options = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      const line = store.listBankStatementLinesForUser(workspace.owner, workspace.businessId).find((entry) => entry.id === statementLineId);
+      const line = store.listBankStatementLinesForUser(user, workspace.businessId).find((entry) => entry.id === statementLineId);
       if (!line) return null;
       return store.suggestBankStatementMatches(statementLineId, { ...options, businessId: workspace.businessId });
     },
     confirmBankMatch(user, input = {}, options = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "writeRecords");
-      const line = store.listBankStatementLinesForUser(workspace.owner, workspace.businessId).find((entry) => entry.id === input.statementLineId);
+      const line = store.listBankStatementLinesForUser(user, workspace.businessId).find((entry) => entry.id === input.statementLineId);
       if (!line) throw new Error("Bank statement line not found in this business.");
       return store.confirmBankReconciliationMatch({
         ...input,
@@ -2717,52 +3149,66 @@ export function createApi(deps = {}) {
       return store.updateComplianceObligation(obligationId, { ...input, businessId: workspace.businessId });
     },
     getOrCreateAccountingPeriod(user, input = {}, options = {}) {
-      const workspace = this.resolveRecordsWorkspaceAccess(user, {
+      const workspace = this.resolveAccountingWorkspace(user, {
         ...options,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user?.id,
         businessId: input.businessId || options.businessId || null,
       }, "writeRecords");
+      if (companyDataPlane) return getOrCreateAccountingPeriodPostgres({ ...input, businessId: workspace.businessId }, { ...options, businessId: workspace.businessId, actorUserId: user?.id, companyDataPlane });
       return store.getOrCreateAccountingPeriod({ ...input, businessId: workspace.businessId });
     },
     listAccountingPeriods(user, options = {}) {
-      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return store.listAccountingPeriodsForUser(workspace.owner, workspace.businessId);
+      if (!user?.id) throw new Error("Authentication required");
+      const businessId = String(options.businessId || options.companyId || "").trim();
+      if (!businessId) throw new Error("An explicit businessId is required for accounting-period access.");
+      if (identityRepository && !companyDataPlane && !deps.accountingPeriodReadAdapter) throw new Error("PostgreSQL company data plane is required for accounting-period access.");
+      if (deps.accountingPeriodReadAdapter) {
+        return deps.accountingPeriodReadAdapter.listPeriods({ sessionToken: options.sessionToken, businessId });
+      }
+      if (companyDataPlane) return listAccountingPeriodsPostgres({ ...options, businessId, actorUserId: user.id, companyDataPlane });
+      return store.listAccountingPeriodsForUser(user, businessId);
     },
     getAccountingPeriodReadiness(user, input = {}, options = {}) {
-      const workspace = this.resolveRecordsWorkspaceAccess(user, {
+      const workspace = this.resolveAccountingWorkspace(user, {
         ...options,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user?.id,
         businessId: input.businessId || options.businessId || null,
       }, "read");
+      if (companyDataPlane) return getAccountingPeriodReadinessPostgres({ ...input, businessId: workspace.businessId, actorUserId: user?.id || "" }, { ...options, businessId: workspace.businessId, actorUserId: user?.id, companyDataPlane });
       return store.periodReadiness({ ...input, businessId: workspace.businessId });
     },
     changeAccountingPeriodStatus(user, input = {}, options = {}) {
-      const workspace = this.resolveRecordsWorkspaceAccess(user, {
+      const workspace = this.resolveAccountingWorkspace(user, {
         ...options,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user?.id,
         businessId: input.businessId || options.businessId || null,
       }, "writeRecords");
+      if (companyDataPlane) return changeAccountingPeriodStatusPostgres({ ...input, businessId: workspace.businessId, actorUserId: user?.id || "" }, { ...options, businessId: workspace.businessId, actorUserId: user?.id, companyDataPlane });
       return store.changeAccountingPeriodStatus({ ...input, businessId: workspace.businessId, actorUserId: user?.id || "" });
     },
     createOpeningBalanceSet(user, input = {}, options = {}) {
-      const workspace = this.resolveRecordsWorkspaceAccess(user, {
+      const workspace = this.resolveAccountingWorkspace(user, {
         ...options,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user?.id,
         businessId: input.businessId || options.businessId || null,
       }, "writeRecords");
+      if (companyDataPlane) return createOpeningBalanceSetPostgres({ ...input, businessId: workspace.businessId, actorUserId: user?.id || "" }, { ...options, businessId: workspace.businessId, actorUserId: user?.id, companyDataPlane });
       return store.createOpeningBalanceSet({ ...input, businessId: workspace.businessId, actorUserId: user?.id || "" });
     },
     listOpeningBalanceSets(user, options = {}) {
-      const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return store.listOpeningBalanceSetsForUser(workspace.owner, workspace.businessId);
+      const workspace = this.resolveAccountingWorkspace(user, options, "read");
+      if (companyDataPlane) return listOpeningBalanceSetsPostgres({ ...options, businessId: workspace.businessId, actorUserId: user?.id, companyDataPlane });
+      return store.listOpeningBalanceSetsForUser(user, workspace.businessId);
     },
     updateOpeningBalanceSet(user, id, input = {}, options = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "writeRecords");
-      const visible = store.listOpeningBalanceSetsForUser(workspace.owner, workspace.businessId).find((set) => set.id === id);
+      if (companyDataPlane) throw new Error("Opening-balance updates are not yet migrated to PostgreSQL company-data-plane mode.");
+      const visible = store.listOpeningBalanceSetsForUser(user, workspace.businessId).find((set) => set.id === id);
       if (!visible) throw new Error("Opening balance set not found in this business.");
       return store.updateOpeningBalanceSet(id, input);
     },
     getYearEndCloseReadiness(user, input = {}, options = {}) {
+      requireFinancialDataPlane("Year-end reads");
       const workspace = this.resolveRecordsWorkspaceAccess(user, {
         ...options,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user?.id,
@@ -2771,6 +3217,7 @@ export function createApi(deps = {}) {
       return store.getYearEndCloseReadiness({ ...input, businessId: workspace.businessId });
     },
     previewYearEndClose(user, input = {}, options = {}) {
+      requireFinancialDataPlane("Year-end previews");
       const workspace = this.resolveRecordsWorkspaceAccess(user, {
         ...options,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user?.id,
@@ -2779,6 +3226,7 @@ export function createApi(deps = {}) {
       return store.previewYearEndClose({ ...input, businessId: workspace.businessId });
     },
     executeYearEndClose(user, input = {}, options = {}) {
+      requireFinancialDataPlane("Year-end closing");
       const workspace = this.resolveRecordsWorkspaceAccess(user, {
         ...options,
         workspaceOwnerUserId: input.workspaceOwnerUserId || options.workspaceOwnerUserId || user?.id,
@@ -2787,18 +3235,20 @@ export function createApi(deps = {}) {
       return store.executeYearEndClose({ ...input, businessId: workspace.businessId, actorUserId: user?.id || "" });
     },
     reopenYearEndClose(user, closeId, input = {}, options = {}) {
+      requireFinancialDataPlane("Year-end reopening");
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "writeRecords");
-      const visible = store.listYearEndClosesForUser(workspace.owner, workspace.businessId).find((close) => close.id === closeId);
+      const visible = store.listYearEndClosesForUser(user, workspace.businessId).find((close) => close.id === closeId);
       if (!visible) throw new Error("Year-end close not found in this business.");
       return store.reopenYearEndClose(closeId, { ...input, businessId: workspace.businessId, actorUserId: user?.id || "" });
     },
     listFinancialYears(user, options = {}) {
+      requireFinancialDataPlane("Financial-year reads");
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return store.listFinancialYearsForUser(workspace.owner, workspace.businessId);
+      return store.listFinancialYearsForUser(user, workspace.businessId);
     },
     listYearEndCloses(user, options = {}) {
       const workspace = this.resolveRecordsWorkspaceAccess(user, options, "read");
-      return store.listYearEndClosesForUser(workspace.owner, workspace.businessId);
+      return store.listYearEndClosesForUser(user, workspace.businessId);
     },
     deletePurchaseOrder(id, user, options = {}) {
       const current = store.getPurchaseOrder(id);

@@ -1,0 +1,15 @@
+Archive: docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-R2-C1-R1-SOURCE-REVIEW.zip
+Entries: 230
+Size: 370033 bytes
+SHA-256: 7B067063FB6C2674C2273BC17B20B89AD2BDD45BE0517EAE4680C308BDB49627
+ZIP integrity: PASS; reopened with System.IO.Compression.ZipFile
+Duplicate paths: 0
+Required protocol, schema-transition audit, architecture audit and R1 report: present
+Historical migrations, candidate A3 units/gates, application evidence, validators, tests and fixture: present
+Nested prior source-review ZIPs: excluded
+Missing required deliverables: 0
+No PostgreSQL, SQL, migration, historical audit, role, grant, RLS, service, Docker, VM, provider or production operation occurred.
+
+Offline results: 309 passed, 0 failed, 0 skipped, 0 todo.
+Classification: EAZINVOICE_OPTION_B_CIR_CHECKPOINT_1_BATCH_A3_R4_B_C2_R2_C1_R1_PARTIAL
+Remaining: live target-stage compilation/behavior, Unit05 catalog allowlisting, polymorphic source mapping completion, operational persistence integration, and independent acceptance.

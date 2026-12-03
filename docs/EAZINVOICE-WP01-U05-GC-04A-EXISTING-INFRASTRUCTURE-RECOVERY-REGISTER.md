@@ -1,0 +1,3 @@
+# Existing Infrastructure Recovery Register
+
+Reusable source-backed controls include scripts/phase-2b-native-provisioning.mjs and tests/phase-2b-native-provisioning.test.js (restricted dispatcher/process supervision), scripts/gate-c-infrastructure.mjs (offline authorization/replay prototype), scripts/gate-c-preparation.mjs (contract/evidence preparation), and the accepted Unit05 compiler/verifier/validator under scripts/a3-unit05-*.mjs. Direct live reuse is not approved; adapters remain subject to future environment and trust-anchor review. Missing or unresolved: independently controlled production trust-anchor custody, live database transport, and Windows deployment-grade ACL/reparse verification.

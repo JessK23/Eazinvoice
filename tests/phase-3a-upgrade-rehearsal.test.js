@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { entries, PROPOSED_TARGET, TARGET_PROFILES, getTargetProfile, validateManifest, acceptancePlan, redactedEvidence, verifyManifest, isMainEntrypoint } from "../scripts/phase-3a-upgrade-rehearsal.mjs";
+import { BASELINE_FIXTURE_PLAN, BLOCKED_MILESTONE_A_CASES, fixtureStageForMigration, FIXTURE_INSERT_STEPS, BOUNDARY_FIXTURE_VERIFICATIONS, validateFixtureScheduling } from "../scripts/phase-3a-upgrade-fixtures.mjs";
+import { MILESTONE_A_ASSERTIONS, SQL_ASSERTION_IMPLEMENTATIONS, runMilestoneAAssertions } from "../scripts/phase-3a-upgrade-assertions.mjs";
+import { executeRehearsal, runA1Rehearsal } from "../scripts/phase-3a-upgrade-rehearsal.mjs";
+import { acceptanceReport, overallMilestoneAStatus } from "../scripts/phase-3a-upgrade-reporting.mjs";
+
+const root = process.cwd();
+test("Phase 3A manifest contains the 45 ordered migration files", () => { const rows = validateManifest(root); assert.equal(rows.length, 45); assert.equal(rows[5].file, "006_business_audit_events.sql"); assert.equal(rows[6].file, "006_compliance_engine_foundation.sql"); assert.equal(rows.at(-1).file, "044_accounting_integrity_reversals_reconciliation.sql"); });
+test("Phase 3A target is loopback-only and isolated on port 55492", () => { assert.equal(PROPOSED_TARGET.host, "127.0.0.1"); assert.equal(PROPOSED_TARGET.port, "55492"); assert.throws(() => validateManifest(root, { ...PROPOSED_TARGET, port: "55491" }), /identity mismatch/); assert.throws(() => validateManifest(root, { ...PROPOSED_TARGET, port: "5432" }), /identity mismatch/); });
+test("candidate migrations are excluded and KYC authority cases remain blocked", () => { assert.equal(entries().some(([file]) => file.startsWith("046_")), false); assert.deepEqual(Object.keys(BLOCKED_MILESTONE_A_CASES), ["UPG-20", "UPG-21", "UPG-22", "UPG-23"]); });
+test("fixtures defer post-038 objects and never auto-repair invalid history", () => { assert.deepEqual(BASELINE_FIXTURE_PLAN.deferredUntil["038_payment_allocations"], ["payment-allocations"]); assert.ok(BASELINE_FIXTURE_PLAN.forbidden.includes("automatic-repair-of-invalid-history")); });
+test("acceptance plan distinguishes executable from blocked cases", () => { const plan = acceptancePlan(); assert.equal(plan.executable.includes("UPG-21"), false); assert.match(plan.blocked["UPG-23"], /entitlement/); });
+test("evidence redaction removes secret-shaped fields", () => { const result = redactedEvidence({ password: "secret", nested: { token: "value" }, status: "PASS" }); assert.equal(result.password, "[REDACTED]"); assert.equal(result.nested.token, "[REDACTED]"); assert.equal(result.status, "PASS"); });
+test("manifest verification checks every listed checksum without database access", async () => { const rows = await verifyManifest(root); assert.equal(rows.length, 45); assert.ok(rows.every((row) => /^[a-f0-9]{64}$/.test(row.sha256))); });
+test("fixture stages prevent pre-038 allocation and pre-044 reversal setup", () => { assert.equal(fixtureStageForMigration("038_payment_allocations"), "after038"); assert.equal(fixtureStageForMigration("044_accounting_integrity_reversals_reconciliation"), "after044"); assert.equal(fixtureStageForMigration("037_razorpay_provider_event_outcomes.sql"), null); });
+test("Milestone A assertion registry excludes blocked authority cases", () => { assert.equal(MILESTONE_A_ASSERTIONS.length, 22); assert.equal(MILESTONE_A_ASSERTIONS.some(([id]) => ["UPG-20","UPG-21","UPG-22","UPG-23"].includes(id)), false); });
+test("unimplemented runtime assertions cannot be reported as PASS", async () => { const results = await runMilestoneAAssertions({ query: async () => ({ rows: [] }) }, { implementations: {} }); assert.equal(results.length, 22); assert.ok(results.every((result) => result.status === "BLOCKED")); });
+test("SQL assertion callbacks are registered only for schema/runtime-supported cases", () => { assert.ok(Object.keys(SQL_ASSERTION_IMPLEMENTATIONS).includes("UPG-13")); assert.equal(Object.keys(SQL_ASSERTION_IMPLEMENTATIONS).includes("UPG-21"), false); });
+test("fixture insertion is parameterized and baseline records do not include allocations", () => { assert.ok(FIXTURE_INSERT_STEPS.every((step) => Array.isArray(step.params))); assert.equal(FIXTURE_INSERT_STEPS.filter((step) => step.stage === "baseline").some((step) => /allocation/i.test(step.sql)), false); assert.ok(BOUNDARY_FIXTURE_VERIFICATIONS.after038.length); });
+test("boundary fixtures use independent ownership and linkage verification", () => { assert.match(BOUNDARY_FIXTURE_VERIFICATIONS.after038[0].sql, /business_id/); assert.match(BOUNDARY_FIXTURE_VERIFICATIONS.after044[0].sql, /reverses_journal_id/); });
+test("baseline membership fixture respects migration 011 status constraint", () => { const membership = FIXTURE_INSERT_STEPS.find((step) => step.id === "membership-b-suspended-history"); assert.match(membership.sql, /'removed'/); assert.match(membership.params.at(-1), /historicalStatus/); assert.doesNotMatch(membership.sql, /'suspended'/); });
+test("fixture scheduling rejects pre-boundary execution", () => { assert.throws(() => validateFixtureScheduling({ id: "allocation", stage: "after038" }, 37), /requires migration 38/); assert.doesNotThrow(() => validateFixtureScheduling({ id: "allocation", stage: "after038" }, 38)); });
+test("acceptance aggregation is fail-closed", () => { assert.equal(overallMilestoneAStatus([{ status: "PASS" }, { status: "BLOCKED" }]), "BLOCKED"); assert.equal(acceptanceReport([{ status: "FAIL" }]).exitCode, 1); assert.equal(acceptanceReport([{ status: "PASS" }]).productionUpgradeAccepted, false); });
+test("orchestration cannot execute without explicit authorization", async () => { await assert.rejects(() => executeRehearsal({ authorized: false }), /explicit authorization/); });
+test("A1 orchestration requires explicit authorization before any stage", async () => { await assert.rejects(() => runA1Rehearsal({ authorized: false }), /explicit authorization/); });
+test("Windows-safe entrypoint recognizes absolute, relative and spaced paths", () => {
+  const current = path.resolve("scripts/phase-3a-upgrade-rehearsal.mjs");
+  assert.equal(isMainEntrypoint(current), true);
+  assert.equal(isMainEntrypoint("scripts/phase-3a-upgrade-rehearsal.mjs"), true);
+  assert.equal(isMainEntrypoint("C:\\Users\\Jess Kurian\\Documents\\Eaz Invoice\\scripts\\phase-3a-upgrade-rehearsal.mjs"), false);
+  assert.equal(isMainEntrypoint(undefined), false);
+});
+test("direct CLI probe invokes main without Docker or PostgreSQL", () => {
+  const result = spawnSync(process.execPath, ["scripts/phase-3a-upgrade-rehearsal.mjs", "--cli-probe"], { encoding: "utf8" });
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /CLI_PROBE/);
+  assert.match(result.stdout, /NOT_RUN/);
+  assert.equal(result.stderr, "");
+});
+test("direct unauthorized execution fails visibly and nonzero", () => {
+  const result = spawnSync(process.execPath, ["scripts/phase-3a-upgrade-rehearsal.mjs", "--execute", "--authorize-a1"], { encoding: "utf8", env: { ...process.env, PHASE3A_EXECUTION_APPROVED: undefined } });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /A1 runner failed|execution requires/i);
+});
+test("Target 2 is explicitly allowlisted and cannot mix Target 1 identity", () => { const target2 = getTargetProfile("phase3a-upgrade-rehearsal-2"); assert.equal(target2.port, "55493"); assert.equal(target2.database, "eazinvoice_phase3a_upgrade_rehearsal_2"); assert.doesNotThrow(() => validateManifest(root, target2)); assert.throws(() => validateManifest(root, { ...target2, port: PROPOSED_TARGET.port }), /identity mismatch/); assert.throws(() => getTargetProfile("arbitrary-target"), /allowlisted/); });
+test("Target 2 CLI probe is non-mutating and selects only its profile", () => { const result = spawnSync(process.execPath, ["scripts/phase-3a-upgrade-rehearsal.mjs", "--cli-probe"], { encoding: "utf8", env: { ...process.env, PHASE3A_TARGET_ID: "phase3a-upgrade-rehearsal-2" } }); assert.equal(result.status, 0); const payload = JSON.parse(result.stdout); assert.equal(payload.status, "CLI_PROBE"); assert.equal(payload.target.targetId, "phase3a-upgrade-rehearsal-2"); assert.equal(payload.target.port, "55493"); assert.equal(payload.execution, "NOT_RUN"); });
+test("Target 3 CLI probe selects only the explicit Target 3 profile", () => { const result = spawnSync(process.execPath, ["scripts/phase-3a-upgrade-rehearsal.mjs", "--cli-probe"], { encoding: "utf8", env: { ...process.env, PHASE3A_TARGET_ID: "phase3a-upgrade-rehearsal-3" } }); assert.equal(result.status, 0); const payload = JSON.parse(result.stdout); assert.equal(payload.target.targetId, "phase3a-upgrade-rehearsal-3"); assert.equal(payload.target.port, "55494"); assert.equal(payload.target.database, "eazinvoice_phase3a_upgrade_rehearsal_3"); assert.equal(payload.execution, "NOT_RUN"); });
+test("A1 evidence attributes PASS and FAIL results to the selected target", async () => { const old = process.env.PHASE3A_EXECUTION_APPROVED; process.env.PHASE3A_EXECUTION_APPROVED = "true"; try { const target2 = getTargetProfile("phase3a-upgrade-rehearsal-2"); const deps = { authorized: true, target: target2, createFreshDatabase: async () => {}, executeBaseline: async () => {}, insertBaselineFixtures: async () => {}, captureSnapshot: async () => ({}), executeUpgrade: async () => {}, insertBoundaryFixtures: async () => {}, compareSnapshots: async () => {}, runA1Assertions: async () => [{ id: "A1-OK", status: "PASS" }] }; const pass = await runA1Rehearsal(deps); assert.equal(pass.evidence.target.targetId, "phase3a-upgrade-rehearsal-2"); const fail = await runA1Rehearsal({ ...deps, createFreshDatabase: async () => { throw Object.assign(new Error("fixture failure"), { code: "23514" }); } }); assert.equal(fail.evidence.target.targetId, "phase3a-upgrade-rehearsal-2"); assert.equal(fail.evidence.failures[0].sqlstate, "23514"); } finally { if (old === undefined) delete process.env.PHASE3A_EXECUTION_APPROVED; else process.env.PHASE3A_EXECUTION_APPROVED = old; } });

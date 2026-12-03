@@ -172,7 +172,7 @@ async function schemaInventory(connectionString) {
 
 async function seedTenantRows(connectionString) {
   await withClient(connectionString, async (client) => {
-    await client.query("select set_config('app.rls_bypass', 'true', false)");
+    throw new Error("Tenant fixture setup requires an explicitly authorized provisioning context; application RLS bypass is not permitted.");
     await client.query(`
       insert into eazinvoice_businesses (id, owner_user_id, name, record)
       values
@@ -276,7 +276,7 @@ async function transactionAtomicitySmoke() {
     await withPostgresTransaction(async (client) => {
       await client.query("insert into eazinvoice_records (id, record_type, business_id, record) values ('atomic-before-failure', 'invoice', 'biz-a', '{}'::jsonb)");
       throw new Error("intentional rollback");
-    }, { businessId: "biz-a", rlsBypass: true }).catch(() => undefined);
+    }, { businessId: "biz-a" }).catch(() => undefined);
     return withClient(databaseUrlFor(SOURCE_DB), async (client) => {
       const result = await client.query("select count(*)::int as count from eazinvoice_records where id = 'atomic-before-failure'");
       return result.rows[0].count === 0;

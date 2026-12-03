@@ -1,0 +1,11 @@
+path=C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-R3H-SOURCE-REVIEW.zip
+entries=70
+bytes=106894
+sha256=FA7CF66B6011CDEF49F5F78B0445CA947F635D15F66A8B0D007DF8D0AB9DF40D
+duplicate_paths=0
+unsafe_paths=0
+required_missing=0
+archive_integrity=PASS
+focused_tests=6 passed, 0 failed
+full_applicable_tests=323 passed, 0 failed
+

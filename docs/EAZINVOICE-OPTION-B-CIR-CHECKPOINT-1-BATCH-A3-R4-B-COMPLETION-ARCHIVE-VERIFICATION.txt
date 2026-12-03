@@ -1,0 +1,16 @@
+EAZINVOICE Batch A3 R4-B completion archive verification
+Archive: 
+C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-COMPLETION-SOURCE-REVIEW.zip
+Entries: 
+142
+SizeBytes: 
+200014
+SHA256: 
+2ACF7AC9847A733B9C44D10E3F5E962AE5514608ED7C2001E8F4E4C8AF72AA5F
+ZIP integrity: OpenRead succeeded
+Duplicate paths: 
+False
+Required artifacts missing: 
+0
+Candidate-only package; no PostgreSQL or SQL execution performed.
+Excluded: credentials, private keys, environment secrets, database dumps and personal/KYC records.

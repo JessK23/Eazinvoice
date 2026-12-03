@@ -91,8 +91,10 @@ function ensureKycReviewDialog() {
         Rejection Reason (required when rejecting)
         <textarea id="adminKycRejectReason" rows="3" placeholder="Provide a clear reason for rejection"></textarea>
       </label>
+      <p class="hint">Indian companies require authoritative online verification. International companies may be approved only after complete document review by an authorized EazInvoice verification administrator.</p>
       <div class="actions">
-        <button type="button" class="primary" data-kyc-approve>Approve</button>
+        <button type="button" class="primary" data-kyc-approve>Approve international documents</button>
+        <button type="button" class="ghost" data-kyc-request-documents>Request documents</button>
         <button type="button" class="ghost" data-kyc-reject>Reject</button>
       </div>
     </div>
@@ -100,24 +102,6 @@ function ensureKycReviewDialog() {
   dialog.setAttribute("aria-labelledby", "adminKycReviewTitle");
   dialog.setAttribute("aria-modal", "true");
   dialog.querySelector("[data-kyc-close]")?.addEventListener("click", closeKycReviewDialog);
-  dialog.querySelector("[data-kyc-approve]")?.addEventListener("click", async () => {
-    if (!latestKycReview?.id) return;
-    try {
-      await apiClient.reviewKyc(token, latestKycReview.id, "approve", "Approved by admin reviewer");
-      openActionStatusModal({
-        tone: "success",
-        title: "KYC Approved",
-        message: "KYC review is completed and marked as approved.",
-        actionLabel: "OK",
-        showClose: false,
-      });
-      closeKycReviewDialog();
-      const refreshed = await apiClient.getAdminKycReview(token);
-      renderKycQueue(refreshed.companies || []);
-    } catch (error) {
-      openActionStatusModal(normalizeActionError(error, { title: "Review Update Failed" }));
-    }
-  });
   dialog.querySelector("[data-kyc-reject]")?.addEventListener("click", async () => {
     if (!latestKycReview?.id) return;
     const reasonInput = dialog.querySelector("#adminKycRejectReason");
@@ -149,6 +133,23 @@ function ensureKycReviewDialog() {
     } catch (error) {
       openActionStatusModal(normalizeActionError(error, { title: "Review Update Failed" }));
     }
+  });
+  async function decide(action, reason = "") {
+    if (!latestKycReview?.id) return;
+    try {
+      await apiClient.reviewKyc(token, latestKycReview.id, action, reason, latestKycReview.submissionRevision);
+      closeKycReviewDialog();
+      const refreshed = await apiClient.getAdminKycReview(token);
+      renderKycQueue(refreshed.companies || []);
+    } catch (error) {
+      openActionStatusModal(normalizeActionError(error, { title: "Review Update Failed" }));
+    }
+  }
+  dialog.querySelector("[data-kyc-approve]")?.addEventListener("click", () => decide("approve"));
+  dialog.querySelector("[data-kyc-request-documents]")?.addEventListener("click", () => {
+    const reason = String(dialog.querySelector("#adminKycRejectReason")?.value || "").trim();
+    if (!reason) return openActionStatusModal({ tone: "warning", title: "Reason Required", message: "Explain which documents are required.", actionLabel: "OK", showClose: false });
+    return decide("request_documents", reason);
   });
   document.body.append(dialog);
   return dialog;

@@ -1,0 +1,21 @@
+EazInvoice WP01-U05-R4A-R1 archive verification
+
+Repository archive: docs/EAZINVOICE-WP01-U05-R4A-R1-SOURCE-REVIEW.zip
+Entries: 200
+Size: 277690 bytes
+SHA-256: 0FEF9A588B4EEEFD410D2E130ECCEB4A5E456C728B23E346C0B28CBF14ECDB7E
+ZIP reopen/integrity: PASS
+Duplicate paths: 0
+Architecture paths previously absent from R4A archive: physically present and included where available.
+Unit06 residual register: included.
+Transitive candidate SQL and historical migration dependencies: included.
+
+Isolated extracted reproduction:
+- Unit05: PASS, 26 tests.
+- Frozen Unit06: PASS, 39 tests.
+
+The archive includes the corrected R4A-R1 documents and repository architecture evidence. It does not fabricate missing Section 15 hash approvals or promote implementation gaps to acceptance.
+
+No Unit05/Unit06 implementation, verifier, test or descriptor change occurred. No PostgreSQL connection, SQL execution, migration, role/grant, service, Docker, VM, provider or production operation occurred.
+
+Classification: EAZINVOICE_BATCH_A3_WP01_U05_R4A_R1_PARTIAL

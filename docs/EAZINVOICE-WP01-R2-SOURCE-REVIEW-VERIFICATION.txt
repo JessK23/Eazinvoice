@@ -1,0 +1,12 @@
+Archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-R2-SOURCE-REVIEW.zip
+Entries: 39
+Bytes: 46998
+SHA-256: 1E41F07167F3878A0B7B43591B06AC7C9A18BEC4720C89B85066D9E9DCAD1E02
+ZIP integrity: PASS
+Duplicate paths: 0
+Missing required entries: 0
+Target architecture documents: 25
+Reopened final ZIP: PASS
+Focused tests: 5 passed, 0 failed, 0 skipped, 0 todo
+No credentials, private keys, dumps, environment secrets or nested archives included.
+Status: PARTIAL; live catalog and independent acceptance remain blocked.

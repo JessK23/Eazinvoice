@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."); const dir=path.join(root,"database/design/option-b-corrected-track/implementation");
+test("R4.3.2 representative policy candidate covers CRUD and FORCE RLS",()=>{const s=fs.readFileSync(path.join(dir,"complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql"),"utf8"); for(const x of ["FOR SELECT","FOR INSERT","FOR UPDATE","FOR DELETE","FORCE ROW LEVEL SECURITY","WITH CHECK","USING","DROP POLICY IF EXISTS","pg_policies"]) assert.match(s,new RegExp(x.replace(/[()]/g,"\\$&")));});
+test("R4.3.2 policies use transaction-bound predicates, not raw GUCs",()=>{const s=fs.readFileSync(path.join(dir,"complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql"),"utf8"); assert.match(s,/eazinvoice_current_company_authorized/); assert.match(s,/eazinvoice_current_user_authorized/); assert.doesNotMatch(s,/current_setting\(/);});
+test("R4.3.2 candidate integrity is hashed and operational discovery remains clean",()=>{const d=JSON.parse(fs.readFileSync(path.join(root,"database/design/option-b-corrected-track-dependencies-DRAFT.json"),"utf8")); for(const f of ["complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql"]){const u=d.units.find(x=>x.artifact.endsWith(f)); assert.ok(u); assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root,"database/design",u.artifact))).digest("hex").toUpperCase(),u.sha256);} assert.equal(JSON.parse(fs.readFileSync(path.join(root,"database/migration-manifest-026-034.json"),"utf8")).migrations.some(x=>x.includes('CANDIDATE')),false);});
+test("R4.3.2 preserves migration lockout",()=>assert.match(fs.readFileSync(path.join(root,"scripts/migration-safety.mjs"),"utf8"),/execution is disabled/));

@@ -1,0 +1,13 @@
+Repository archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-U05-R4B-GATE-01-SOURCE-REVIEW.zip
+Desktop archive: C:\Users\Jess\Desktop\EAZINVOICE-WP01-U05-R4B-GATE-01-SOURCE-REVIEW.zip
+Entries: 228
+Bytes: 673063
+Repository SHA-256: 72BEA86208A0D4192ADD9E38A2FCFFB854A50803D39A9EA0B0934D5E8014BD65
+Desktop SHA-256: 72BEA86208A0D4192ADD9E38A2FCFFB854A50803D39A9EA0B0934D5E8014BD65
+Copies identical: True
+Duplicate paths: 0
+ZIP integrity: PASS
+REL_17_11 source snapshots: present
+Gate report: present
+Contract: present
+Database operations: NOT PERFORMED

@@ -47,7 +47,7 @@ try {
   await withPostgresClient(async (client) => {
     await client.query("BEGIN");
     try {
-      await client.query("select set_config('app.rls_bypass', 'true', true)");
+      throw new Error("Core synchronization requires an explicitly authorized provisioning context; application RLS bypass is not permitted.");
       await syncCoreTables(client, state, {
         auditEvent: "core_tables_synced",
         pruneChildRows: true,

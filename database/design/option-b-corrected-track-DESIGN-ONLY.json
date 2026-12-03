@@ -1,0 +1,11 @@
+{
+  "trackId": "option-b-corrected-025-transition-design",
+  "status": "design-only",
+  "executable": false,
+  "operationalApproval": false,
+  "historicalBaselineVerification": "pending",
+  "migrationSafetyAcceptance": "pending",
+  "target": "eazinvoice",
+  "units": "database/design/option-b-corrected-track-dependencies-DRAFT.json",
+  "notes": ["Does not modify or register an operational manifest.", "Does not represent historical migration application.", "No approval token or signature is issued."]
+}

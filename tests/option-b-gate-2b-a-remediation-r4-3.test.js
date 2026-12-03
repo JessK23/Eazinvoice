@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."); const dir=path.join(root,"database/design/option-b-corrected-track/implementation");
+test("R4.3 privilege candidate is deny-by-default and protects capability/KYC mutators",()=>{const s=fs.readFileSync(path.join(dir,"restricted-runtime-privileges-CANDIDATE-NOT-APPROVED.sql"),"utf8"); for(const x of ["REVOKE ALL ON","eazinvoice_startup_read","eazinvoice_trusted_capabilities","eazinvoice_record_company_kyc_decision"]) assert.match(s,new RegExp(x.replace(/[()]/g,"\\$&")));});
+test("R4.3 RLS candidate fails closed without trusted company context",()=>{const s=fs.readFileSync(path.join(dir,"company-rls-enforcement-CANDIDATE-NOT-APPROVED.sql"),"utf8"); assert.match(s,/RLS activation blocked/); assert.match(s,/to_regprocedure/); assert.doesNotMatch(s,/current_setting\(/);});
+test("R4.3 preserves candidate hashes and operational lockout",()=>{const d=JSON.parse(fs.readFileSync(path.join(root,"database/design/option-b-corrected-track-dependencies-DRAFT.json"),"utf8")); for(const f of ["restricted-runtime-privileges-CANDIDATE-NOT-APPROVED.sql","company-rls-enforcement-CANDIDATE-NOT-APPROVED.sql"]){const u=d.units.find(x=>x.artifact.endsWith(f)); assert.ok(u); assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root,"database/design",u.artifact))).digest("hex").toUpperCase(),u.sha256);} assert.equal(JSON.parse(fs.readFileSync(path.join(root,"database/migration-manifest-026-034.json"),"utf8")).migrations.some(x=>x.includes("CANDIDATE")),false);});
+test("R4.3 migration execution remains disabled",()=>assert.match(fs.readFileSync(path.join(root,"scripts/migration-safety.mjs"),"utf8"),/execution is disabled/));

@@ -1,5 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+
+export function hashSessionToken(token) {
+  return crypto.createHash("sha256").update(String(token), "utf8").digest();
+}
 
 function configuredDataDir() {
   const configured = process.env.EAZINVOICE_DATA_DIR || process.env.DATA_DIR || "";
@@ -48,17 +53,53 @@ function saveSessions(sessions) {
   fs.writeFileSync(SESSION_FILE, JSON.stringify(sessions, null, 2), "utf8");
 }
 
-export function createSessionStore() {
+export function createSessionStore({ adapter = null, ttlMs = 24 * 60 * 60 * 1000 } = {}) {
   const sessions = loadSessions();
   return {
-    create(user) {
-      const token = `sess_${Math.random().toString(36).slice(2, 10)}`;
-      sessions[token] = user;
-      saveSessions(sessions);
+    async create(user) {
+      const token = `sess_${crypto.randomBytes(32).toString("base64url")}`;
+      if (adapter?.create) await adapter.create({ token, user, expiresAt: new Date(Date.now() + ttlMs) });
+      else {
+        sessions[token] = user;
+        saveSessions(sessions);
+      }
       return token;
     },
-    get(token) {
+    async get(token) {
+      if (adapter?.get) return adapter.get({ token });
       return sessions[token] ?? null;
+    },
+    async revoke(token, actor = null) {
+      if (adapter?.revoke) await adapter.revoke({ token, actor });
+      else {
+        delete sessions[token];
+        saveSessions(sessions);
+      }
+      return true;
+    },
+  };
+}
+
+export function createPostgresSessionAdapter({ query, ttlMs = 24 * 60 * 60 * 1000 } = {}) {
+  if (typeof query !== "function") throw new Error("Authoritative session query function is required.");
+  return {
+    async create({ token, user, expiresAt = new Date(Date.now() + ttlMs) }) {
+      await query("insert into eazinvoice_authoritative_sessions (session_id_hash,user_id,expires_at) values ($1,$2,$3)", [hashSessionToken(token), String(user.id), expiresAt]);
+    },
+    async get({ token }) {
+      const result = await query("select user_id as id from eazinvoice_authoritative_sessions where session_id_hash=$1 and revoked_at is null and expires_at > now()", [hashSessionToken(token)]);
+      return result.rows[0] || null;
+    },
+    async revoke({ token }) {
+      await query("update eazinvoice_authoritative_sessions set revoked_at=coalesce(revoked_at, now()) where session_id_hash=$1", [hashSessionToken(token)]);
+    },
+    async expire({ token, at = new Date() }) {
+      const result = await query(
+        "update eazinvoice_authoritative_sessions set expires_at=$2 where session_id_hash=$1 and revoked_at is null returning session_id_hash",
+        [hashSessionToken(token), at],
+      );
+      if (result.rowCount !== 1) throw new Error("Exactly one active authoritative session must be expired.");
+      return true;
     },
   };
 }

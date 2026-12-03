@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const sql=fs.readFileSync('database/design/option-b-corrected-track/implementation/group-a2-r3-2r-catalog-verification-CANDIDATE-NOT-APPROVED.sql','utf8');
+const broad=JSON.parse(fs.readFileSync('database/design/option-b-corrected-track-dependencies-DRAFT.json','utf8'));
+const dedicated=JSON.parse(fs.readFileSync('database/design/option-b-corrected-track-a2-dependencies-DRAFT.json','utf8'));
+test('catalog verifier normalizes ordered indkey attributes to text[]',()=>{assert.match(sql,/unnest\(x\.indkey\) WITH ORDINALITY/);assert.match(sql,/a\.attname::text/);assert.match(sql,/ARRAY\(SELECT/);});
+test('catalog verifier checks every A2 target and physical readiness',()=>{for(const n of ['a2_reservations_company_payment_uq','a2r_alloc_company_id_payment_uq','a2r_payment_company_id_direction_general_uq','a2r_payment_company_id_direction_customer_uq','a2r_payment_company_id_direction_uq','a2r_reservation_exact_identity_uq','a2r_provider_event_namespace_uq']) assert.match(sql,new RegExp(n));for(const n of ['indnkeyatts','indnatts','indisunique','indisvalid','indisready','indnullsnotdistinct','indimmediate','pg_am','pg_get_expr']) assert.match(sql,new RegExp(n));});
+test('catalog verifier distinguishes partial provider target from FK targets',()=>{assert.match(sql,/intended_partial/);assert.match(sql,/indpred IS NOT NULL/);assert.match(sql,/NOT r\.intended_partial/);});
+test('duplicate detection is definition based and candidate remains non-operational',()=>{assert.match(sql,/x\.indkey,x\.indnkeyatts,x\.indnatts,x\.indnullsnotdistinct/);assert.match(sql,/CANDIDATE ONLY/);});
+test('catalog rejection evaluates null semantics and exact provider predicate',()=>{assert.match(sql,/nulls IS DISTINCT FROM false/);assert.match(sql,/predicate_sql IS DISTINCT FROM '\(provider_namespace IS NOT NULL\) AND \(provider_event_id IS NOT NULL\)'/);assert.match(sql,/NOT immediate_ok/);});
+test('both descriptors declare Unit02, catalog verification and external gates consistently',()=>{for(const d of [broad,dedicated]){const u=d.units.find(x=>x.id==='group-a2-r3-2r-catalog-verification');assert.ok(u);assert.ok(u.dependsOn.includes('group-a2-02-unique-targets'));assert.ok((d.allowedExternalDependencies||[]).includes('postgresql-catalog-compilation'));assert.ok((d.allowedExternalDependencies||[]).includes('provider-namespace-approval'));}});

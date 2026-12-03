@@ -68,7 +68,7 @@ try {
   const state = await loadSafeState();
   const expected = expectedCounts(state);
   const actual = await withPostgresClient(async (client) => {
-    await client.query("select set_config('app.rls_bypass', 'true', true)");
+    throw new Error("Core verification requires an explicitly authorized read context; application RLS bypass is not permitted.");
     return tableCounts(client, Object.keys(expected));
   });
   console.log(`database: ${maskDatabaseUrl()}`);

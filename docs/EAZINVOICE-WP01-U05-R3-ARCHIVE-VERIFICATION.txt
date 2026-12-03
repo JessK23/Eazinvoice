@@ -1,0 +1,24 @@
+EazInvoice WP01-U05-R3 source-review archive verification
+
+Repository archive: docs/EAZINVOICE-WP01-U05-R3-SOURCE-REVIEW.zip
+Desktop copy: C:\Users\Jess\Desktop\EAZINVOICE-WP01-U05-R3-SOURCE-REVIEW.zip
+Entries: 50
+Size: 67057 bytes
+SHA-256: 98F7D7AEB22A0DC3DB70D7F2B2B7AEA0809A4F6BAFCCB5CC538B6D17A968EEE1
+ZIP reopen/integrity: PASS
+Duplicate paths: 0
+Repository/Desktop hashes: identical
+
+The archive includes current Unit05 and frozen Unit06 SQL, separate verifiers/tests, historical declarations, architecture baseline materials, closure register, R3 audit, dependency evidence, relationship matrix and test output.
+
+The complete assignment inventory remains PARTIAL: a full independently verified 44-artifact architecture package, complete current 40-assessment audit, all Unit06 residual evidence, and isolated archive reproduction of both focused suites were not established in this bounded task. No nested review archives, credentials, private keys, database dumps or personal records were included.
+
+Offline tests:
+node --test tests/a3-unit05-source.test.js
+26 passed, 0 failed, 0 skipped.
+
+Applicable JavaScript/ESM regression selection:
+384 passed, 0 failed, 0 skipped. The R3 count is 381 prior baseline tests plus three named adversarial Unit05 tests.
+
+Classification: EAZINVOICE_BATCH_A3_WP01_U05_R3_PARTIAL
+No PostgreSQL connection, SQL execution, migration execution, role/grant change, service, Docker, VM, provider or production operation occurred.

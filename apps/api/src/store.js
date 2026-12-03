@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { assertLedgerAccountShape, resolveBusinessLedgerAccount } from "./ledger-authority.js";
 import { loadPersistedState, savePersistedState } from "./persistence.js";
 import {
   assessComplianceProfile,
@@ -32,6 +33,7 @@ import {
   reconcileAccountingPostings,
   validateBalancedJournal,
 } from "./accounting-service.js";
+
 import {
   calculateFinancialDocument,
   calculatePaymentState,
@@ -299,6 +301,7 @@ export function createStore(seed = {}, options = {}) {
     vendors: [],
     vendorBills: [],
     expenses: [],
+    expenseCategories: [],
     expenseReversals: [],
     creditNotes: [],
     vendorCredits: [],
@@ -355,6 +358,7 @@ export function createStore(seed = {}, options = {}) {
       vendor: 0,
       vendorBill: 0,
       expense: 0,
+      expenseCategory: 0,
       expenseReversal: 0,
       creditNote: 0,
       vendorCredit: 0,
@@ -415,6 +419,7 @@ export function createStore(seed = {}, options = {}) {
     vendor: 0,
     vendorBill: 0,
     expense: 0,
+    expenseCategory: 0,
     expenseReversal: 0,
     creditNote: 0,
     vendorCredit: 0,
@@ -485,6 +490,7 @@ export function createStore(seed = {}, options = {}) {
       vendors: state.vendors,
       vendorBills: state.vendorBills,
       expenses: state.expenses,
+      expenseCategories: state.expenseCategories,
       expenseReversals: state.expenseReversals,
       creditNotes: state.creditNotes,
       vendorCredits: state.vendorCredits,
@@ -881,9 +887,16 @@ export function createStore(seed = {}, options = {}) {
   }
 
   function getUserByEmail(email) {
+    const matches = getUsersByEmail(email);
+    return matches.length === 1 ? matches[0] : null;
+  }
+
+  function getUsersByEmail(email) {
     const normalized = canonicalEmail(email);
-    const user = state.users.find((entry) => canonicalEmail(entry.canonicalEmail || entry.email) === normalized);
-    return user ? clone(user) : null;
+    if (!normalized) return [];
+    return state.users
+      .filter((entry) => canonicalEmail(entry.canonicalEmail || entry.email) === normalized)
+      .map((entry) => clone(entry));
   }
 
   function updateUserAuthDetails(userId, updates) {
@@ -1503,6 +1516,251 @@ export function createStore(seed = {}, options = {}) {
     });
     persist();
     return clone(subscription);
+  }
+
+  function assertPartialE2eCompletionAllowed(options = {}) {
+    const environment = String(process.env.EAZINVOICE_ENV || process.env.NODE_ENV || "development").trim().toLowerCase();
+    if (options.allowPartialExistingUsers !== true) return false;
+    if (options.testOnly !== true || options.trustedCaller !== "guarded-e2e-session") {
+      throw new Error("Partial E2E fixture completion requires the guarded internal caller.");
+    }
+    if (environment === "production") throw new Error("Partial E2E fixture completion is unavailable in production.");
+    return true;
+  }
+
+  function createE2eFixtureLocal(input = {}, options = {}) {
+    const ownerInput = input.owner || {};
+    const betaOwnerInput = input.betaOwner || {};
+    const ownerEmail = canonicalEmail(ownerInput.email);
+    const betaOwnerEmail = canonicalEmail(betaOwnerInput.email);
+    const ownerMatches = state.users.filter((user) => canonicalEmail(user.canonicalEmail || user.email) === ownerEmail);
+    const betaOwnerMatches = state.users.filter((user) => canonicalEmail(user.canonicalEmail || user.email) === betaOwnerEmail);
+    if (ownerMatches.length > 1 || betaOwnerMatches.length > 1) {
+      throw new Error("E2E fixture identity is ambiguous.");
+    }
+    const existingOwner = ownerMatches[0];
+    const existingBetaOwner = betaOwnerMatches[0];
+
+    const fixtureIsComplete = (owner, betaOwner) => {
+      if (!owner || !betaOwner) return false;
+      const ownerBusiness = findBusinessByIdOrLegacyOwner(owner.id);
+      const betaBusiness = findBusinessByIdOrLegacyOwner(betaOwner.id);
+      if (!ownerBusiness || !betaBusiness) return false;
+      const ownerSubscription = state.subscriptions.find((subscription) => subscription.gatewayOrderId === `e2e_${owner.id}`);
+      const betaSubscription = state.subscriptions.find((subscription) => subscription.gatewayOrderId === `e2e_${betaOwner.id}`);
+      const membership = state.teamMembers.find((member) => (
+        member.ownerUserId === betaOwner.id
+        && member.businessId === betaBusiness.id
+        && member.acceptedUserId === owner.id
+        && member.status !== "removed"
+      ));
+      return Boolean(ownerSubscription && betaSubscription && membership);
+    };
+
+    const allowPartialCompletion = assertPartialE2eCompletionAllowed(options);
+
+    if (existingOwner || existingBetaOwner) {
+      if (fixtureIsComplete(existingOwner, existingBetaOwner)) {
+        return {
+          owner: clone(existingOwner),
+          betaOwner: clone(existingBetaOwner),
+          alphaBusiness: clone(findBusinessByIdOrLegacyOwner(existingOwner.id)),
+          betaBusiness: clone(findBusinessByIdOrLegacyOwner(existingBetaOwner.id)),
+          idempotentReplay: true,
+        };
+      }
+      if (allowPartialCompletion && existingOwner && existingBetaOwner) {
+        const compatible = [
+          [existingOwner, ownerInput],
+          [existingBetaOwner, betaOwnerInput],
+        ].every(([existing, requested]) => (
+          canonicalEmail(existing.email) === canonicalEmail(requested.email)
+          && existing.accountStatus === "active"
+          && existing.emailVerified === true
+          && existing.mobileVerified === true
+          && existing.subscriberType === "company"
+          && existing.role === "user"
+        ));
+        if (!compatible) throw new Error("Existing E2E identities are incompatible with the guarded fixture contract.");
+        const conflictingMembership = state.teamMembers.some((member) => (
+          member.ownerUserId === existingOwner.id
+          || member.ownerUserId === existingBetaOwner.id
+          || member.acceptedUserId === existingOwner.id
+          || member.acceptedUserId === existingBetaOwner.id
+        ));
+        if (conflictingMembership) throw new Error("Existing E2E identities have conflicting memberships.");
+
+        const businessIdFor = (user) => `biz_${String(user.id).split("_").at(-1)}`;
+        const ensurePartialBusiness = (user, requested) => {
+          const requestedId = requested.businessId ? String(requested.businessId) : "";
+          const expectedId = requestedId || businessIdFor(user);
+          const existingById = state.businesses.find((business) => business.id === expectedId);
+          const existingByOwner = state.businesses.find((business) => business.ownerUserId === user.id || business.legacyOwnerUserId === user.id);
+          if (existingById && existingById.ownerUserId !== user.id) {
+            throw new Error("Existing E2E business ownership conflicts with the guarded fixture contract.");
+          }
+          if (existingByOwner && existingByOwner.id !== expectedId) {
+            if (!requestedId) return existingByOwner;
+            throw new Error("Existing E2E business identity conflicts with the guarded fixture contract.");
+          }
+          return existingById || existingByOwner || createBusinessRecord({
+            id: expectedId,
+            ownerUserId: user.id,
+            legacyOwnerUserId: user.id,
+            name: requested.name || user.name || user.email,
+          }, false);
+        };
+        const alphaBusiness = ensurePartialBusiness(existingOwner, ownerInput);
+        const betaBusiness = ensurePartialBusiness(existingBetaOwner, betaOwnerInput);
+        createSubscription({
+          ...input.ownerSubscription,
+          subscriberType: "company", subscriberName: existingOwner.name, userId: existingOwner.id,
+          businessId: alphaBusiness.id, gateway: "e2e_local", gatewayOrderId: `e2e_${existingOwner.id}`,
+          gatewayPaymentId: `e2e_pay_${existingOwner.id}`,
+        });
+        createSubscription({
+          ...input.betaSubscription,
+          subscriberType: "company", subscriberName: existingBetaOwner.name, userId: existingBetaOwner.id,
+          businessId: betaBusiness.id, gateway: "e2e_local", gatewayOrderId: `e2e_${existingBetaOwner.id}`,
+          gatewayPaymentId: `e2e_pay_${existingBetaOwner.id}`,
+        });
+        createTeamMember({
+          ownerUserId: existingBetaOwner.id, businessId: betaBusiness.id, name: existingOwner.name,
+          email: existingOwner.email, role: "accountant", status: "active", invitedByUserId: existingBetaOwner.id,
+          acceptedUserId: existingOwner.id, inviteDeliveryStatus: "not_sent_e2e",
+        });
+        return {
+          owner: clone(existingOwner), betaOwner: clone(existingBetaOwner),
+          alphaBusiness: clone(alphaBusiness), betaBusiness: clone(betaBusiness),
+          idempotentReplay: false, partialCompletion: true,
+        };
+      }
+      throw new Error("An incomplete E2E fixture already exists for one or more requested identities; cleanup is required before retry.");
+    }
+
+    const owner = createUser(ownerInput);
+    const betaOwner = createUser(betaOwnerInput);
+    const alphaBusiness = findBusinessByIdOrLegacyOwner(owner.id);
+    const betaBusiness = findBusinessByIdOrLegacyOwner(betaOwner.id);
+    if (!alphaBusiness || !betaBusiness) throw new Error("E2E fixture business provisioning failed.");
+
+    createSubscription({
+      ...input.ownerSubscription,
+      subscriberType: "company",
+      subscriberName: owner.name,
+      userId: owner.id,
+      businessId: alphaBusiness.id,
+      gateway: "e2e_local",
+      gatewayOrderId: `e2e_${owner.id}`,
+      gatewayPaymentId: `e2e_pay_${owner.id}`,
+    });
+    createSubscription({
+      ...input.betaSubscription,
+      subscriberType: "company",
+      subscriberName: betaOwner.name,
+      userId: betaOwner.id,
+      businessId: betaBusiness.id,
+      gateway: "e2e_local",
+      gatewayOrderId: `e2e_${betaOwner.id}`,
+      gatewayPaymentId: `e2e_pay_${betaOwner.id}`,
+    });
+    createTeamMember({
+      ownerUserId: betaOwner.id,
+      businessId: betaBusiness.id,
+      name: owner.name,
+      email: owner.email,
+      role: "accountant",
+      status: "active",
+      invitedByUserId: betaOwner.id,
+      acceptedUserId: owner.id,
+      inviteDeliveryStatus: "not_sent_e2e",
+    });
+    return {
+      owner: clone(owner),
+      betaOwner: clone(betaOwner),
+      alphaBusiness: clone(alphaBusiness),
+      betaBusiness: clone(betaBusiness),
+      idempotentReplay: false,
+    };
+  }
+
+  async function createE2eFixture(input = {}, options = {}) {
+    if (typeof persistenceAdapter.mutateState === "function") {
+      const outcome = await persistenceAdapter.mutateState((authoritativeState) => {
+        const transactionStore = createStore(authoritativeState, { persist: false, useSupabaseEmailOtp: false });
+        const result = transactionStore.createE2eFixtureLocal(input, options);
+        return { result, state: transactionStore.exportState(), persist: !result?.idempotentReplay };
+      }, { operation: "e2e.session.bootstrap" });
+      if (outcome.state) applyAuthoritativeState(outcome.state);
+      return outcome.result;
+    }
+
+    const transactionStore = createStore(exportState(), { persist: false, useSupabaseEmailOtp: false });
+    const result = transactionStore.createE2eFixtureLocal(input, options);
+    const nextState = transactionStore.exportState();
+    const saved = persistenceAdapter.save(nextState);
+    if (saved && typeof saved.then === "function") await saved;
+    applyAuthoritativeState(nextState);
+    return result;
+  }
+
+  function readExistingE2eFixture(input = {}) {
+    const ownerEmail = canonicalEmail(input.owner?.email);
+    const betaOwnerEmail = canonicalEmail(input.betaOwner?.email);
+    const ownerMatches = state.users.filter((user) => canonicalEmail(user.canonicalEmail || user.email) === ownerEmail);
+    const betaOwnerMatches = state.users.filter((user) => canonicalEmail(user.canonicalEmail || user.email) === betaOwnerEmail);
+    if (ownerMatches.length > 1 || betaOwnerMatches.length > 1) {
+      throw new Error("Existing E2E identity is ambiguous.");
+    }
+    const owner = ownerMatches[0];
+    const betaOwner = betaOwnerMatches[0];
+    if (!owner || !betaOwner) throw new Error("Existing E2E identities are missing.");
+
+    const compatible = [owner, betaOwner].every((user) => (
+      user.accountStatus === "active"
+      && user.emailVerified === true
+      && user.mobileVerified === true
+      && user.subscriberType === "company"
+      && user.role === "user"
+    ));
+    if (!compatible) throw new Error("Existing E2E identities are incompatible with the guarded fixture contract.");
+
+    const alphaBusiness = findBusinessByIdOrLegacyOwner(owner.id);
+    const betaBusiness = findBusinessByIdOrLegacyOwner(betaOwner.id);
+    if (!alphaBusiness || !betaBusiness) throw new Error("Existing E2E business fixture is incomplete.");
+    if (input.owner?.businessId && String(input.owner.businessId) !== String(alphaBusiness.id)) {
+      throw new Error("Existing Alpha business does not match the guarded fixture contract.");
+    }
+    if (input.betaOwner?.businessId && String(input.betaOwner.businessId) !== String(betaBusiness.id)) {
+      throw new Error("Existing Beta business does not match the guarded fixture contract.");
+    }
+
+    const ownerSubscription = state.subscriptions.find((subscription) => (
+      subscription.gatewayOrderId === `e2e_${owner.id}`
+      && subscription.businessId === alphaBusiness.id
+    ));
+    const betaSubscription = state.subscriptions.find((subscription) => (
+      subscription.gatewayOrderId === `e2e_${betaOwner.id}`
+      && subscription.businessId === betaBusiness.id
+    ));
+    if (!ownerSubscription || !betaSubscription) throw new Error("Existing E2E subscription fixture is incomplete.");
+
+    const membership = state.teamMembers.find((member) => (
+      member.ownerUserId === betaOwner.id
+      && member.businessId === betaBusiness.id
+      && member.acceptedUserId === owner.id
+      && member.status !== "removed"
+    ));
+    if (!membership) throw new Error("Existing E2E membership fixture is incomplete.");
+
+    return {
+      owner: clone(owner),
+      betaOwner: clone(betaOwner),
+      alphaBusiness: clone(alphaBusiness),
+      betaBusiness: clone(betaBusiness),
+      idempotentReplay: true,
+      readOnly: true,
+    };
   }
 
   function createBillingOrder(input) {
@@ -3154,6 +3412,13 @@ export function createStore(seed = {}, options = {}) {
       manageTeam: false,
       manageSettings: false,
     };
+  }
+
+  function canReadBusinessFinancialRecords(user, businessId = "") {
+    if (!user || user.role === "admin") return true;
+    if (!businessId) return false;
+    const access = getBusinessWorkspaceAccess(user, null, businessId);
+    return Boolean(access?.permissions?.read);
   }
 
   function getBusinessById(id) {
@@ -6397,7 +6662,7 @@ export function createStore(seed = {}, options = {}) {
   function listAccountingPeriodsForUser(user, businessId = "") {
     return clone(state.accountingPeriods.filter((period) => (
       (!businessId || period.businessId === businessId)
-      && (!user || user.role === "admin" || period.ownerUserId === user.id)
+      && canReadBusinessFinancialRecords(user, period.businessId)
     )));
   }
 
@@ -6598,7 +6863,7 @@ export function createStore(seed = {}, options = {}) {
   function listOpeningBalanceSetsForUser(user, businessId = "") {
     return clone(state.openingBalanceSets.filter((set) => (
       (!businessId || set.businessId === businessId)
-      && (!user || user.role === "admin" || set.ownerUserId === user.id)
+      && canReadBusinessFinancialRecords(user, set.businessId)
     )));
   }
 
@@ -6870,14 +7135,14 @@ export function createStore(seed = {}, options = {}) {
   function listFinancialYearsForUser(user, businessId = "") {
     return clone(state.financialYears.filter((year) => (
       (!businessId || year.businessId === businessId)
-      && (!user || user.role === "admin" || year.ownerUserId === user.id)
+      && canReadBusinessFinancialRecords(user, year.businessId)
     )));
   }
 
   function listYearEndClosesForUser(user, businessId = "") {
     return clone(state.yearEndCloses.filter((close) => (
       (!businessId || close.businessId === businessId)
-      && (!user || user.role === "admin" || close.ownerUserId === user.id)
+      && canReadBusinessFinancialRecords(user, close.businessId)
     )));
   }
 
@@ -6971,14 +7236,15 @@ export function createStore(seed = {}, options = {}) {
   }
 
   function listBankAccountsForUser(user, businessId = "") {
-    if (!user || user.role === "admin") return state.bankAccounts.filter((account) => !businessId || account.businessId === businessId).map(publicBankAccount);
-    return state.bankAccounts.filter((account) => account.ownerUserId === user.id && (!businessId || account.businessId === businessId)).map(publicBankAccount);
+    return state.bankAccounts
+      .filter((account) => (!businessId || account.businessId === businessId) && canReadBusinessFinancialRecords(user, account.businessId))
+      .map(publicBankAccount);
   }
 
-  function getBankAccount(id, user) {
+  function getBankAccount(id, user, businessId = "") {
     const account = findBankAccount(id);
     if (!account) return null;
-    if (!user || user.role === "admin" || account.ownerUserId === user.id) return publicBankAccount(account);
+    if ((!businessId || account.businessId === businessId) && canReadBusinessFinancialRecords(user, account.businessId)) return publicBankAccount(account);
     return null;
   }
 
@@ -7272,6 +7538,23 @@ export function createStore(seed = {}, options = {}) {
       invoiceItemsPerInvoice: Math.max(0, ...userInvoices.map((invoice) => invoice.items.length), 0),
       templates: 1,
       aiCommandsPerMonth: state.aiUsageLogs.filter((entry) => entry.ownerUserId === user.id && entry.billable && String(entry.createdAt || "").slice(0, 7) === new Date().toISOString().slice(0, 7)).length,
+    };
+  }
+
+  function countFreePlanUsageForBusiness(businessId, month = new Date().toISOString().slice(0, 7)) {
+    const companyId = String(businessId || "").trim();
+    if (!companyId) throw new Error("Business selection is required for subscription usage.");
+    const inCompany = (record) => record?.businessId === companyId || record?.companyId === companyId;
+    const monthOf = (record) => String(record?.finalizedAt || record?.issuedAt || record?.createdAt || "").slice(0, 7);
+    const finalizedInvoices = state.invoices.filter((invoice) => inCompany(invoice) && isInvoiceFinalized(invoice));
+    const issuedPurchaseOrders = state.purchaseOrders.filter((purchaseOrder) => inCompany(purchaseOrder) && isPurchaseOrderIssued(purchaseOrder));
+    const activeCustomers = state.customers.filter((customer) => inCompany(customer) && !["deleted", "inactive", "archived"].includes(normalizeRecordStatus(customer.status, "active")));
+    return {
+      finalizedInvoicesTotal: finalizedInvoices.length,
+      finalizedInvoicesPerMonth: finalizedInvoices.filter((invoice) => monthOf(invoice) === month).length,
+      finalizedPurchaseOrdersTotal: issuedPurchaseOrders.length,
+      finalizedPurchaseOrdersPerMonth: issuedPurchaseOrders.filter((purchaseOrder) => monthOf(purchaseOrder) === month).length,
+      activeCustomers: activeCustomers.length,
     };
   }
 
@@ -7820,29 +8103,169 @@ export function createStore(seed = {}, options = {}) {
     return true;
   }
 
-  function resolveExpenseAccounts(business, input = {}) {
-    const expenseCandidates = state.ledgerAccounts.filter((account) => account.businessId === business.id
-      && (input.expenseAccountId ? account.id === input.expenseAccountId : account.accountCode === String(input.expenseAccountCode || "5100").trim()));
-    if (expenseCandidates.length !== 1) throw new Error("Expense ledger account is missing or ambiguous.");
-    const expenseAccount = expenseCandidates[0];
-    if (expenseAccount.status !== "active" || expenseAccount.accountType !== "expense" || expenseAccount.normalBalance !== "debit") {
-      throw new Error("Expense ledger account is not eligible for debit posting.");
+  function normalizeExpenseCategoryName(value) {
+    return String(value || "").trim().replace(/\s+/g, " ");
+  }
+
+  function expenseCategoryNameKey(value) {
+    return normalizeExpenseCategoryName(value).toLocaleLowerCase();
+  }
+
+  function resolveExpenseCategoryLedger(business, category, requestedLedgerAccountId = "") {
+    if (!category || category.businessId !== business.id) throw new Error("Expense category does not belong to this business.");
+    if (String(category.status || "active").toLowerCase() !== "active") throw new Error("Expense category is inactive.");
+    const categoryLedgerId = String(category.defaultLedgerAccountId || "").trim();
+    if (!categoryLedgerId) throw new Error("Expense category has no ledger mapping.");
+    if (requestedLedgerAccountId && requestedLedgerAccountId !== categoryLedgerId) {
+      throw new Error("Expense ledger account conflicts with the selected category.");
     }
+    const account = resolveBusinessLedgerAccount(state, {
+      businessId: business.id,
+      ownerUserId: business.ownerUserId,
+      accountId: categoryLedgerId,
+    });
+    assertLedgerAccountShape(account, { accountType: "expense", normalBalance: "debit" });
+    return account;
+  }
+
+  function createExpenseCategoryLocal(input = {}) {
+    const business = findBusinessByIdOrLegacyOwner(input.businessId);
+    if (!business) throw new Error("Business is required for an Expense category.");
+    const actorUserId = input.actorUserId || input.createdByUserId;
+    expenseActorCanPost(business, actorUserId);
+    const name = normalizeExpenseCategoryName(input.name);
+    if (!name || name.length > 120) throw new Error("Expense category name is required and must be at most 120 characters.");
+    if (state.expenseCategories.some((entry) => entry.businessId === business.id && expenseCategoryNameKey(entry.name) === expenseCategoryNameKey(name))) {
+      throw new Error("An Expense category with this name already exists in this business.");
+    }
+    const ledgerAccountId = String(input.defaultLedgerAccountId || input.expenseAccountId || "").trim();
+    const ledger = resolveBusinessLedgerAccount(state, { businessId: business.id, ownerUserId: business.ownerUserId, accountId: ledgerAccountId });
+    assertLedgerAccountShape(ledger, { accountType: "expense", normalBalance: "debit" });
+    const now = new Date().toISOString();
+    const category = {
+      id: nextId("expcat", ++state.counters.expenseCategory),
+      businessId: business.id,
+      name,
+      defaultLedgerAccountId: ledger.id,
+      status: "active",
+      createdByUserId: actorUserId,
+      updatedByUserId: actorUserId,
+      createdAt: now,
+      updatedAt: now,
+    };
+    state.expenseCategories.push(category);
+    return category;
+  }
+
+  function createExpenseCategory(input = {}) {
+    if (typeof persistenceAdapter.mutateState !== "function") {
+      const before = exportState();
+      try { const result = createExpenseCategoryLocal(input); persist(); return clone(result); } catch (error) { applyAuthoritativeState(before); throw error; }
+    }
+    return persistenceAdapter.mutateState((authoritativeState) => {
+      const transactionStore = createStore(authoritativeState, { persist: false, useSupabaseEmailOtp: false });
+      const result = transactionStore.createExpenseCategoryLocal(input);
+      return { result, state: transactionStore.exportState(), persist: true };
+    }).then((outcome) => { if (outcome.state) applyAuthoritativeState(outcome.state); return clone(outcome.result); });
+  }
+
+  function listExpenseCategoriesForBusiness(businessId, options = {}) {
+    const business = findBusinessByIdOrLegacyOwner(businessId);
+    if (!business) return [];
+    const includeInactive = options.includeInactive === true;
+    return clone(state.expenseCategories
+      .filter((entry) => entry.businessId === business.id && (includeInactive || String(entry.status || "active").toLowerCase() === "active"))
+      .map((entry) => {
+        // Categories may retain the legacy owner:business:code identity while
+        // PostgreSQL hydrates the canonical ledger account ID. Resolve through
+        // the same business-scoped authority used by posting so the API emits
+        // canonical ledger metadata without weakening ownership checks.
+        let ledger = null;
+        try {
+          ledger = resolveBusinessLedgerAccount(state, {
+            businessId: business.id,
+            ownerUserId: business.ownerUserId,
+            accountId: entry.defaultLedgerAccountId,
+          });
+        } catch {
+          // Preserve the category response, but leave its mapping invalid so
+          // the browser and backend continue to fail closed.
+        }
+        return { ...entry, ledgerAccountCode: ledger?.accountCode || "", ledgerAccountName: ledger?.accountName || "" };
+      }));
+  }
+
+  function updateExpenseCategoryLocal(id, input = {}) {
+    const category = state.expenseCategories.find((entry) => entry.id === id);
+    if (!category) return null;
+    const business = findBusinessByIdOrLegacyOwner(category.businessId);
+    if (!business) throw new Error("Business is required for an Expense category.");
+    const actorUserId = input.actorUserId || input.updatedByUserId;
+    expenseActorCanPost(business, actorUserId);
+    const name = input.name === undefined ? category.name : normalizeExpenseCategoryName(input.name);
+    if (!name || name.length > 120) throw new Error("Expense category name is required and must be at most 120 characters.");
+    if (state.expenseCategories.some((entry) => entry.id !== id && entry.businessId === business.id && expenseCategoryNameKey(entry.name) === expenseCategoryNameKey(name))) {
+      throw new Error("An Expense category with this name already exists in this business.");
+    }
+    const ledgerAccountId = input.defaultLedgerAccountId === undefined
+      ? category.defaultLedgerAccountId
+      : String(input.defaultLedgerAccountId || "").trim();
+    const ledger = resolveBusinessLedgerAccount(state, { businessId: business.id, ownerUserId: business.ownerUserId, accountId: ledgerAccountId });
+    assertLedgerAccountShape(ledger, { accountType: "expense", normalBalance: "debit" });
+    const status = input.status === undefined ? String(category.status || "active").toLowerCase() : String(input.status).trim().toLowerCase();
+    if (!["active", "inactive"].includes(status)) throw new Error("Expense category status must be active or inactive.");
+    Object.assign(category, { name, defaultLedgerAccountId: ledger.id, status, updatedByUserId: actorUserId, updatedAt: new Date().toISOString() });
+    return clone(category);
+  }
+
+  function updateExpenseCategory(id, input = {}) {
+    if (typeof persistenceAdapter.mutateState !== "function") {
+      const before = exportState();
+      try { const result = updateExpenseCategoryLocal(id, input); persist(); return result; } catch (error) { applyAuthoritativeState(before); throw error; }
+    }
+    return persistenceAdapter.mutateState((authoritativeState) => {
+      const transactionStore = createStore(authoritativeState, { persist: false, useSupabaseEmailOtp: false });
+      const result = transactionStore.updateExpenseCategoryLocal(id, input);
+      return { result, state: transactionStore.exportState(), persist: Boolean(result) };
+    }).then((outcome) => { if (outcome.state) applyAuthoritativeState(outcome.state); return outcome.result; });
+  }
+
+  function resolveExpenseCategoryForPosting(business, input = {}) {
+    const categoryId = String(input.categoryId || "").trim();
+    if (!categoryId) return null;
+    const category = state.expenseCategories.find((entry) => entry.id === categoryId);
+    const ledger = resolveExpenseCategoryLedger(business, category, String(input.expenseAccountId || "").trim());
+    return { category, ledger };
+  }
+
+  function resolveExpenseAccounts(business, input = {}) {
+    const expenseAccount = resolveBusinessLedgerAccount(state, {
+      businessId: business.id,
+      ownerUserId: business.ownerUserId,
+      accountId: input.expenseAccountId,
+      accountCode: input.expenseAccountCode || "5100",
+    });
+    assertLedgerAccountShape(expenseAccount, { accountType: "expense", normalBalance: "debit" });
     const bankAccount = state.bankAccounts.find((entry) => entry.id === input.bankAccountId && entry.businessId === business.id && entry.status === "active");
     if (!bankAccount || !["bank", "cash"].includes(String(bankAccount.accountType || "").toLowerCase())) {
       throw new Error("An active bank or cash account in this business is required.");
     }
-    const bankLedger = state.ledgerAccounts.find((account) => account.id === bankAccount.ledgerAccountId && account.businessId === business.id);
-    if (!bankLedger || bankLedger.status !== "active" || bankLedger.accountType !== "asset" || bankLedger.normalBalance !== "debit" || bankLedger.accountCode === "1110" || bankLedger.accountRole === "bank_clearing") {
+    const bankLedger = resolveBusinessLedgerAccount(state, {
+      businessId: business.id,
+      ownerUserId: business.ownerUserId,
+      accountId: bankAccount.ledgerAccountId,
+    });
+    if (bankLedger.accountCode === "1110" || bankLedger.accountRole === "bank_clearing") {
       throw new Error("The selected bank or cash account is not an eligible actual funding account.");
     }
+    assertLedgerAccountShape(bankLedger, { accountType: "asset", normalBalance: "debit" });
     return { expenseAccount, bankAccount, bankLedger };
   }
 
-  function availableCashMinor(business, bankAccount, asOf) {
+  function availableFundingMinor(business, bankAccount, asOf) {
     const ledger = state.ledgerAccounts.find((account) => account.id === bankAccount.ledgerAccountId && account.businessId === business.id);
-    if (!ledger || ledger.status !== "active" || ledger.accountType !== "asset" || ledger.normalBalance !== "debit" || ledger.bankAccountType !== "cash") {
-      throw new Error("The selected account is not an eligible cash account.");
+    if (!ledger || ledger.status !== "active" || ledger.accountType !== "asset" || ledger.normalBalance !== "debit" || !["bank", "cash"].includes(String(ledger.bankAccountType || "").toLowerCase())) {
+      throw new Error("The selected account is not an eligible bank or cash account.");
     }
     const postedJournals = state.accountingJournals.filter((journal) => (
       journal.businessId === business.id
@@ -7859,11 +8282,11 @@ export function createStore(seed = {}, options = {}) {
     return ledgerMinor + (hasOpeningBalanceJournal ? 0 : Math.round(toNumber(bankAccount.openingBalance) * 100));
   }
 
-  function enforceCashExpenseAvailability(business, accounts, expenseDate, amountMinor) {
-    if (String(accounts.bankAccount.accountType || "").toLowerCase() !== "cash") return;
-    const availableMinor = availableCashMinor(business, accounts.bankAccount, expenseDate);
+  function enforceFundingExpenseAvailability(business, accounts, expenseDate, amountMinor) {
+    const availableMinor = availableFundingMinor(business, accounts.bankAccount, expenseDate);
     if (availableMinor < amountMinor) {
-      throw new Error(`Cash balance is insufficient for this Expense. Available: ${fromMinor(availableMinor)}.`);
+      const fundingType = String(accounts.bankAccount.accountType || "bank").toLowerCase();
+      throw new Error(`${fundingType === "cash" ? "Cash" : "Bank"} balance is insufficient for this Expense. Available: ${fromMinor(availableMinor)}.`);
     }
   }
 
@@ -7875,6 +8298,7 @@ export function createStore(seed = {}, options = {}) {
       description: String(input.description || input.reference || "").trim(),
       amount: Math.round(toNumber(input.amount) * 100),
       currency: String(input.currency || "INR").trim().toUpperCase(),
+      categoryId: input.categoryId || "",
       expenseAccountId: input.expenseAccountId || "",
       expenseAccountCode: input.expenseAccountCode || "5100",
       bankAccountId: input.bankAccountId || "",
@@ -7909,7 +8333,9 @@ export function createStore(seed = {}, options = {}) {
     const businessCurrency = String(business.currency || business.baseCurrency || "INR").trim().toUpperCase();
     if (!/^[A-Z]{3}$/.test(currency) || currency !== businessCurrency) throw new Error("Expense currency must match the business currency.");
     rejectNonZeroExpenseTax(input);
-    const accounts = resolveExpenseAccounts(business, input);
+    const categoryAuthority = resolveExpenseCategoryForPosting(business, input);
+    const postingInput = categoryAuthority ? { ...input, expenseAccountId: categoryAuthority.ledger.id } : input;
+    const accounts = resolveExpenseAccounts(business, postingInput);
     validateAccountingPosting(business, expenseDate, { ...input, actorUserId: input.actorUserId, sourceType: "expense", sourceId: idempotencyKey });
     const fingerprint = expenseFingerprint({ ...input, businessId: business.id, expenseDate, payeeName, description, currency });
     const existing = state.expenses.find((entry) => entry.businessId === business.id && entry.idempotencyKey === idempotencyKey);
@@ -7917,11 +8343,12 @@ export function createStore(seed = {}, options = {}) {
       if (existing.idempotencyFingerprint !== fingerprint) throw new Error("Expense idempotency key was already used for a different request.");
       return { expense: clone(existing), idempotentReplay: true };
     }
-    enforceCashExpenseAvailability(business, accounts, expenseDate, amountMinor);
+    enforceFundingExpenseAvailability(business, accounts, expenseDate, amountMinor);
     const now = new Date().toISOString();
     const expense = {
       id: nextId("exp", ++state.counters.expense), businessId: business.id, ownerUserId: business.ownerUserId,
       expenseDate, accountingDate: expenseDate, payeeName, description, amount: fromMinor(amountMinor), currency,
+      categoryId: categoryAuthority?.category.id || "", categoryName: categoryAuthority?.category.name || "Uncategorised",
       expenseAccountId: accounts.expenseAccount.id, expenseAccountCode: accounts.expenseAccount.accountCode,
       bankAccountId: accounts.bankAccount.id, fundingLedgerAccountId: accounts.bankLedger.id,
       status: "recorded", journalId: "", financialEventId: "", idempotencyKey,
@@ -7945,7 +8372,7 @@ export function createStore(seed = {}, options = {}) {
       const transactionStore = createStore(authoritativeState, { persist: false, useSupabaseEmailOtp: false });
       const result = transactionStore.createExpenseLocal(input);
       return { result, state: transactionStore.exportState(), persist: !result?.idempotentReplay };
-    }).then((outcome) => { if (outcome.state) applyAuthoritativeState(outcome.state); return outcome.result; });
+    }, { operation: "expense.post" }).then((outcome) => { if (outcome.state) applyAuthoritativeState(outcome.state); return outcome.result; });
   }
 
   function reverseExpenseLocal(expenseId, input = {}) {
@@ -7992,7 +8419,7 @@ export function createStore(seed = {}, options = {}) {
       const transactionStore = createStore(authoritativeState, { persist: false, useSupabaseEmailOtp: false });
       const result = transactionStore.reverseExpenseLocal(expenseId, input);
       return { result, state: transactionStore.exportState(), persist: !result?.idempotentReplay };
-    }).then((outcome) => { if (outcome.state) applyAuthoritativeState(outcome.state); return outcome.result; });
+    }, { operation: "expense.reverse" }).then((outcome) => { if (outcome.state) applyAuthoritativeState(outcome.state); return outcome.result; });
   }
 
   function listExpensesForUser(user, businessId = "") {
@@ -8406,9 +8833,13 @@ export function createStore(seed = {}, options = {}) {
   }
   const storeApi = {
     createUser,
+    createE2eFixture,
+    createE2eFixtureLocal,
+    readExistingE2eFixture,
     listUsers,
     getUserById,
     getUserByEmail,
+    getUsersByEmail,
     updateUserAuthDetails,
     updateUserProfile,
     createCompany,
@@ -8433,6 +8864,11 @@ export function createStore(seed = {}, options = {}) {
     createInvoice,
     createPurchaseOrder,
     createVendorBill,
+    createExpenseCategory,
+    createExpenseCategoryLocal,
+    updateExpenseCategory,
+    updateExpenseCategoryLocal,
+    listExpenseCategoriesForBusiness,
     createExpense,
     createExpenseLocal,
     reverseExpense,
@@ -8632,6 +9068,7 @@ export function createStore(seed = {}, options = {}) {
     listRestrictedUsers,
     countUsage,
     countUsageForUser,
+    countFreePlanUsageForBusiness,
     summarizeRecords,
     awaitPersistence,
     getPersistenceHealth,

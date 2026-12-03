@@ -1,0 +1,9 @@
+Archive: docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-R2-A-SOURCE-REVIEW.zip
+Entries: 86
+Size: 125015 bytes
+SHA-256: 26B0E54CF406A194EBDB733FEFDEE47568D078C585C9AE858CA26AE060B829A8
+ZIP integrity: OpenRead succeeded
+Duplicate paths: 0
+Required R2-A source, descriptor, validator, fixture, migration and writer evidence included: yes
+Repository-only verification: no PostgreSQL connection or SQL execution
+Classification: PARTIAL; exact reciprocal and posted-event behavior require PostgreSQL compilation and behavioral acceptance.

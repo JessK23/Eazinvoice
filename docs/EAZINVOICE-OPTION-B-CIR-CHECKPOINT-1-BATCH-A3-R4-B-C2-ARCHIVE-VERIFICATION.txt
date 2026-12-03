@@ -1,0 +1,9 @@
+Archive: docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-SOURCE-REVIEW.zip
+Entries: 16
+Size: 17071 bytes
+SHA-256: A7D092D85603C4F0CD1F5B0BB6ECF7A321BD9A328B0DE157EB542902ED4ECB8
+ZIP integrity: OpenRead succeeded
+Duplicate archive paths: not observed
+Scope: bounded C1/C2 offline structural artifacts and report
+Excluded: credentials, secrets, private keys, environment secrets, database dumps and personal records
+Status: PARTIAL; this archive is not an independent acceptance decision.

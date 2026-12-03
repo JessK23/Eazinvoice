@@ -1,0 +1,2 @@
+R5 source manifest is generated from the final saved repository files. The approved contract remains independently pinned at SHA-256 27EA2B64835D33123CBF158598E196EDD4A9F522110695B1FB80A22F7DEAA9B6.
+Final archive contents must be verified after reopening; archive hash is intentionally not embedded before creation.

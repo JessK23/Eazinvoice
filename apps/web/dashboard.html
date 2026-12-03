@@ -48,8 +48,10 @@
         </div>
       </div>
       <nav class="nav nav-groups" aria-label="EazInvoice workspace navigation">
-        <div class="nav-section-label">Command Center</div>
+        <div class="nav-section-label">My Workspace</div>
         <a class="nav-item active" href="/apps/web/dashboard.html" data-page-link="home">Dashboard</a>
+
+        <div class="nav-section-label">Command Center</div>
         <a class="nav-item nav-item-featured" href="/apps/web/dashboard.html#ai-agent" data-page-link="ai-agent">AI Agent</a>
         <a id="adminOperationsSideLink" class="nav-item" href="/apps/web/dashboard.html#admin-operations" data-page-link="admin-operations" hidden>Admin Operations</a>
 
@@ -1015,10 +1017,16 @@
             <label>Amount
               <input id="expenseAmountInput" name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00" />
             </label>
-            <label>Expense Account
-              <select id="expenseAccountInput" name="expenseAccountId" required>
-                <option value="">Loading eligible expense accounts...</option>
+            <label>Expense Category
+              <select id="expenseCategoryInput" name="categoryId" required>
+                <option value="">Loading Expense categories...</option>
               </select>
+            </label>
+            <label>Linked Expense Ledger
+              <select id="expenseAccountInput" name="expenseAccountId" required disabled>
+                <option value="">Select a category first</option>
+              </select>
+              <span id="expenseCategoryLedgerStatus" class="hint"></span>
             </label>
             <label>Paid From
               <select id="expenseFundingAccountInput" name="bankAccountId" required>
@@ -1035,6 +1043,18 @@
             <span id="expenseCreateStatus" class="hint" aria-live="polite"></span>
           </div>
         </form>
+        <div class="notice compact" data-expense-category-management>
+          <strong>Category management</strong>
+          <div class="form-grid two">
+            <label>New category name
+              <input id="expenseCategoryNameInput" maxlength="120" placeholder="e.g. Office supplies" />
+            </label>
+            <label>Ledger
+              <select id="expenseCategoryLedgerInput"><option value="">Select an eligible expense ledger</option></select>
+            </label>
+          </div>
+          <div class="row-actions"><button id="expenseCategoryCreateButton" class="ghost" type="button">Create category</button><span id="expenseCategoryManagementStatus" class="hint" aria-live="polite"></span></div>
+        </div>
       </section>
       <section id="business-profiles" class="panel dashboard-page" data-dashboard-page="business-profiles" data-surface-owner="business-profile" data-surface-purpose="business-identity" data-canonical-route="business-profiles">
         <div class="panel-head">
@@ -1054,6 +1074,7 @@
         </div>
         <div id="businessProfilesList" class="management-list"></div>
       </section>
+
       <section id="customers" class="panel dashboard-page" data-dashboard-page="customers" data-surface-owner="sales" data-surface-purpose="customer-master">
         <div class="panel-head">
           <div>
@@ -1638,19 +1659,28 @@
   </div>
   <dialog id="profileSetupDialog" class="eaz-modal profile-setup-dialog" aria-labelledby="profileSetupTitle" aria-describedby="profileSetupDescription">
     <div class="profile-setup-heading">
-      <span class="pill blue">Account setup</span>
-      <h2 id="profileSetupTitle">Complete your EazInvoice profile</h2>
-      <p id="profileSetupDescription">Add the information needed for your EazInvoice documents.</p>
+      <span class="pill blue">Required activation</span>
+      <h2 id="profileSetupTitle">Activate your EazInvoice account</h2>
+      <p id="profileSetupDescription">Complete your profile and applicable online verification before using operational workspaces.</p>
     </div>
     <div class="profile-setup-statuses">
       <div><span>Account Profile</span><strong data-profile-status="account">Needs attention</strong></div>
       <div><span>Business Profile</span><strong data-profile-status="business">Needs attention</strong></div>
+      <div><span>Personal KYC</span><strong data-profile-status="personal-kyc">Needs attention</strong></div>
+      <div><span>Company KYC</span><strong data-profile-status="company-kyc">Needs attention</strong></div>
     </div>
     <div class="profile-setup-actions">
       <a class="eaz-button eaz-button--primary" data-profile-setup-action href="/apps/web/account-settings.html">Complete profile</a>
-      <form method="dialog"><button class="eaz-button eaz-button--secondary" type="submit">Remind me later</button></form>
     </div>
   </dialog>
+  <script>
+    if (["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)) {
+      globalThis.__EAZINVOICE_FLAGS__ = {
+        ...(globalThis.__EAZINVOICE_FLAGS__ || {}),
+        EAZINVOICE_AUTOMATED_COMPANY_KYC: true,
+      };
+    }
+  </script>
   <script type="module" src="./dashboard.js?v=20260603-report-charts"></script>
 </body>
 </html>

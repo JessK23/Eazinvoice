@@ -8,7 +8,7 @@ function scenario() {
   const api = createApi({ store });
   const user = api.createUser({ name: "Expense Owner", email: `expense-${Date.now()}-${Math.random()}@example.com` });
   const business = api.createBusiness(user, { name: "Expense Business", currency: "INR" });
-  const bank = api.createBankAccount(user, { businessId: business.id, accountType: "bank", currency: "INR", displayName: "Operating Bank" });
+  const bank = api.createBankAccount(user, { businessId: business.id, accountType: "bank", currency: "INR", openingBalance: 10000, displayName: "Operating Bank" });
   return { store, api, user, business, bank };
 }
 
@@ -44,6 +44,30 @@ test("records one atomic zero-tax Expense and balanced bank-funded journal", asy
   assert.equal(result.accounting.journal.totalCredit, 1000);
   const lines = s.store.exportState().accountingJournalLines.filter((line) => line.journalId === result.expense.journalId);
   assert.deepEqual(lines.map((line) => [line.accountCode, line.debit, line.credit]), [["5100", 1000, 0], [s.bank.ledgerAccountCode, 0, 1000]]);
+});
+
+test("resolves a canonical business account ID to its preserved legacy state identity", async () => {
+  const s = scenario();
+  const account = s.store.exportState().ledgerAccounts.find((entry) => entry.businessId === s.business.id && entry.accountCode === "5100");
+  const result = await s.api.createExpense(s.user, input(s, {
+    expenseAccountId: `${s.user.id}:${s.business.id}:5100`,
+    expenseAccountCode: "",
+    idempotencyKey: "canonical-expense-account",
+  }));
+  assert.equal(result.expense.expenseAccountId, account.id);
+  assert.equal(result.expense.expenseAccountCode, "5100");
+});
+
+test("rejects a canonical account identity from another business", async () => {
+  const s = scenario();
+  const other = s.api.createBusiness(s.user, { name: "Other Expense Business", currency: "INR" });
+  assert.throws(() => s.api.createExpense(s.user, input(s, {
+    businessId: s.business.id,
+    expenseAccountId: `${s.user.id}:${other.id}:5100`,
+    expenseAccountCode: "",
+    idempotencyKey: "cross-business-expense-account",
+  })));
+  assert.equal(s.store.exportState().expenses.length, 0);
 });
 
 test("transaction-store persistence path exposes local Expense mutations", async () => {
@@ -145,10 +169,14 @@ test("enforces cash sufficiency using the authoritative opening balance", async 
   assert.equal(s.store.exportState().accountingJournals.length, 1);
 });
 
-test("does not apply cash sufficiency enforcement to bank-funded Expenses", async () => {
+test("enforces bank sufficiency and permits an exact-balance bank Expense", async () => {
   const s = scenario();
-  const result = await s.api.createExpense(s.user, input(s, { amount: 1000000, idempotencyKey: "bank-policy" }));
-  assert.equal(result.expense.status, "recorded");
+  const bank = s.api.createBankAccount(s.user, { businessId: s.business.id, accountType: "bank", currency: "INR", openingBalance: 1000, displayName: "Funded Bank" });
+  const exact = await s.api.createExpense(s.user, input(s, { bankAccountId: bank.id, amount: 1000, idempotencyKey: "bank-exact" }));
+  assert.equal(exact.expense.status, "recorded");
+  assert.throws(() => s.api.createExpense(s.user, input(s, { bankAccountId: bank.id, amount: 1, idempotencyKey: "bank-over" })), /bank balance is insufficient/i);
+  assert.equal(s.store.exportState().expenses.length, 1);
+  assert.equal(s.store.exportState().accountingJournals.length, 1);
 });
 
 test("does not partially persist an Expense when accounting posting fails", async () => {

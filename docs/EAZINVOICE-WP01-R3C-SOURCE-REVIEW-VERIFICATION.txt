@@ -1,0 +1,12 @@
+WP01-R3C SOURCE-REVIEW VERIFICATION
+ZIP: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-R3C-SOURCE-REVIEW.zip
+Entries: 121
+Bytes: 167565
+SHA-256: C667BE0F77F08F1CC7FA71240716BFD4D00E6F2A861BC18BF5BC789B6817D545
+ZIP integrity: PASS
+Duplicate paths: 0
+Unsafe paths: 0
+Missing required artifacts: 0
+Architecture inventory records available: 8; requested 44: BLOCKED
+Offline PostgreSQL operations: none
+Status: EAZINVOICE_BATCH_A3_CONTROLLED_CLOSURE_WP01_R3C_PARTIAL

@@ -10,6 +10,9 @@ const emailTestForm = document.getElementById("emailTestForm");
 const teamForm = document.getElementById("teamForm");
 const teamList = document.getElementById("teamList");
 const logoutButton = document.getElementById("settingsLogout");
+const activationStatusEl = document.getElementById("accountActivationStatus");
+const activationItemsEl = document.getElementById("accountActivationItems");
+const activationLink = document.getElementById("accountActivationKycLink");
 
 const token = localStorage.getItem("eazinvoice_token") || sessionStorage.getItem("eazinvoice_token") || "";
 
@@ -20,6 +23,7 @@ let state = {
   settings: { emailSettings: {} },
   apiKeys: [],
   team: [],
+  activation: null,
 };
 
 function setStatus(message, tone = "info") {
@@ -81,16 +85,41 @@ async function loadShell() {
   }
   const me = await request("/me");
   state.me = me.user || null;
+  state.activation = await request("/account/activation").catch(() => null);
   state.workspaces = await request("/business/workspaces");
   state.activeWorkspace = state.workspaces[0] || null;
   if (!state.activeWorkspace) {
-    setStatus("No authorized business workspace found.", "error");
+    renderActivation();
+    setStatus(state.activation?.activation?.complete === false
+      ? "Complete Account Activation before entering an operational workspace."
+      : "No authorized business workspace found.", "error");
     return;
   }
   workspaceSelect.innerHTML = state.workspaces.map((workspace) => (
     `<option value="${escapeHtml(`${workspace.businessId || ""}:${workspace.ownerUserId || workspace.userId || ""}`)}">${escapeHtml(workspace.businessName || workspace.name || "Business")} - ${escapeHtml(String(workspace.role || "owner"))}</option>`
   )).join("");
   await loadData();
+  renderActivation();
+}
+
+function renderActivation() {
+  const activation = state.activation?.activation;
+  if (!activation || !activationStatusEl || !activationItemsEl) return;
+  const complete = activation.complete === true;
+  activationStatusEl.textContent = complete
+    ? "Account activation complete."
+    : "Activation required before operational workspace access.";
+  activationStatusEl.dataset.tone = complete ? "success" : "warning";
+  const rows = [
+    ["Account profile", activation.account?.complete],
+    ["Personal KYC", activation.personalKyc?.complete],
+    ...((activation.companies || []).map((company) => [`Company ${company.businessId || "workspace"} KYC and profile`, company.complete])),
+  ];
+  activationItemsEl.innerHTML = rows.map(([label, ok]) => `<article class="invoice-card"><strong>${escapeHtml(label)}</strong><span class="pill ${ok ? "green" : "yellow"}">${ok ? "Complete" : "Required"}</span></article>`).join("");
+  if (activationLink) {
+    activationLink.textContent = complete ? "Open Workspace" : "Begin Account Activation";
+    activationLink.href = complete ? "/apps/web/dashboard.html" : "/apps/web/access.html?tab=profile&activation=required";
+  }
 }
 
 async function loadData() {

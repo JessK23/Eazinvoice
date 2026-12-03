@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "status": "evidence-recovery-partial",
+  "policyIdentifiers": "FIN-01..FIN-27 are consolidated in the Accounting and Financial Integrity Policy; FIN-28..FIN-32 are consolidated in the Posting Authority and Recognition Addendum.",
+  "sources": [
+    {"path":"docs/eazinvoice-target-architecture/","type":"authoritative-target-directory","documentCount":25,"status":"recovered"},
+    {"path":"docs/architecture.md","sha256":"F5F9D6AB64E209EA93D6170E2255F403EB1AB33AF36A6B4CE8D47D7D5295D4BE","type":"architecture","status":"supporting-authoritative"},
+    {"path":"docs/technical-architecture.md","sha256":"8FDA3C7A139D77E49C0B84179D3EC529D27B3BD134B98C7C3DD5A99FDCFBFAFB","type":"architecture","status":"supporting-authoritative"},
+    {"path":"docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md","sha256":"52702E214D9F9B49A241B81C591A7D0BE36EF3D53DE74BE4F300119B3D8199FB","type":"FIN-01..FIN-27-policy","status":"authoritative-source-no-independent-approval-record"},
+    {"path":"docs/EAZINVOICE-FINANCIAL-POSTING-AUTHORITY-AND-RECOGNITION-ADDENDUM-V1.0.md","sha256":"E17DA647C88B3BCBC888EDA54C90B823FF0F8BDEA3C0BB3863803B96EBA0C2C9","type":"FIN-28..FIN-32-policy","status":"authoritative-source-no-independent-approval-record"},
+    {"path":"docs/EAZINVOICE-END-TO-END-PROCESS-AUDIT-AND-MASTER-ARCHITECTURE-ALIGNMENT-PROTOCOL-V1.0.md","sha256":"07C4A82D7A6695FF1E711504C4EC6F47C9F03B88AA3814D477C426A8EE6EB1C6","type":"protocol","status":"supporting-authoritative"},
+    {"path":"docs/EAZINVOICE-FINANCIAL-POSTING-END-TO-END-ARCHITECTURE-AUDIT.md","sha256":"92BD445622863C386E4FBCB8FCBA271DAA61C8BBEECA77D9EA228371CE4F0571","type":"audit","status":"historical/supporting"},
+    {"path":"docs/STAGE-1C-ACCOUNTING-INTEGRITY.md","sha256":"63C7F9D0EDA2BEC11E071B5488C4A6C21126EBF1B0B9C1EE619CF624AF9AB18C","type":"stage-policy","status":"supporting"},
+    {"path":"docs/STAGE-1D-FINANCIAL-INTEGRITY.md","sha256":"59320C8A9BD2EEA3B577E0049E88BAD16D2A04ACB0B484B3A5C5B323B1F11504","type":"stage-policy","status":"supporting"},
+    {"path":"docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-ACCEPTANCE.json","type":"acceptance-matrix","status":"historical/supporting"},
+    {"path":"docs/EAZINVOICE-OPTION-B-MIGRATION-DISPOSITION-REGISTER.md","type":"migration-roadmap","status":"supporting"},
+    {"path":"docs/EAZINVOICE-OPTION-B-PHASE-2B2-MEMBERSHIP-ENTITLEMENT-REPORT.md","type":"subscription/team-policy","status":"supporting"},
+    {"path":"docs/EAZINVOICE-OPTION-B-PHASE-2B3-COMPANY-AUTHORIZATION-REPORT.md","type":"identity/company-isolation","status":"supporting"},
+    {"path":"docs/EAZINVOICE-OPTION-B-PHASE-2B5-KYC-SEPARATION-REPORT.md","type":"KYC-policy","status":"supporting"},
+    {"path":"docs/DATABASE_SECURITY_REVIEW_2026-10-31.md","type":"database-security","status":"supporting"},
+    {"path":"docs/EAZ-RENDER-PG17-DEPLOYMENT-SECURITY-CONTRACT-01.md","type":"database-security","status":"supporting"},
+    {"path":"docs/paid-tier-completion-roadmap.md","type":"development-roadmap","status":"supporting"}
+  ],
+  "missingOrUnresolved": [
+    {"item":"separate FIN-01..FIN-32 files","impact":"not missing as identifiers; policies are consolidated in two authoritative documents"},
+    {"item":"independent architecture approval/provenance record","impact":"not found; final baseline approval remains pending"},
+    {"item":"detailed safeguards or conflict resolutions","impact":"must remain pending owner decision where documents conflict"}
+  ]
+}

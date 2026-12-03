@@ -1,0 +1,10 @@
+{
+  "version":"1.0",
+  "baseline":{"path":"docs/EAZINVOICE-MASTER-ARCHITECTURE-BASELINE-V1.0.md","sha256":"66ED0EBEF2AB4AF26BF5BDF302953C13FA6137E1389D64DA8620F3E70BD55EF9","status":"verified"},
+  "evidence":[
+    {"id":"A1","status":"INDEPENDENTLY_ACCEPTED_OFFLINE","note":"Preserve existing acceptance evidence"},
+    {"id":"A2","status":"PARTIAL","note":"Mandatory residual requirements remain"},
+    {"id":"A3-WP01-R4B-R2","status":"PARTIAL","tests":["node --test tests/a3-unit05-source.test.js: 31/31","node --test tests/a3-r2c3-catalog-closure.test.js: 39/39"],"archive":"docs/EAZINVOICE-WP01-U05-R4B-R2-SOURCE-REVIEW.zip"},
+    {"id":"LIVE","status":"DEFERRED_TO_APPROVED_CHECKPOINT","note":"No PostgreSQL or operational verification performed"}
+  ]
+}

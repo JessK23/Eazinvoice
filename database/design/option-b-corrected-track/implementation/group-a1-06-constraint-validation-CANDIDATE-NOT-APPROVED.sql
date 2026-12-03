@@ -1,0 +1,18 @@
+-- CANDIDATE ONLY; activation requires successful audits and approved historical population.
+-- Validation statements are intentionally not executable through the migration runner.
+ALTER TABLE eazinvoice_customers VALIDATE CONSTRAINT a1_customers_company_fk;
+ALTER TABLE eazinvoice_vendors VALIDATE CONSTRAINT a1_vendors_company_fk;
+ALTER TABLE eazinvoice_invoices VALIDATE CONSTRAINT a1_invoices_company_fk;
+ALTER TABLE eazinvoice_invoice_items VALIDATE CONSTRAINT a1_invoice_items_company_fk;
+ALTER TABLE eazinvoice_payments VALIDATE CONSTRAINT a1_payments_company_fk;
+ALTER TABLE eazinvoice_payment_allocations VALIDATE CONSTRAINT a1_allocations_company_fk;
+ALTER TABLE eazinvoice_purchase_orders VALIDATE CONSTRAINT a1_purchase_orders_company_fk;
+ALTER TABLE eazinvoice_purchase_order_items VALIDATE CONSTRAINT a1_purchase_order_items_company_fk;
+ALTER TABLE eazinvoice_purchase_orders VALIDATE CONSTRAINT a1_purchase_order_vendor_company_fk;
+ALTER TABLE eazinvoice_invoices VALIDATE CONSTRAINT a1_invoice_customer_company_fk;
+ALTER TABLE eazinvoice_invoice_items VALIDATE CONSTRAINT a1_invoice_item_invoice_company_fk;
+ALTER TABLE eazinvoice_payments VALIDATE CONSTRAINT a1_payment_invoice_company_fk;
+ALTER TABLE eazinvoice_payment_allocations VALIDATE CONSTRAINT a1_allocation_payment_company_fk;
+ALTER TABLE eazinvoice_payment_allocations VALIDATE CONSTRAINT a1_allocation_invoice_company_fk;
+ALTER TABLE eazinvoice_payment_allocations VALIDATE CONSTRAINT a1_allocation_reversal_company_fk;
+ALTER TABLE eazinvoice_purchase_order_items VALIDATE CONSTRAINT a1_purchase_item_order_company_fk;

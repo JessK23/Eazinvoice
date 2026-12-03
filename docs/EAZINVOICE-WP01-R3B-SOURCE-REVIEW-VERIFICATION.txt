@@ -1,0 +1,12 @@
+WP01-R3B SOURCE-REVIEW VERIFICATION
+ZIP: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-R3B-SOURCE-REVIEW.zip
+Entries: 121
+Bytes: 166716
+SHA-256: D423082323FBC284C33FE8465130A7E6DFB7BE5BF9AF177DB5279F4D8912E5F4
+ZIP integrity: PASS
+Duplicate paths: 0
+Unsafe paths: 0
+Missing required artifacts: 0
+Repository-relative paths: PASS
+Offline PostgreSQL operations: none
+Status: EAZINVOICE_BATCH_A3_CONTROLLED_CLOSURE_WP01_R3B_OFFLINE_READY

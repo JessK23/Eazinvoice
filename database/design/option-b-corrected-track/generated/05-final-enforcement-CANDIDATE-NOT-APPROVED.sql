@@ -1,0 +1,15 @@
+ALTER TABLE eazinvoice_accounting_periods ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_company_kyc_decisions ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_company_kyc_profiles ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_company_kyc_submissions ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_customers ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_invoices ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_journal_entries ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_journal_lines ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_ledger_accounts ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_ledger_entries ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_ledger_transactions ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_payment_allocations ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_payments ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_purchase_orders ALTER COLUMN company_id SET NOT NULL;
+ALTER TABLE eazinvoice_vendors ALTER COLUMN company_id SET NOT NULL;

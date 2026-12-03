@@ -1,0 +1,24 @@
+Archive: docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R4-B-C2-R1-RECOVERED-SOURCE-REVIEW.zip
+Entries: 251
+Size: 7799808 bytes
+SHA-256: CB6B0C16E64FC9577196499DB538DB9EB11EF55BD21E3C2B01914D656F956BF4
+ZIP integrity: OpenRead succeeded
+Duplicate paths: 0
+Implementation directory files included: 67
+
+Required artifact verification:
+- Descriptor and closure-register references resolved against their documented repository bases: 25 unique references, 0 missing.
+- All eight A3 units present.
+- All five supplemental gates present.
+- Canonical company schema candidate present.
+- Frozen A2 financial structural source present; repository SHA-256 remains CFEDDDB50B535A6CA18FF6DEB4309E1F05F1A93E5746C2DF99C4E05E73151D5F.
+- Required test, fixture, validator, descriptor, policy and application-source dependencies included.
+- Repository-to-archive SHA-256 mismatches: 0.
+
+Path-resolution note:
+The descriptor stores implementation artifacts relative to `database/design/`; therefore, for example, `option-b-corrected-track/implementation/group-a3-01-resource-ownership-preparation-CANDIDATE-NOT-APPROVED.sql` resolves to `database/design/option-b-corrected-track/implementation/...`. The archive preserves that actual repository-relative path.
+
+Evidence inconsistency:
+The saved canonical-company gate now contains executable checks for exact ordered primary-key attribute `id`, `text` type, and exact `(id,business_id)` parent-pair attributes. The closure-register C1-R01 entry still says those checks are absent. The register is stale; it was intentionally not modified during this packaging-only task. The R1 report's implementation statement is supported by the current saved SQL, subject to the report's remaining catalog limitations.
+
+No implementation, SQL, database, role, grant, service or production state was changed. Classification remains EAZINVOICE_OPTION_B_CIR_CHECKPOINT_1_BATCH_A3_R4_B_C2_R1_PARTIAL.

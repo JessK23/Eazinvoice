@@ -4,12 +4,29 @@ import os from "node:os";
 import { spawnSync } from "node:child_process";
 import { loadLocalEnv } from "./postgres-env.mjs";
 import { safeDatabaseMetadata } from "./postgres-check-helpers.mjs";
+import { buildApprovedChildEnvironment, buildMigrationControlScript, parseAndValidateDatabaseTarget, requireProtectedTrustAnchor, validateTrack } from "./migration-safety.mjs";
 
 const ROOT = process.cwd();
 const MIGRATIONS_DIR = path.join(ROOT, "database", "migrations");
 const MIGRATION_MANIFEST = path.join(ROOT, "database", "migration-manifest-026-034.json");
 const REQUIRED_SCHEMA_MIGRATION_DEFAULT = "025_accounting_authority_alignment";
 const MIGRATION_LOCK_KEY = "852004021";
+
+let selectedTrack;
+if (process.argv.includes("--migrate")) {
+  const trackArg = process.argv.find((arg) => arg.startsWith("--migration-track="));
+  if (!trackArg) throw new Error("--migrate requires an explicitly selected approved migration track.");
+  const approvalFile = process.env.EAZINVOICE_MIGRATION_APPROVAL_FILE;
+  if (!approvalFile) throw new Error("--migrate requires an externally supplied migration approval file.");
+  requireProtectedTrustAnchor();
+  if (!fs.existsSync(approvalFile)) throw new Error("Migration approval file is missing.");
+  selectedTrack = validateTrack(ROOT, trackArg.slice("--migration-track=".length), {
+    forExecution: true,
+    approval: JSON.parse(fs.readFileSync(approvalFile, "utf8")),
+    publicKeyPem: undefined,
+    targetDatabase: process.env.EAZINVOICE_MIGRATION_TARGET_DATABASE,
+  });
+}
 
 function candidatePsqlPaths() {
   return [
@@ -37,12 +54,13 @@ function findPsql() {
   throw new Error("Could not find psql. Set PSQL_PATH to your psql.exe path.");
 }
 
-function runPsql(psql, args, label) {
+function runPsql(psql, args, label, input, childEnv = buildApprovedChildEnvironment()) {
   const result = spawnSync(psql.command, args, {
     encoding: "utf8",
     shell: false,
     windowsHide: true,
-    env: process.env,
+    env: childEnv,
+    input,
   });
   if (result.status !== 0) {
     throw new Error(`${label} failed: ${String(result.stderr || result.stdout || "").trim()}`);
@@ -50,9 +68,9 @@ function runPsql(psql, args, label) {
   return String(result.stdout || "").trim();
 }
 
-function listMigrationFiles() {
-  if (!fs.existsSync(MIGRATION_MANIFEST)) throw new Error(`Migration manifest is missing: ${MIGRATION_MANIFEST}`);
-  const manifest = JSON.parse(fs.readFileSync(MIGRATION_MANIFEST, "utf8"));
+function listMigrationFiles(manifestPath = MIGRATION_MANIFEST) {
+  if (!fs.existsSync(manifestPath)) throw new Error(`Migration manifest is missing: ${manifestPath}`);
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   const names = Array.isArray(manifest.migrations) ? manifest.migrations : [];
   if (!names.length) throw new Error("Migration manifest contains no migrations.");
   const excluded = new Set(Array.isArray(manifest.excluded) ? manifest.excluded : []);
@@ -171,13 +189,13 @@ function toPsqlPath(filePath) {
   return String(filePath || "").replace(/\\/g, "/");
 }
 
-function readMigrationManifest() {
-  if (!fs.existsSync(MIGRATION_MANIFEST)) throw new Error(`Migration manifest is missing: ${MIGRATION_MANIFEST}`);
-  return JSON.parse(fs.readFileSync(MIGRATION_MANIFEST, "utf8"));
+function readMigrationManifest(manifestPath = MIGRATION_MANIFEST) {
+  if (!fs.existsSync(manifestPath)) throw new Error(`Migration manifest is missing: ${manifestPath}`);
+  return JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 }
 
-function writeMigrationPlanFile(migrationFiles) {
-  const manifest = readMigrationManifest();
+function writeMigrationPlanFile(migrationFiles, manifestPath = MIGRATION_MANIFEST) {
+  const manifest = readMigrationManifest(manifestPath);
   const ledgerNames = manifest.ledgerNames && typeof manifest.ledgerNames === "object" ? manifest.ledgerNames : {};
   const lines = [
     "\\set ON_ERROR_STOP on",
@@ -244,22 +262,26 @@ const checkOutput = runPsql(psql, [
 console.log(checkOutput);
 
 if (process.argv.includes("--migrate")) {
-  const migrationFiles = listMigrationFiles();
+  parseAndValidateDatabaseTarget(databaseUrl, {
+    host: process.env.EAZINVOICE_MIGRATION_EXPECTED_HOST,
+    port: process.env.EAZINVOICE_MIGRATION_EXPECTED_PORT,
+    database: process.env.EAZINVOICE_MIGRATION_EXPECTED_DATABASE,
+    role: process.env.EAZINVOICE_MIGRATION_EXPECTED_ROLE,
+  });
+  const migrationFiles = listMigrationFiles(selectedTrack.manifest.absolute);
   if (!migrationFiles.length) {
     console.log("No migrations found.");
     process.exit(0);
   }
-  const plan = writeMigrationPlanFile(migrationFiles);
   try {
+    const verifiedSql = buildMigrationControlScript(selectedTrack);
     const output = runPsql(psql, [
       databaseUrl,
-      "-f",
-      plan.planPath,
-    ], "Postgres migration run");
+      "-v", "ON_ERROR_STOP=1",
+      "-f", "-",
+    ], "Postgres migration run", verifiedSql, buildApprovedChildEnvironment());
     if (output) console.log(output);
-  } finally {
-    plan.cleanup();
-  }
+  } finally { }
 }
 
 if (process.argv.includes("--verify-schema")) {

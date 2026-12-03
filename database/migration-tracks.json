@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "tracks": {
+    "option-b-025-transition": {
+      "status": "design-only",
+      "manifest": "database/migration-manifest-026-034.json",
+      "manifestSha256": "57B349848567E4D7B3831578BF50E809BE740678CA89E4114F15CD84F0C54A75",
+      "blockedMigrations": [
+        "027_company_bootstrap_authority.sql",
+        "032_tenant_authorization_isolated_candidate.sql",
+        "039_payment_allocation_company_integrity.sql",
+        "042_kyc_authoritative_verification.sql"
+      ],
+      "approvedForExecution": false,
+      "approvalToken": "EXPLICIT_APPROVAL_REQUIRED"
+    }
+  }
+}

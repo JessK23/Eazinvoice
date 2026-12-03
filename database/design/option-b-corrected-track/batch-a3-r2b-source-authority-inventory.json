@@ -1,0 +1,17 @@
+{
+  "status": "partial",
+  "sourceEvidence": [
+    {"sourceType":"invoice","writer":"apps/api/src/accounting-service.js","relation":"eazinvoice_invoices","identity":"id","ownership":"business_id; company_id compatibility requires catalog verification","status":"source-supported"},
+    {"sourceType":"payment","writer":"apps/api/src/accounting-service.js","relation":"eazinvoice_payments","identity":"id","ownership":"business_id; company_id compatibility requires catalog verification","status":"source-supported"},
+    {"sourceType":"payment_allocation","writer":"apps/api/src/accounting-service.js","relation":"eazinvoice_payment_allocations","identity":"id","ownership":"payment/invoice company lineage requires catalog verification","status":"source-supported"},
+    {"sourceType":"vendor_bill","writer":"apps/api/src/accounting-service.js","relation":"eazinvoice_vendor_bills","identity":"id","ownership":"business_id; company_id compatibility requires catalog verification","status":"source-supported"},
+    {"sourceType":"provider_settlement","writer":"apps/api/src/accounting-service.js","relation":null,"identity":null,"ownership":null,"status":"unresolved-source-relation"},
+    {"sourceType":"expense","writer":"apps/api/src/accounting-service.js","relation":null,"identity":null,"ownership":null,"status":"unresolved-source-relation"},
+    {"sourceType":"customer_refund","writer":"apps/api/src/accounting-service.js","relation":"eazinvoice_customer_refunds","identity":"id","ownership":"business_id; company_id compatibility requires catalog verification","status":"source-supported"},
+    {"sourceType":"vendor_refund","writer":"apps/api/src/accounting-service.js","relation":"eazinvoice_vendor_refunds","identity":"id","ownership":"business_id; company_id compatibility requires catalog verification","status":"source-supported"},
+    {"sourceType":"sales_credit_note","writer":"apps/api/src/accounting-service.js","relation":"eazinvoice_credit_notes","identity":"id","ownership":"business_id; company_id compatibility requires catalog verification","status":"source-supported"},
+    {"sourceType":"vendor_credit","writer":"apps/api/src/accounting-service.js","relation":"eazinvoice_vendor_credits","identity":"id","ownership":"business_id; company_id compatibility requires catalog verification","status":"source-supported"}
+  ],
+  "unknownSourcePolicy": "reject",
+  "liveVerificationRequired": true
+}

@@ -1,0 +1,31 @@
+{
+  "repository": "C:/Users/Jess/Documents/eazinvoice",
+  "branch": "eazinvoice/database-integration",
+  "head": "276183ef1335572d0b1ed87157dbbf3b1e69509f",
+  "generated_read_only": true,
+  "files": [
+    {"path":"database/migration-manifest-026-034.json","classification":"migration-manifest","git":"modified","inclusion":"include","reason":"authoritative provisional migration order"},
+    {"path":"apps/api/src/postgres.js","classification":"security/database-runtime","git":"modified","inclusion":"review-then-include","reason":"runtime role, transaction and RLS context"},
+    {"path":"apps/api/src/postgres-state.js","classification":"global-state/database-runtime","git":"modified","inclusion":"review-then-include","reason":"state persistence and bypass-sensitive paths"},
+    {"path":"apps/api/src/postgres-accounting.js","classification":"accounting-persistence","git":"modified","inclusion":"review-then-include","reason":"authoritative accounting operations"},
+    {"path":"apps/api/src/postgres-persistence-adapter.js","classification":"accounting-persistence","git":"modified","inclusion":"review-then-include","reason":"PostgreSQL adapter"},
+    {"path":"apps/api/src/company-data-plane.js","classification":"tenant-isolation","git":"untracked","inclusion":"review-then-include","reason":"company authorization boundary"},
+    {"path":"apps/api/src/ledger-authority.js","classification":"accounting-integrity","git":"untracked","inclusion":"review-then-include","reason":"ledger authority"},
+    {"path":"apps/api/src/accounting-event-reconciliation.js","classification":"accounting-integrity","git":"untracked","inclusion":"review-then-include","reason":"event/ledger reconciliation"},
+    {"path":"apps/api/src/legacy-financial-store-guard.js","classification":"legacy-store-control","git":"untracked","inclusion":"review-then-include","reason":"financial-store exclusion"},
+    {"path":"scripts/postgres-check.mjs","classification":"migration-runner","git":"untracked","inclusion":"review-then-include","reason":"manifest-driven migration execution"},
+    {"path":"scripts/stage-1e-accounting-runner.mjs","classification":"acceptance-runner","git":"untracked","inclusion":"review-then-include","reason":"Stage 1E acceptance lifecycle"},
+    {"path":".codex/expense-release-candidate","classification":"historical-candidate","git":"untracked","inclusion":"exclude","reason":"competing unapproved source and migration variants"},
+    {"path":".e2e-local-secret.tmp","classification":"sensitive-temporary","git":"untracked","inclusion":"exclude","reason":"local secret-bearing artifact; contents not read or hashed"},
+    {"path":".gradle-home","classification":"generated","git":"untracked","inclusion":"exclude","reason":"build cache"},
+    {"path":".gradle-user","classification":"generated","git":"untracked","inclusion":"exclude","reason":"build cache"},
+    {"path":"android/.gradle-user","classification":"generated","git":"untracked","inclusion":"exclude","reason":"build cache"},
+    {"path":"artifacts","classification":"runtime-output","git":"untracked","inclusion":"exclude","reason":"acceptance/runtime output"},
+    {"path":"f471/eazinvoice","classification":"historical-worktree","git":"untracked","inclusion":"exclude","reason":"nested historical repository"},
+    {"path":"f90f/eazinvoice","classification":"historical-worktree","git":"untracked","inclusion":"exclude","reason":"nested historical repository"},
+    {"path":"phase1-identity-review/eazinvoice","classification":"historical-worktree","git":"untracked","inclusion":"exclude","reason":"nested historical repository"},
+    {"path":"plugins","classification":"archive-artifacts","git":"untracked","inclusion":"exclude","reason":"plugin archives"}
+  ],
+  "migration_hashes": "See MIGRATION_BASELINE_INVENTORY.md; secret-bearing files were not hashed.",
+  "notes": ["This manifest is an inventory proposal, not a backup.","The source and migration baseline remains provisional."]
+}

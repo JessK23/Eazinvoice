@@ -1,0 +1,3358 @@
+{
+  "version": 1,
+  "source": "historical migrations and corrected candidates",
+  "execution": "discovery-only",
+  "tables": [
+    {
+      "table": "eazinvoice_accounting_authority_mappings",
+      "createdBy": [
+        {
+          "path": "database/migrations/025_accounting_authority_alignment.sql",
+          "line": 23
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/025_accounting_authority_alignment.sql",
+          "line": 47
+        },
+        {
+          "path": "database/migrations/025_accounting_authority_alignment.sql",
+          "line": 48
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "canonical_role:text",
+        "created_at:timestamptz",
+        "id:text",
+        "legacy_account_id:text",
+        "mapping_status:text",
+        "migration_id:text",
+        "reason_code:text"
+      ],
+      "references": [
+        "eazinvoice_accounting_authority_migrations"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_accounting_authority_migrations",
+      "createdBy": [
+        {
+          "path": "database/migrations/025_accounting_authority_alignment.sql",
+          "line": 7
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/025_accounting_authority_alignment.sql",
+          "line": 40
+        },
+        {
+          "path": "database/migrations/025_accounting_authority_alignment.sql",
+          "line": 41
+        }
+      ],
+      "columns": [
+        "attempt_count:integer",
+        "business_id:text",
+        "classification:jsonb",
+        "completed_at:timestamptz",
+        "created_at:timestamptz",
+        "fingerprint:text",
+        "id:text",
+        "migration_version:text",
+        "reason_codes:jsonb",
+        "started_at:timestamptz",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_accounting_period_history",
+      "createdBy": [
+        {
+          "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+          "line": 32
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 29
+        }
+      ],
+      "columns": [
+        "accounting_period_id:text",
+        "action:text",
+        "actor_user_id:text",
+        "business_id:text",
+        "created_at:timestamptz",
+        "id:text",
+        "next_status:text",
+        "previous_status:text",
+        "readiness_status:text",
+        "reason:text",
+        "record:jsonb"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_accounting_periods",
+      "createdBy": [
+        {
+          "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+          "line": 9
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 28
+        },
+        {
+          "path": "database/migrations/047_versioned_capability_accounting_period_rls_candidate.sql",
+          "line": 18
+        },
+        {
+          "path": "database/migrations/047_versioned_capability_accounting_period_rls_candidate.sql",
+          "line": 19
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+          "line": 6
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-accounting-period-integrity-CANDIDATE-NOT-APPROVED.sql",
+          "line": 5
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-accounting-period-integrity-CANDIDATE-NOT-APPROVED.sql",
+          "line": 6
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "close_history:jsonb",
+        "close_reason:text",
+        "closed_at:timestamptz",
+        "closed_by_user_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "end_date:date",
+        "financial_year:text",
+        "id:text",
+        "notes:text",
+        "owner_user_id:text",
+        "period_key:text",
+        "period_type:text",
+        "record:jsonb",
+        "reopen_reason:text",
+        "reopened_at:timestamptz",
+        "reopened_by_user_id:text",
+        "start_date:date",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_api_keys",
+      "createdBy": [
+        {
+          "path": "database/migrations/005_business_workspace_tables.sql",
+          "line": 70
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/010_api_key_hash_hardening.sql",
+          "line": 3
+        },
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 77
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "id:text",
+        "label:text",
+        "last_used_at:timestamptz",
+        "owner_user_id:text",
+        "record:jsonb",
+        "revoked_at:timestamptz",
+        "scopes:jsonb",
+        "status:text",
+        "token_hash:text",
+        "token_hash_algorithm:text",
+        "token_prefix:text",
+        "token_preview:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_approval_requests",
+      "createdBy": [
+        {
+          "path": "database/migrations/005_business_workspace_tables.sql",
+          "line": 49
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 76
+        }
+      ],
+      "columns": [
+        "approver_user_id:text",
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "document_id:text",
+        "document_number:text",
+        "document_type:text",
+        "id:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "requested_by_user_id:text",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_audit_events",
+      "createdBy": [
+        {
+          "path": "database/migrations/001_postgres_foundation.sql",
+          "line": 40
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/022_production_data_integrity_rls.sql",
+          "line": 28
+        }
+      ],
+      "columns": [
+        "actor_user_id:text",
+        "business_id:text",
+        "created_at:timestamptz",
+        "entity_id:text",
+        "entity_type:text",
+        "event_type:text",
+        "metadata:jsonb"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_authoritative_sessions",
+      "createdBy": [
+        {
+          "path": "database/migrations/034_authoritative_sessions.sql",
+          "line": 4
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/034_authoritative_sessions.sql",
+          "line": 30
+        },
+        {
+          "path": "database/migrations/034_authoritative_sessions.sql",
+          "line": 31
+        },
+        {
+          "path": "database/migrations/034_authoritative_sessions.sql",
+          "line": 34
+        }
+      ],
+      "columns": [
+        "created_at:timestamptz",
+        "expires_at:timestamptz",
+        "metadata:jsonb",
+        "revoked_at:timestamptz",
+        "user_id:text"
+      ],
+      "references": [
+        "eazinvoice_users"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_bank_accounts",
+      "createdBy": [
+        {
+          "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+          "line": 1
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 20
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-bank-reconciliation-integrity-CANDIDATE-NOT-APPROVED.sql",
+          "line": 5
+        }
+      ],
+      "columns": [
+        "account_type:text",
+        "business_id:text",
+        "created_at:timestamptz",
+        "currency:text",
+        "display_name:text",
+        "id:text",
+        "institution_name:text",
+        "ledger_account_code:text",
+        "ledger_account_id:text",
+        "masked_account_reference:text",
+        "opening_balance:numeric",
+        "owner_user_id:text",
+        "record:jsonb",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_bank_reconciliation_matches",
+      "createdBy": [
+        {
+          "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+          "line": 78
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 23
+        }
+      ],
+      "columns": [
+        "bank_account_id:text",
+        "business_id:text",
+        "confidence:text",
+        "created_at:timestamptz",
+        "id:text",
+        "journal_id:text",
+        "journal_line_id:text",
+        "match_method:text",
+        "matched_amount:numeric",
+        "matched_at:timestamptz",
+        "matched_by_user_id:text",
+        "owner_user_id:text",
+        "reason:text",
+        "record:jsonb",
+        "source_id:text",
+        "source_type:text",
+        "statement_line_id:text",
+        "status:text",
+        "unmatched_at:timestamptz",
+        "unmatched_by_user_id:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_bank_statement_import_batches",
+      "createdBy": [
+        {
+          "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+          "line": 24
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 21
+        }
+      ],
+      "columns": [
+        "bank_account_id:text",
+        "business_id:text",
+        "created_at:timestamptz",
+        "duplicate_count:integer",
+        "error_count:integer",
+        "file_name:text",
+        "id:text",
+        "imported_at:timestamptz",
+        "imported_by_user_id:text",
+        "line_count:integer",
+        "owner_user_id:text",
+        "record:jsonb",
+        "reference:text",
+        "source_type:text",
+        "status:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_bank_statement_lines",
+      "createdBy": [
+        {
+          "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+          "line": 44
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 22
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 82
+        }
+      ],
+      "columns": [
+        "amount:numeric",
+        "bank_account_id:text",
+        "business_id:text",
+        "created_at:timestamptz",
+        "credit:numeric",
+        "currency:text",
+        "debit:numeric",
+        "description:text",
+        "direction:text",
+        "external_reference:text",
+        "fingerprint:text",
+        "id:text",
+        "import_batch_id:text",
+        "matched_amount:numeric",
+        "reconciliation_status:text",
+        "record:jsonb",
+        "source:text",
+        "status:text",
+        "transaction_date:date",
+        "unmatched_amount:numeric",
+        "updated_at:timestamptz",
+        "value_date:date"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_business_audit_events",
+      "createdBy": [
+        {
+          "path": "database/migrations/006_business_audit_events.sql",
+          "line": 1
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 80
+        },
+        {
+          "path": "database/migrations/027_company_bootstrap_authority.sql",
+          "line": 51
+        },
+        {
+          "path": "database/migrations/027_company_bootstrap_authority.sql",
+          "line": 52
+        }
+      ],
+      "columns": [
+        "action:text",
+        "actor_email:text",
+        "actor_name:text",
+        "actor_role:text",
+        "actor_user_id:text",
+        "business_id:text",
+        "category:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "id:text",
+        "message:text",
+        "metadata:jsonb",
+        "outcome:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "target_id:text",
+        "target_label:text",
+        "target_type:text",
+        "updated_at:timestamptz",
+        "workspace_role:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_business_memberships",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/canonical-membership-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 2
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "activated_at:timestamptz",
+        "business_id:text",
+        "business_role:text",
+        "created_at:timestamptz",
+        "invited_by_user_id:text",
+        "membership_status:text",
+        "revoked_at:timestamptz",
+        "suspended_at:timestamptz",
+        "user_id:text"
+      ],
+      "references": [
+        "eazinvoice_businesses",
+        "eazinvoice_users"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_business_number_counters",
+      "createdBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 36
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 86
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 87
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "counter_type:text",
+        "current_value:bigint",
+        "id:text",
+        "metadata:jsonb",
+        "prefix:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_business_profiles",
+      "createdBy": [
+        {
+          "path": "database/migrations/003_core_business_tables.sql",
+          "line": 25
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 67
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "business_type:text",
+        "company_code:text",
+        "created_at:timestamptz",
+        "entity_type:text",
+        "gst_number:text",
+        "gst_registered:boolean",
+        "id:text",
+        "kyc_status:text",
+        "legal_name:text",
+        "name:text",
+        "owner_user_id:text",
+        "pan_number:text",
+        "record:jsonb",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_business_settings",
+      "createdBy": [
+        {
+          "path": "database/migrations/005_business_workspace_tables.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 78
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "company_id:text",
+        "compliance_status:text",
+        "created_at:timestamptz",
+        "id:text",
+        "owner_user_id:text",
+        "payment_gateway_configured:boolean",
+        "payment_link_enabled:boolean",
+        "record:jsonb",
+        "smtp_configured:boolean",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_businesses",
+      "createdBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/022_production_data_integrity_rls.sql",
+          "line": 99
+        },
+        {
+          "path": "database/migrations/022_production_data_integrity_rls.sql",
+          "line": 100
+        }
+      ],
+      "columns": [
+        "created_at:timestamptz",
+        "id:text",
+        "legacy_owner_user_id:text",
+        "legal_name:text",
+        "name:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_candidate_allocation_reversals",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-financial-mutators-CANDIDATE-NOT-APPROVED.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "allocation_id:text",
+        "amount:numeric",
+        "company_id:text",
+        "created_at:timestamptz",
+        "currency:text",
+        "id:text",
+        "idempotency_key:text",
+        "invoice_id:text",
+        "payment_id:text",
+        "reason:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_candidate_company_ownership_requirements",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/canonical-ownership-compatibility-CANDIDATE-NOT-APPROVED.sql",
+          "line": 7
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "activation_state:text",
+        "created_at:timestamptz",
+        "disposition:text",
+        "ownership_class:text",
+        "required_business_column:text",
+        "required_company_column:text",
+        "table_name:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_candidate_payment_reversals",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-financial-mutators-CANDIDATE-NOT-APPROVED.sql",
+          "line": 17
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "amount:numeric",
+        "company_id:text",
+        "created_at:timestamptz",
+        "currency:text",
+        "id:text",
+        "idempotency_key:text",
+        "payment_id:text",
+        "reason:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_candidate_refund_events",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-financial-mutators-CANDIDATE-NOT-APPROVED.sql",
+          "line": 9
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "allocation_id:text",
+        "amount:numeric",
+        "company_id:text",
+        "created_at:timestamptz",
+        "currency:text",
+        "id:text",
+        "idempotency_key:text",
+        "payment_id:text",
+        "provider_event_id:text",
+        "reservation_id:text",
+        "status:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_capability_revocations",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/trusted-capability-foundation-CANDIDATE-NOT-APPROVED.sql",
+          "line": 10
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "capability_id:text",
+        "reason:text",
+        "revoked_at:timestamptz"
+      ],
+      "references": [
+        "eazinvoice_trusted_capabilities"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_companies",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/canonical-company-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "business_id:text",
+        "created_at:timestamptz",
+        "created_by_user_id:text",
+        "display_name:text",
+        "id:text",
+        "is_main:boolean",
+        "legal_name:text",
+        "lifecycle_status:text",
+        "registration_category:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [
+        "eazinvoice_businesses",
+        "eazinvoice_users"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_company_entitlements",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-entitlement-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 2
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "additional_member_limit:integer",
+        "business_id:text",
+        "company_id:text",
+        "entitlement_status:text",
+        "plan:text",
+        "subscription_id:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [
+        "eazinvoice_companies"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_company_invitations",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-invitation-reservation-CANDIDATE-NOT-APPROVED.sql",
+          "line": 8
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "accepted_at:timestamptz",
+        "business_id:text",
+        "cancelled_at:timestamptz",
+        "company_id:text",
+        "company_role:text",
+        "created_at:timestamptz",
+        "expires_at:timestamptz",
+        "id:text",
+        "invitation_status:text",
+        "invited_by_user_id:text",
+        "invited_email:text",
+        "permissions:jsonb",
+        "revoked_at:timestamptz",
+        "seat_reservation_id:text",
+        "token_hash:text"
+      ],
+      "references": [
+        "eazinvoice_business_memberships",
+        "eazinvoice_companies",
+        "eazinvoice_company_seat_reservations"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_company_kyc_decisions",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 15
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "authority_ref:text",
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "decision:text",
+        "decision_reason:text",
+        "id:text",
+        "provider_event_id:text",
+        "submission_id:text"
+      ],
+      "references": [
+        "eazinvoice_company_kyc_submissions"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_company_kyc_profiles",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 2
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+          "line": 39
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+          "line": 40
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "effective_status:text",
+        "id:text",
+        "updated_at:timestamptz",
+        "version:integer"
+      ],
+      "references": [
+        "eazinvoice_companies"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_company_kyc_submissions",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 8
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+          "line": 18
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+          "line": 19
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "finalized_at:timestamptz",
+        "id:text",
+        "idempotency_key:text",
+        "profile_id:text",
+        "status:text",
+        "version:integer"
+      ],
+      "references": [
+        "eazinvoice_company_kyc_profiles"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_company_memberships",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/canonical-membership-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 8
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "activated_at:timestamptz",
+        "authorization_version:bigint",
+        "business_id:text",
+        "company_id:text",
+        "company_role:text",
+        "created_at:timestamptz",
+        "invited_by_user_id:text",
+        "membership_status:text",
+        "permissions:jsonb",
+        "revoked_at:timestamptz",
+        "suspended_at:timestamptz",
+        "user_id:text"
+      ],
+      "references": [
+        "eazinvoice_business_memberships",
+        "eazinvoice_companies",
+        "eazinvoice_users"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_company_provisionings",
+      "createdBy": [
+        {
+          "path": "database/migrations/026_company_provisioning.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/027_company_bootstrap_authority.sql",
+          "line": 18
+        },
+        {
+          "path": "database/migrations/027_company_bootstrap_authority.sql",
+          "line": 19
+        }
+      ],
+      "columns": [
+        "activated_at:timestamptz",
+        "business_id:text",
+        "created_at:timestamptz",
+        "failure_code:text",
+        "failure_detail:text",
+        "idempotency_key:text",
+        "owner_user_id:text",
+        "provisioning_id:text",
+        "registration_category:text",
+        "request_fingerprint:text",
+        "state:text",
+        "subscription_tier:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [
+        "eazinvoice_businesses"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_company_seat_reservations",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-invitation-reservation-CANDIDATE-NOT-APPROVED.sql",
+          "line": 2
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "business_id:text",
+        "company_id:text",
+        "id:text",
+        "invitation_id:text",
+        "released_at:timestamptz",
+        "reservation_status:text",
+        "reserved_at:timestamptz",
+        "user_id:text"
+      ],
+      "references": [
+        "eazinvoice_companies"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_compliance_obligations",
+      "createdBy": [
+        {
+          "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+          "line": 82
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 26
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "completion_date:date",
+        "compliance_type:text",
+        "created_at:timestamptz",
+        "due_date:date",
+        "external_filing_reference:text",
+        "externally_verified:boolean",
+        "filing_semantics:text",
+        "financial_year:text",
+        "id:text",
+        "notes:text",
+        "obligation_type:text",
+        "owner_user_id:text",
+        "period_from:date",
+        "period_key:text",
+        "period_to:date",
+        "period_type:text",
+        "record:jsonb",
+        "registration_id:text",
+        "rule_set_id:text",
+        "rule_version:text",
+        "source_metadata:jsonb",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_compliance_rule_sets",
+      "createdBy": [
+        {
+          "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+          "line": 23
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "authority:text",
+        "config:jsonb",
+        "created_at:timestamptz",
+        "effective_from:date",
+        "effective_to:date",
+        "id:text",
+        "jurisdiction:text",
+        "last_verified_date:date",
+        "notes:text",
+        "production_ready:boolean",
+        "reference:text",
+        "rule_key:text",
+        "source_type:text",
+        "status:text",
+        "tax_type:text",
+        "updated_at:timestamptz",
+        "version:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_compliance_rules",
+      "createdBy": [
+        {
+          "path": "database/migrations/006_compliance_engine_foundation.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "applicable_entity_types:jsonb",
+        "applicable_states:jsonb",
+        "compliance_name:text",
+        "created_at:timestamptz",
+        "department:text",
+        "due_date_rule:jsonb",
+        "frequency:text",
+        "id:text",
+        "penalty_information:text",
+        "record:jsonb",
+        "reminder_schedule:jsonb",
+        "required_documents:jsonb",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_compliance_tasks",
+      "createdBy": [
+        {
+          "path": "database/migrations/006_compliance_engine_foundation.sql",
+          "line": 23
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 79
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "company_id:text",
+        "compliance_name:text",
+        "compliance_rule_id:text",
+        "created_at:timestamptz",
+        "department:text",
+        "due_date:date",
+        "due_date_label:text",
+        "frequency:text",
+        "id:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "responsible_person:text",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_credit_notes",
+      "createdBy": [
+        {
+          "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+          "line": 1
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 14
+        }
+      ],
+      "columns": [
+        "amount_applied:numeric",
+        "business_id:text",
+        "cgst_amount:numeric",
+        "created_at:timestamptz",
+        "credit_note_date:date",
+        "credit_note_number:text",
+        "currency:text",
+        "customer_id:text",
+        "discount:numeric",
+        "full_reversal:boolean",
+        "gst_mode:text",
+        "id:text",
+        "idempotency_key:text",
+        "igst_amount:numeric",
+        "items:jsonb",
+        "metadata:jsonb",
+        "owner_user_id:text",
+        "reason:text",
+        "record:jsonb",
+        "reverses_financial_event_id:text",
+        "reverses_journal_id:text",
+        "round_off:numeric",
+        "sgst_amount:numeric",
+        "shipping:numeric",
+        "source_invoice_id:text",
+        "status:text",
+        "subtotal:numeric",
+        "tax_amount:numeric",
+        "taxable_amount:numeric",
+        "total:numeric",
+        "unapplied_credit:numeric",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_customer_refunds",
+      "createdBy": [
+        {
+          "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+          "line": 72
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 18
+        }
+      ],
+      "columns": [
+        "amount:numeric",
+        "business_id:text",
+        "created_at:timestamptz",
+        "created_by_user_id:text",
+        "currency:text",
+        "customer_id:text",
+        "financial_event_id:text",
+        "id:text",
+        "idempotency_key:text",
+        "journal_id:text",
+        "method:text",
+        "owner_user_id:text",
+        "provider_reference:text",
+        "reason:text",
+        "record:jsonb",
+        "reference:text",
+        "refund_date:date",
+        "source_credit_note_id:text",
+        "source_invoice_id:text",
+        "source_payment_id:text",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_customers",
+      "createdBy": [
+        {
+          "path": "database/migrations/003_core_business_tables.sql",
+          "line": 49
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 68
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+          "line": 5
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-ownership-composite-constraints-CANDIDATE-NOT-APPROVED.sql",
+          "line": 16
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "business_name:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "customer_code:text",
+        "customer_type:text",
+        "email:text",
+        "gst_number:text",
+        "id:text",
+        "name:text",
+        "owner_user_id:text",
+        "pan_number:text",
+        "phone:text",
+        "record:jsonb",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_documents",
+      "createdBy": [
+        {
+          "path": "database/migrations/024_document_registry_foundation.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "business_id:text",
+        "checksum_sha256:text",
+        "classification:text",
+        "created_at:timestamptz",
+        "created_by_user_id:text",
+        "id:text",
+        "idempotency_key:text",
+        "mime_type:text",
+        "original_filename:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "related_entity_id:text",
+        "related_entity_type:text",
+        "retention_class:text",
+        "security_class:text",
+        "size_bytes:bigint",
+        "status:text",
+        "storage_key:text",
+        "storage_provider:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_financial_divergence_checks",
+      "createdBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 47
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 93
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 94
+        }
+      ],
+      "columns": [
+        "actual:jsonb",
+        "business_id:text",
+        "checked_at:timestamptz",
+        "domain:text",
+        "expected:jsonb",
+        "record_id:text",
+        "severity:text",
+        "status:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_financial_events",
+      "createdBy": [
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+          "line": 91
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 9
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "created_at:timestamptz",
+        "event_timestamp:timestamptz",
+        "event_type:text",
+        "failed_at:timestamptz",
+        "failure_reason:text",
+        "id:text",
+        "idempotency_key:text",
+        "journal_id:text",
+        "metadata:jsonb",
+        "posted_at:timestamptz",
+        "posting_status:text",
+        "record:jsonb",
+        "reverses_financial_event_id:text",
+        "reverses_journal_id:text",
+        "source_id:text",
+        "source_status:text",
+        "source_type:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_financial_years",
+      "createdBy": [
+        {
+          "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 32
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "close_readiness_status:text",
+        "close_reason:text",
+        "closed_at:timestamptz",
+        "closed_by_user_id:text",
+        "closing_journal_id:text",
+        "created_at:timestamptz",
+        "end_date:date",
+        "financial_year:text",
+        "id:text",
+        "next_financial_year_id:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "reopen_reason:text",
+        "reopened_at:timestamptz",
+        "reopened_by_user_id:text",
+        "start_date:date",
+        "status:text",
+        "updated_at:timestamptz",
+        "year_end_event_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_global_security_audit_events",
+      "createdBy": [
+        {
+          "path": "database/migrations/035_global_security_audit.sql",
+          "line": 13
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/035_global_security_audit.sql",
+          "line": 27
+        }
+      ],
+      "columns": [
+        "actor_user_id:text",
+        "business_id:text",
+        "event_id:uuid",
+        "event_type:text",
+        "idempotency_key:text",
+        "metadata:jsonb",
+        "occurred_at:timestamptz",
+        "target_user_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_invoice_items",
+      "createdBy": [
+        {
+          "path": "database/migrations/003_core_business_tables.sql",
+          "line": 113
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "created_at:timestamptz",
+        "discount:numeric",
+        "gst_rate:numeric",
+        "hsn_sac:text",
+        "invoice_id:text",
+        "item_index:integer",
+        "item_name:text",
+        "line_id:text",
+        "line_total:numeric",
+        "quantity:numeric",
+        "rate:numeric",
+        "record:jsonb",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_invoices",
+      "createdBy": [
+        {
+          "path": "database/migrations/003_core_business_tables.sql",
+          "line": 76
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 70
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+          "line": 3
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+          "line": 6
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+          "line": 7
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-ownership-composite-constraints-CANDIDATE-NOT-APPROVED.sql",
+          "line": 18
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-ownership-composite-constraints-CANDIDATE-NOT-APPROVED.sql",
+          "line": 20
+        }
+      ],
+      "columns": [
+        "balance_amount:numeric",
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "currency:text",
+        "customer_id:text",
+        "discount:numeric",
+        "due_date:date",
+        "id:text",
+        "invoice_date:date",
+        "invoice_number:text",
+        "owner_user_id:text",
+        "paid_amount:numeric",
+        "payment_status:text",
+        "record:jsonb",
+        "status:text",
+        "subtotal:numeric",
+        "tax_amount:numeric",
+        "total:numeric",
+        "updated_at:timestamptz"
+      ],
+      "references": [
+        "eazinvoice_customers"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_journal_entries",
+      "createdBy": [
+        {
+          "path": "database/migrations/008_accounting_foundation.sql",
+          "line": 74
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 30
+        },
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 31
+        },
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 32
+        },
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 33
+        },
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 34
+        },
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 35
+        },
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 36
+        },
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 37
+        },
+        {
+          "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+          "line": 95
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 10
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 11
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 12
+        },
+        {
+          "path": "database/migrations/044_accounting_integrity_reversals_reconciliation.sql",
+          "line": 3
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+          "line": 5
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-journal-ledger-integrity-CANDIDATE-NOT-APPROVED.sql",
+          "line": 4
+        }
+      ],
+      "columns": [
+        "automatic:boolean",
+        "business_id:text",
+        "company_id:text",
+        "corrects_document_id:text",
+        "created_at:timestamptz",
+        "currency:text",
+        "financial_event_id:text",
+        "id:text",
+        "immutable:boolean",
+        "journal_date:date",
+        "journal_number:text",
+        "narration:text",
+        "owner_user_id:text",
+        "posting_rule:text",
+        "posting_rule_version:text",
+        "record:jsonb",
+        "reversal_journal_id:text",
+        "reverses_journal_id:text",
+        "source_id:text",
+        "source_type:text",
+        "status:text",
+        "total_credit:numeric",
+        "total_debit:numeric",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_journal_lines",
+      "createdBy": [
+        {
+          "path": "database/migrations/009_accounting_journals_and_books.sql",
+          "line": 1
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 38
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 75
+        }
+      ],
+      "columns": [
+        "account_id:text",
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "credit:numeric",
+        "currency:text",
+        "debit:numeric",
+        "description:text",
+        "id:text",
+        "journal_id:text",
+        "line_index:integer",
+        "owner_user_id:text",
+        "record:jsonb",
+        "updated_at:timestamptz"
+      ],
+      "references": [
+        "eazinvoice_journal_entries",
+        "eazinvoice_ledger_accounts"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_ledger_accounts",
+      "createdBy": [
+        {
+          "path": "database/migrations/008_accounting_foundation.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 27
+        },
+        {
+          "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+          "line": 5
+        },
+        {
+          "path": "database/migrations/025_accounting_authority_alignment.sql",
+          "line": 3
+        },
+        {
+          "path": "database/migrations/027_company_bootstrap_authority.sql",
+          "line": 40
+        },
+        {
+          "path": "database/migrations/027_company_bootstrap_authority.sql",
+          "line": 41
+        }
+      ],
+      "columns": [
+        "account_code:text",
+        "account_name:text",
+        "account_role:text",
+        "account_type:text",
+        "balance_sheet_category:text",
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "id:text",
+        "normal_balance:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "status:text",
+        "system_account:boolean",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_ledger_entries",
+      "createdBy": [
+        {
+          "path": "database/migrations/008_accounting_foundation.sql",
+          "line": 51
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 29
+        }
+      ],
+      "columns": [
+        "account_id:text",
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "credit:numeric",
+        "currency:text",
+        "debit:numeric",
+        "id:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "transaction_id:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_ledger_transactions",
+      "createdBy": [
+        {
+          "path": "database/migrations/008_accounting_foundation.sql",
+          "line": 27
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/013_financial_events_accounting_posting.sql",
+          "line": 28
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "id:text",
+        "narration:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "reference_number:text",
+        "source_id:text",
+        "source_type:text",
+        "status:text",
+        "transaction_date:date",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_legacy_snapshots",
+      "createdBy": [
+        {
+          "path": "database/migrations/001_postgres_foundation.sql",
+          "line": 9
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "imported_at:timestamptz",
+        "snapshot:jsonb",
+        "source:text",
+        "source_path:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_migrations",
+      "createdBy": [
+        {
+          "path": "database/migrations/001_postgres_foundation.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "applied_at:timestamptz",
+        "migration_name:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_opening_balance_details",
+      "createdBy": [
+        {
+          "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+          "line": 61
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 31
+        }
+      ],
+      "columns": [
+        "amount:numeric",
+        "business_id:text",
+        "created_at:timestamptz",
+        "customer_id:text",
+        "detail_type:text",
+        "due_date:date",
+        "id:text",
+        "opening_balance_set_id:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "reference:text",
+        "status:text",
+        "updated_at:timestamptz",
+        "vendor_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_opening_balance_sets",
+      "createdBy": [
+        {
+          "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+          "line": 45
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 30
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "created_at:timestamptz",
+        "created_by_user_id:text",
+        "cutover_date:date",
+        "id:text",
+        "idempotency_key:text",
+        "immutable:boolean",
+        "journal_id:text",
+        "notes:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_payment_allocations",
+      "createdBy": [
+        {
+          "path": "database/migrations/038_payment_allocations.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/038_payment_allocations.sql",
+          "line": 24
+        },
+        {
+          "path": "database/migrations/038_payment_allocations.sql",
+          "line": 25
+        },
+        {
+          "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+          "line": 15
+        },
+        {
+          "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+          "line": 17
+        },
+        {
+          "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+          "line": 23
+        },
+        {
+          "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+          "line": 25
+        },
+        {
+          "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+          "line": 4
+        },
+        {
+          "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+          "line": 6
+        },
+        {
+          "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+          "line": 12
+        },
+        {
+          "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+          "line": 14
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+          "line": 12
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+          "line": 13
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-payment-allocation-integrity-CANDIDATE-NOT-APPROVED.sql",
+          "line": 3
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+          "line": 4
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+          "line": 5
+        }
+      ],
+      "columns": [
+        "allocated_amount:numeric",
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "created_by_user_id:text",
+        "currency:text",
+        "id:text",
+        "idempotency_key:text",
+        "invoice_id:text",
+        "payment_id:text",
+        "reversed_by_allocation_id:text",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [
+        "eazinvoice_invoices",
+        "eazinvoice_payment_allocations",
+        "eazinvoice_payments"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_payment_refund_reservations",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-payment-allocation-integrity-CANDIDATE-NOT-APPROVED.sql",
+          "line": 7
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "allocation_id:text",
+        "amount:numeric",
+        "company_id:text",
+        "completed_at:timestamptz",
+        "created_at:timestamptz",
+        "currency:text",
+        "id:text",
+        "idempotency_key:text",
+        "payment_id:text",
+        "status:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_payment_reversals",
+      "createdBy": [
+        {
+          "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+          "line": 1
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 16
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-refund-reversal-integrity-CANDIDATE-NOT-APPROVED.sql",
+          "line": 5
+        }
+      ],
+      "columns": [
+        "amount:numeric",
+        "business_id:text",
+        "created_at:timestamptz",
+        "created_by_user_id:text",
+        "currency:text",
+        "financial_event_id:text",
+        "id:text",
+        "idempotency_key:text",
+        "invoice_id:text",
+        "journal_id:text",
+        "method:text",
+        "original_payment_id:text",
+        "owner_user_id:text",
+        "payment_direction:text",
+        "provider_reference:text",
+        "reason:text",
+        "record:jsonb",
+        "reference:text",
+        "reversal_date:date",
+        "reverses_financial_event_id:text",
+        "reverses_journal_id:text",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_payments",
+      "createdBy": [
+        {
+          "path": "database/migrations/003_core_business_tables.sql",
+          "line": 183
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 72
+        },
+        {
+          "path": "database/migrations/015_vendor_bills_purchase_accounting.sql",
+          "line": 44
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 5
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 6
+        },
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 7
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+          "line": 4
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/company-financial-idempotency-CANDIDATE-NOT-APPROVED.sql",
+          "line": 3
+        }
+      ],
+      "columns": [
+        "amount:numeric",
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "currency:text",
+        "id:text",
+        "idempotency_key:text",
+        "invoice_id:text",
+        "mode:text",
+        "owner_user_id:text",
+        "payment_date:date",
+        "record:jsonb",
+        "reference:text",
+        "status:text",
+        "updated_at:timestamptz",
+        "vendor_bill_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_production_integrity_checks",
+      "createdBy": [
+        {
+          "path": "database/migrations/022_production_data_integrity_rls.sql",
+          "line": 120
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "check_key:text",
+        "checked_at:timestamptz",
+        "details:jsonb",
+        "status:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_provider_events",
+      "createdBy": [
+        {
+          "path": "database/migrations/036_razorpay_provider_events.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/037_razorpay_provider_event_outcomes.sql",
+          "line": 2
+        },
+        {
+          "path": "database/migrations/037_razorpay_provider_event_outcomes.sql",
+          "line": 3
+        },
+        {
+          "path": "database/migrations/037_razorpay_provider_event_outcomes.sql",
+          "line": 4
+        }
+      ],
+      "columns": [
+        "applied_transition:text",
+        "attempt_count:integer",
+        "business_id:text",
+        "created_at:timestamptz",
+        "error_category:text",
+        "event_type:text",
+        "id:text",
+        "metadata:jsonb",
+        "processed_at:timestamptz",
+        "processing_status:text",
+        "provider:text",
+        "provider_event_id:text",
+        "provider_occurred_at:timestamptz",
+        "provider_order_id:text",
+        "provider_payment_id:text",
+        "reason_code:text",
+        "subscription_id:text",
+        "transition_outcome:text",
+        "verification_status:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_purchase_order_items",
+      "createdBy": [
+        {
+          "path": "database/migrations/003_core_business_tables.sql",
+          "line": 164
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "created_at:timestamptz",
+        "discount:numeric",
+        "gst_rate:numeric",
+        "hsn_sac:text",
+        "item_index:integer",
+        "item_name:text",
+        "line_id:text",
+        "line_total:numeric",
+        "purchase_order_id:text",
+        "quantity:numeric",
+        "rate:numeric",
+        "record:jsonb",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_purchase_orders",
+      "createdBy": [
+        {
+          "path": "database/migrations/003_core_business_tables.sql",
+          "line": 132
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/007_purchase_order_payables.sql",
+          "line": 1
+        },
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 71
+        }
+      ],
+      "columns": [
+        "balance_amount:numeric",
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "currency:text",
+        "discount:numeric",
+        "document_type:text",
+        "due_date:date",
+        "id:text",
+        "owner_user_id:text",
+        "paid_amount:numeric",
+        "payment_status:text",
+        "po_date:date",
+        "po_number:text",
+        "record:jsonb",
+        "status:text",
+        "subtotal:numeric",
+        "tax_amount:numeric",
+        "total:numeric",
+        "updated_at:timestamptz",
+        "vendor_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_records",
+      "createdBy": [
+        {
+          "path": "database/migrations/001_postgres_foundation.sql",
+          "line": 17
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/022_production_data_integrity_rls.sql",
+          "line": 21
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "id:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "record_type:text",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_reports",
+      "createdBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 47
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 74
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "id:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "report_type:text",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_state_documents",
+      "createdBy": [
+        {
+          "path": "database/migrations/002_postgres_state_document.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/022_production_data_integrity_rls.sql",
+          "line": 111
+        },
+        {
+          "path": "database/migrations/022_production_data_integrity_rls.sql",
+          "line": 112
+        },
+        {
+          "path": "database/migrations/043_global_state_service_role.sql",
+          "line": 15
+        },
+        {
+          "path": "database/migrations/043_global_state_service_role.sql",
+          "line": 16
+        }
+      ],
+      "columns": [
+        "created_at:timestamptz",
+        "source:text",
+        "source_path:text",
+        "state:jsonb",
+        "state_key:text",
+        "updated_at:timestamptz",
+        "version:integer"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_subscriptions",
+      "createdBy": [
+        {
+          "path": "database/migrations/003_core_business_tables.sql",
+          "line": 207
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 73
+        }
+      ],
+      "columns": [
+        "amount:numeric",
+        "annual_amount:numeric",
+        "billing_cycle:text",
+        "business_id:text",
+        "created_at:timestamptz",
+        "expires_at:timestamptz",
+        "gateway:text",
+        "gateway_order_id:text",
+        "gateway_payment_id:text",
+        "id:text",
+        "monthly_amount:numeric",
+        "plan:text",
+        "record:jsonb",
+        "starts_at:timestamptz",
+        "status:text",
+        "updated_at:timestamptz",
+        "user_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_tax_registrations",
+      "createdBy": [
+        {
+          "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+          "line": 5
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 24
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "created_at:timestamptz",
+        "externally_verified:boolean",
+        "gstin:text",
+        "gstin_structurally_valid:boolean",
+        "id:text",
+        "masked_gstin:text",
+        "owner_user_id:text",
+        "primary_registration:boolean",
+        "record:jsonb",
+        "registration_state:text",
+        "registration_type:text",
+        "state_code:text",
+        "status:text",
+        "tax_type:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_tds_transactions",
+      "createdBy": [
+        {
+          "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+          "line": 108
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 27
+        }
+      ],
+      "columns": [
+        "amount_subject_to_tds:numeric",
+        "applicability:text",
+        "business_id:text",
+        "created_at:timestamptz",
+        "deduction_date:date",
+        "filing_status:text",
+        "gross_amount:numeric",
+        "id:text",
+        "issues:jsonb",
+        "nature_of_payment:text",
+        "net_vendor_payable:numeric",
+        "owner_user_id:text",
+        "period:jsonb",
+        "record:jsonb",
+        "rule_reference:text",
+        "rule_set_id:text",
+        "rule_version:text",
+        "source_id:text",
+        "source_metadata:text",
+        "source_type:text",
+        "status:text",
+        "tds_amount:numeric",
+        "tds_rate:numeric",
+        "transaction_date:date",
+        "updated_at:timestamptz",
+        "vendor_bill_number:text",
+        "vendor_id:text",
+        "vendor_pan_masked:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_team_invitations",
+      "createdBy": [
+        {
+          "path": "database/migrations/033_team_member_invitations_isolated_candidate.sql",
+          "line": 4
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/033_team_member_invitations_isolated_candidate.sql",
+          "line": 25
+        },
+        {
+          "path": "database/migrations/033_team_member_invitations_isolated_candidate.sql",
+          "line": 26
+        }
+      ],
+      "columns": [
+        "accepted_at:timestamptz",
+        "accepted_user_id:text",
+        "business_id:text",
+        "created_at:timestamptz",
+        "expires_at:timestamptz",
+        "id:text",
+        "invited_by_user_id:text",
+        "recipient_email:text",
+        "role:text",
+        "status:text",
+        "token_hash:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [
+        "eazinvoice_businesses"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_team_members",
+      "createdBy": [
+        {
+          "path": "database/migrations/005_business_workspace_tables.sql",
+          "line": 22
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+          "line": 20
+        },
+        {
+          "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+          "line": 35
+        },
+        {
+          "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+          "line": 39
+        },
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 75
+        }
+      ],
+      "columns": [
+        "accepted_user_id:text",
+        "business_id:text",
+        "canonical_email:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "email:text",
+        "id:text",
+        "identity_conflict:text",
+        "invite_delivery_status:text",
+        "invite_expires_at:timestamptz",
+        "invited_by_user_id:text",
+        "name:text",
+        "owner_user_id:text",
+        "record:jsonb",
+        "role:text",
+        "status:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_tenant_capability_secrets",
+      "createdBy": [
+        {
+          "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+          "line": 17
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+          "line": 25
+        },
+        {
+          "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+          "line": 26
+        },
+        {
+          "path": "database/migrations/032_tenant_authorization_isolated_candidate.sql",
+          "line": 27
+        }
+      ],
+      "columns": [
+        "active:boolean",
+        "created_at:timestamptz",
+        "secret_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_transaction_authorization_context",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+          "line": 2
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "audience:text",
+        "authorization_version:bigint",
+        "backend_pid:integer",
+        "business_id:text",
+        "capability_id:text",
+        "company_id:text",
+        "context_id:text",
+        "established_at:timestamptz",
+        "operation:text",
+        "purpose:text",
+        "resource_scope:text",
+        "transaction_id:bigint",
+        "user_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_transaction_compliance_snapshots",
+      "createdBy": [
+        {
+          "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+          "line": 43
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 25
+        }
+      ],
+      "columns": [
+        "b2b_b2c:text",
+        "business_id:text",
+        "cgst:numeric",
+        "classification_status:text",
+        "counterparty_gstin_masked:text",
+        "counterparty_gstin_structurally_valid:boolean",
+        "created_at:timestamptz",
+        "direction:text",
+        "document_date:date",
+        "document_number:text",
+        "expected_gst_mode:text",
+        "gross_value:numeric",
+        "hsn_sac_status:text",
+        "id:text",
+        "igst:numeric",
+        "issues:jsonb",
+        "itc_status:text",
+        "owner_user_id:text",
+        "place_of_supply:text",
+        "recipient_state:text",
+        "record:jsonb",
+        "registration_id:text",
+        "reverse_charge_applicable:boolean",
+        "rule_key:text",
+        "rule_set_id:text",
+        "rule_version:text",
+        "sgst:numeric",
+        "source_id:text",
+        "source_semantics:text",
+        "source_type:text",
+        "supplied_gst_mode:text",
+        "supplier_state:text",
+        "supply_type:text",
+        "tax_amount:numeric",
+        "tax_type:text",
+        "taxable_value:numeric"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_trusted_capabilities",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/trusted-capability-foundation-CANDIDATE-NOT-APPROVED.sql",
+          "line": 2
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "audience:text",
+        "authorization_version:bigint",
+        "business_id:text",
+        "company_id:text",
+        "consumed_at:timestamptz",
+        "expires_at:timestamptz",
+        "id:text",
+        "issued_at:timestamptz",
+        "issuer_ref:text",
+        "nonce:text",
+        "operation:text",
+        "purpose:text",
+        "replay_policy:text",
+        "resource_scope:text",
+        "revoked_at:timestamptz",
+        "user_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_user_kyc_decisions",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/user-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 14
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "authority_ref:text",
+        "created_at:timestamptz",
+        "decision:text",
+        "decision_reason:text",
+        "id:text",
+        "provider_event_id:text",
+        "submission_id:text",
+        "user_id:text"
+      ],
+      "references": [
+        "eazinvoice_user_kyc_submissions"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_user_kyc_profiles",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/user-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 2
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+          "line": 43
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/transaction-authorization-context-CANDIDATE-NOT-APPROVED.sql",
+          "line": 44
+        }
+      ],
+      "columns": [
+        "created_at:timestamptz",
+        "effective_status:text",
+        "id:text",
+        "updated_at:timestamptz",
+        "user_id:text",
+        "version:integer"
+      ],
+      "references": [
+        "eazinvoice_users"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_user_kyc_submissions",
+      "createdBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/user-kyc-schema-CANDIDATE-NOT-APPROVED.sql",
+          "line": 8
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+          "line": 14
+        },
+        {
+          "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+          "line": 15
+        }
+      ],
+      "columns": [
+        "created_at:timestamptz",
+        "finalized_at:timestamptz",
+        "id:text",
+        "idempotency_key:text",
+        "profile_id:text",
+        "status:text",
+        "user_id:text",
+        "version:integer"
+      ],
+      "references": [
+        "eazinvoice_user_kyc_profiles",
+        "eazinvoice_users"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_users",
+      "createdBy": [
+        {
+          "path": "database/migrations/003_core_business_tables.sql",
+          "line": 3
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/011_identity_membership_tenant_hardening.sql",
+          "line": 3
+        }
+      ],
+      "columns": [
+        "account_status:text",
+        "canonical_email:text",
+        "created_at:timestamptz",
+        "email:text",
+        "email_verified:boolean",
+        "id:text",
+        "is_admin:boolean",
+        "mobile_verified:boolean",
+        "name:text",
+        "phone:text",
+        "record:jsonb",
+        "subscriber_type:text",
+        "updated_at:timestamptz"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_vendor_bills",
+      "createdBy": [
+        {
+          "path": "database/migrations/015_vendor_bills_purchase_accounting.sql",
+          "line": 1
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 13
+        }
+      ],
+      "columns": [
+        "balance_amount:numeric",
+        "bill_date:date",
+        "business_id:text",
+        "cgst_amount:numeric",
+        "created_at:timestamptz",
+        "currency:text",
+        "discount:numeric",
+        "due_date:date",
+        "expense_account_code:text",
+        "expense_category:text",
+        "gst_mode:text",
+        "id:text",
+        "igst_amount:numeric",
+        "internal_bill_number:text",
+        "items:jsonb",
+        "notes:text",
+        "owner_user_id:text",
+        "paid_amount:numeric",
+        "payment_status:text",
+        "record:jsonb",
+        "sgst_amount:numeric",
+        "source:text",
+        "status:text",
+        "subtotal:numeric",
+        "tax_amount:numeric",
+        "tax_rate:numeric",
+        "taxable_amount:numeric",
+        "total:numeric",
+        "updated_at:timestamptz",
+        "vendor_bill_number:text",
+        "vendor_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_vendor_credits",
+      "createdBy": [
+        {
+          "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+          "line": 46
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 15
+        }
+      ],
+      "columns": [
+        "amount_applied:numeric",
+        "business_id:text",
+        "cgst_amount:numeric",
+        "created_at:timestamptz",
+        "currency:text",
+        "discount:numeric",
+        "full_reversal:boolean",
+        "gst_mode:text",
+        "id:text",
+        "idempotency_key:text",
+        "igst_amount:numeric",
+        "items:jsonb",
+        "metadata:jsonb",
+        "owner_user_id:text",
+        "reason:text",
+        "record:jsonb",
+        "reverses_financial_event_id:text",
+        "reverses_journal_id:text",
+        "round_off:numeric",
+        "sgst_amount:numeric",
+        "shipping:numeric",
+        "source_vendor_bill_id:text",
+        "status:text",
+        "subtotal:numeric",
+        "tax_amount:numeric",
+        "taxable_amount:numeric",
+        "total:numeric",
+        "unapplied_credit:numeric",
+        "updated_at:timestamptz",
+        "vendor_credit_date:date",
+        "vendor_credit_number:text",
+        "vendor_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_vendor_payment_reversals",
+      "createdBy": [
+        {
+          "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+          "line": 36
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 17
+        }
+      ],
+      "columns": [
+        "amount:numeric",
+        "business_id:text",
+        "created_at:timestamptz",
+        "created_by_user_id:text",
+        "currency:text",
+        "financial_event_id:text",
+        "id:text",
+        "idempotency_key:text",
+        "journal_id:text",
+        "method:text",
+        "original_payment_id:text",
+        "owner_user_id:text",
+        "payment_direction:text",
+        "provider_reference:text",
+        "reason:text",
+        "record:jsonb",
+        "reference:text",
+        "reversal_date:date",
+        "reverses_financial_event_id:text",
+        "reverses_journal_id:text",
+        "status:text",
+        "updated_at:timestamptz",
+        "vendor_bill_id:text",
+        "vendor_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_vendor_refunds",
+      "createdBy": [
+        {
+          "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+          "line": 109
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 19
+        }
+      ],
+      "columns": [
+        "amount:numeric",
+        "business_id:text",
+        "created_at:timestamptz",
+        "created_by_user_id:text",
+        "currency:text",
+        "financial_event_id:text",
+        "id:text",
+        "idempotency_key:text",
+        "journal_id:text",
+        "method:text",
+        "owner_user_id:text",
+        "provider_reference:text",
+        "reason:text",
+        "received_date:date",
+        "record:jsonb",
+        "reference:text",
+        "source_vendor_bill_id:text",
+        "source_vendor_credit_id:text",
+        "source_vendor_payment_id:text",
+        "status:text",
+        "updated_at:timestamptz",
+        "vendor_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_vendors",
+      "createdBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 21
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/012_canonical_business_identity.sql",
+          "line": 69
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "business_name:text",
+        "company_id:text",
+        "created_at:timestamptz",
+        "email:text",
+        "gst_number:text",
+        "id:text",
+        "name:text",
+        "owner_user_id:text",
+        "pan_number:text",
+        "phone:text",
+        "record:jsonb",
+        "status:text",
+        "updated_at:timestamptz",
+        "vendor_code:text"
+      ],
+      "references": [],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_year_end_close_history",
+      "createdBy": [
+        {
+          "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+          "line": 70
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 34
+        }
+      ],
+      "columns": [
+        "action:text",
+        "actor_user_id:text",
+        "business_id:text",
+        "created_at:timestamptz",
+        "financial_year_id:text",
+        "id:text",
+        "journal_id:text",
+        "reason:text",
+        "record:jsonb",
+        "version:integer",
+        "year_end_close_id:text"
+      ],
+      "references": [
+        "eazinvoice_financial_years",
+        "eazinvoice_year_end_closes"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "eazinvoice_year_end_closes",
+      "createdBy": [
+        {
+          "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+          "line": 29
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/023_transactional_financial_persistence.sql",
+          "line": 33
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "calculation_snapshot:jsonb",
+        "close_date:date",
+        "close_method:text",
+        "close_reason:text",
+        "closed_by_user_id:text",
+        "closing_journal_id:text",
+        "created_at:timestamptz",
+        "end_date:date",
+        "financial_year:text",
+        "financial_year_id:text",
+        "id:text",
+        "idempotency_key:text",
+        "lineage_from_close_id:text",
+        "next_financial_year_id:text",
+        "owner_user_id:text",
+        "readiness_snapshot:jsonb",
+        "readiness_status:text",
+        "record:jsonb",
+        "reopen_reason:text",
+        "reopened_at:timestamptz",
+        "reopened_by_user_id:text",
+        "retained_earnings_account_id:text",
+        "reversal_journal_id:text",
+        "start_date:date",
+        "status:text",
+        "updated_at:timestamptz",
+        "version:integer"
+      ],
+      "references": [
+        "eazinvoice_financial_years"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "kyc_consents",
+      "createdBy": [
+        {
+          "path": "database/migrations/042_kyc_authoritative_verification.sql",
+          "line": 10
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "business_id:text",
+        "case_id:text",
+        "created_at:timestamptz",
+        "evidence_ref:text",
+        "expires_at:timestamptz",
+        "granted_at:timestamptz",
+        "id:text",
+        "provider:text",
+        "purpose:text",
+        "user_id:text",
+        "version:text",
+        "withdrawn_at:timestamptz"
+      ],
+      "references": [
+        "kyc_verification_cases"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "kyc_decisions",
+      "createdBy": [
+        {
+          "path": "database/migrations/042_kyc_authoritative_verification.sql",
+          "line": 26
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 5
+        },
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 28
+        },
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 31
+        },
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 61
+        },
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 62
+        }
+      ],
+      "columns": [
+        "actor_id:text",
+        "actor_type:text",
+        "business_id:text",
+        "case_id:text",
+        "consent_reference:text",
+        "created_at:timestamptz",
+        "decided_at:timestamptz",
+        "decision:text",
+        "decision_reason:text",
+        "evidence_reference:text",
+        "id:text",
+        "is_current:boolean",
+        "provider_identity:text",
+        "reason_code:text",
+        "reviewer_user_id:text",
+        "supersedes_id:text",
+        "trusted_source:text",
+        "user_id:text",
+        "verification_method:text"
+      ],
+      "references": [
+        "kyc_decisions",
+        "kyc_verification_cases"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "kyc_effective_decisions",
+      "createdBy": [
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 17
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 63
+        },
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 64
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "case_id:text",
+        "decision_id:text",
+        "updated_at:timestamptz",
+        "user_id:text"
+      ],
+      "references": [
+        "kyc_decisions",
+        "kyc_verification_cases"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "kyc_evidence",
+      "createdBy": [
+        {
+          "path": "database/migrations/042_kyc_authoritative_verification.sql",
+          "line": 20
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "business_id:text",
+        "case_id:text",
+        "created_at:timestamptz",
+        "evidence_hash:text",
+        "evidence_type:text",
+        "expires_at:timestamptz",
+        "id:text",
+        "invalidated_at:timestamptz",
+        "invalidation_reason:text",
+        "provider:text",
+        "retention_deadline:timestamptz",
+        "retention_hold:boolean",
+        "user_id:text"
+      ],
+      "references": [
+        "kyc_verification_cases"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "kyc_provider_attempts",
+      "createdBy": [
+        {
+          "path": "database/migrations/042_kyc_authoritative_verification.sql",
+          "line": 15
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "business_id:text",
+        "case_id:text",
+        "check_type:text",
+        "created_at:timestamptz",
+        "external_reference:text",
+        "id:text",
+        "outcome:text",
+        "provider:text",
+        "user_id:text"
+      ],
+      "references": [
+        "kyc_verification_cases"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "kyc_provider_events",
+      "createdBy": [
+        {
+          "path": "database/migrations/042_kyc_authoritative_verification.sql",
+          "line": 32
+        }
+      ],
+      "alteredBy": [],
+      "columns": [
+        "business_id:text",
+        "case_id:text",
+        "created_at:timestamptz",
+        "event_hash:text",
+        "external_event_id:text",
+        "id:text",
+        "outcome:text",
+        "provider:text",
+        "user_id:text"
+      ],
+      "references": [
+        "kyc_verification_cases"
+      ],
+      "unsupported": []
+    },
+    {
+      "table": "kyc_verification_cases",
+      "createdBy": [
+        {
+          "path": "database/migrations/042_kyc_authoritative_verification.sql",
+          "line": 2
+        }
+      ],
+      "alteredBy": [
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 59
+        },
+        {
+          "path": "database/migrations/052_trusted_kyc_decision_authority_candidate.sql",
+          "line": 60
+        }
+      ],
+      "columns": [
+        "business_id:text",
+        "created_at:timestamptz",
+        "current_decision_id:text",
+        "current_verification_reason:text",
+        "current_verification_state:text",
+        "current_verification_updated_at:timestamptz",
+        "id:text",
+        "state:text",
+        "subscriber_type:text",
+        "updated_at:timestamptz",
+        "user_id:text"
+      ],
+      "references": [],
+      "unsupported": []
+    }
+  ]
+}

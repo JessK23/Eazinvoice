@@ -1,0 +1,7 @@
+-- EAZINVOICE DESIGN ARTIFACT ONLY. NOT AN EXECUTABLE MIGRATION.
+-- Future specialized roles/functions remain purpose-bound: tenant runtime,
+-- capability broker, accounting authority, User/Company KYC authority,
+-- provider processors, audit service and startup-read. SECURITY DEFINER
+-- functions require fixed search_path, qualified identifiers, explicit owner,
+-- restricted EXECUTE and caller/capability validation. No role or grant is
+-- created or altered here.

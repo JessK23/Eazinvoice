@@ -1,0 +1,1813 @@
+{
+  "version": 1,
+  "execution": "disabled",
+  "group": "A",
+  "required": 40,
+  "reviewed": 40,
+  "resolved": 12,
+  "unresolved": 28,
+  "rows": [
+    {
+      "resource": "eazinvoice_customers",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 49
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 68
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-ownership-composite-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 16
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_vendors",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 21
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 69
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_invoices",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 76
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 70
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+            "line": 3
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 6
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 7
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-ownership-composite-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 18
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-ownership-composite-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 20
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_invoice_items",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 113
+          }
+        ],
+        "alteredBy": []
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_payments",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 183
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 72
+          },
+          {
+            "path": "database/migrations/015_vendor_bills_purchase_accounting.sql",
+            "line": 44
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 5
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 6
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 7
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+            "line": 4
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-idempotency-CANDIDATE-NOT-APPROVED.sql",
+            "line": 3
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_payment_allocations",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/038_payment_allocations.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/038_payment_allocations.sql",
+            "line": 24
+          },
+          {
+            "path": "database/migrations/038_payment_allocations.sql",
+            "line": 25
+          },
+          {
+            "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+            "line": 15
+          },
+          {
+            "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+            "line": 17
+          },
+          {
+            "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+            "line": 23
+          },
+          {
+            "path": "database/migrations/039_payment_allocation_company_integrity.sql",
+            "line": 25
+          },
+          {
+            "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+            "line": 4
+          },
+          {
+            "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+            "line": 6
+          },
+          {
+            "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+            "line": 12
+          },
+          {
+            "path": "database/migrations/040_payment_allocation_nonnull_ownership.sql",
+            "line": 14
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 12
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-constraints-CANDIDATE-NOT-APPROVED.sql",
+            "line": 13
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-payment-allocation-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 3
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+            "line": 4
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/complete-rls-policy-candidates-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_purchase_orders",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 132
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/007_purchase_order_payables.sql",
+            "line": 1
+          },
+          {
+            "path": "database/migrations/012_canonical_business_identity.sql",
+            "line": 71
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_purchase_order_items",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/003_core_business_tables.sql",
+            "line": 164
+          }
+        ],
+        "alteredBy": []
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_vendor_bills",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/015_vendor_bills_purchase_accounting.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 13
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_credit_notes",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 14
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_vendor_credits",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+            "line": 46
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 15
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_customer_refunds",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+            "line": 72
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 18
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_vendor_refunds",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+            "line": 109
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 19
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_payment_reversals",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 16
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-refund-reversal-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_vendor_payment_reversals",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/017_payment_reversals_refunds_settlement.sql",
+            "line": 36
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 17
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_payment_refund_reservations",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-payment-allocation-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 7
+          }
+        ],
+        "alteredBy": []
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "company_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_candidate_allocation_reversals",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-mutators-CANDIDATE-NOT-APPROVED.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": []
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "company_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_candidate_payment_reversals",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-mutators-CANDIDATE-NOT-APPROVED.sql",
+            "line": 17
+          }
+        ],
+        "alteredBy": []
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "company_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_candidate_refund_events",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-financial-mutators-CANDIDATE-NOT-APPROVED.sql",
+            "line": 9
+          }
+        ],
+        "alteredBy": []
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "company_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_ledger_accounts",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/008_accounting_foundation.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 27
+          },
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 5
+          },
+          {
+            "path": "database/migrations/025_accounting_authority_alignment.sql",
+            "line": 3
+          },
+          {
+            "path": "database/migrations/027_company_bootstrap_authority.sql",
+            "line": 40
+          },
+          {
+            "path": "database/migrations/027_company_bootstrap_authority.sql",
+            "line": 41
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_ledger_entries",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/008_accounting_foundation.sql",
+            "line": 51
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 29
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_ledger_transactions",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/008_accounting_foundation.sql",
+            "line": 27
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 28
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_journal_entries",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/008_accounting_foundation.sql",
+            "line": 74
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 30
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 31
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 32
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 33
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 34
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 35
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 36
+          },
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 37
+          },
+          {
+            "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+            "line": 95
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 10
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 11
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 12
+          },
+          {
+            "path": "database/migrations/044_accounting_integrity_reversals_reconciliation.sql",
+            "line": 3
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-journal-ledger-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 4
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_journal_lines",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/009_accounting_journals_and_books.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 38
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 75
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_financial_events",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/013_financial_events_accounting_posting.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/016_credit_notes_vendor_credits_reversals.sql",
+            "line": 91
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 9
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_financial_divergence_checks",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 47
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 93
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 94
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_accounting_periods",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 9
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 28
+          },
+          {
+            "path": "database/migrations/047_versioned_capability_accounting_period_rls_candidate.sql",
+            "line": 18
+          },
+          {
+            "path": "database/migrations/047_versioned_capability_accounting_period_rls_candidate.sql",
+            "line": 19
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-ownership-CANDIDATE-NOT-APPROVED.sql",
+            "line": 6
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-period-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-accounting-period-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 6
+          }
+        ]
+      },
+      "disposition": "direct",
+      "classification": "company-owned",
+      "ownershipColumnsRequired": [
+        "company_id"
+      ],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "company_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [
+        [
+          "company_id",
+          "id"
+        ]
+      ],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": true,
+        "mechanism": "candidate ownership immutability trigger"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structurally specified; activation deferred"
+    },
+    {
+      "resource": "eazinvoice_accounting_period_history",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 32
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 29
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_financial_years",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+            "line": 3
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 32
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_year_end_closes",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+            "line": 29
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 33
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_year_end_close_history",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/021_year_end_close_retained_earnings_roll_forward.sql",
+            "line": 70
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 34
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_opening_balance_sets",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 45
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 30
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_opening_balance_details",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/020_accounting_periods_balance_sheet_readiness.sql",
+            "line": 61
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 31
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_bank_accounts",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+            "line": 1
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 20
+          },
+          {
+            "path": "database/design/option-b-corrected-track/implementation/company-bank-reconciliation-integrity-CANDIDATE-NOT-APPROVED.sql",
+            "line": 5
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_bank_statement_import_batches",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+            "line": 24
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 21
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_bank_statement_lines",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+            "line": 44
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 22
+          },
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 82
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_bank_reconciliation_matches",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/018_bank_cash_accounts_reconciliation.sql",
+            "line": 78
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 23
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_tax_registrations",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+            "line": 5
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 24
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_tds_transactions",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+            "line": 108
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 27
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    },
+    {
+      "resource": "eazinvoice_transaction_compliance_snapshots",
+      "sourcePresent": true,
+      "sourceEvidence": {
+        "createdBy": [
+          {
+            "path": "database/migrations/019_india_gst_tds_compliance_integrity.sql",
+            "line": 43
+          }
+        ],
+        "alteredBy": [
+          {
+            "path": "database/migrations/023_transactional_financial_persistence.sql",
+            "line": 25
+          }
+        ]
+      },
+      "disposition": "transition-dependent",
+      "classification": "historical-transition-dependent",
+      "ownershipColumnsRequired": [],
+      "ownershipColumnsSource": [
+        "business_id:text",
+        "owner_user_id:text"
+      ],
+      "compositeUniqueKeys": [],
+      "compositeForeignKeys": [],
+      "immutability": {
+        "required": false,
+        "mechanism": "explicit owner decision required"
+      },
+      "historicalAudit": [
+        "missing owner",
+        "orphaned parent",
+        "cross-company reference",
+        "ambiguous mapping"
+      ],
+      "structuralStatus": "structural blocker remains"
+    }
+  ],
+  "notes": [
+    "Structural specification is separate from historical population and live verification.",
+    "Candidate-only resources and business_id-only historical resources remain blocked until an explicit ownership decision is recorded."
+  ]
+}

@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dir = path.join(root, "database/design/option-b-corrected-track/implementation");
+const files = fs.readdirSync(dir).filter((x) => x.startsWith("company-") && x.endsWith("CANDIDATE-NOT-APPROVED.sql"));
+test("R2 accounting candidate units are concrete and non-approved", () => { const r2 = files.filter((x) => /accounting|financial|refund|period|journal|bank/.test(x) && !x.startsWith("canonical-company") && !x.startsWith("canonical-membership")); assert.equal(r2.length, 8); for (const f of r2) { const s = fs.readFileSync(path.join(dir, f), "utf8"); assert.match(s, /CANDIDATE ONLY/); assert.match(s, /ALTER TABLE|CREATE OR REPLACE FUNCTION|CREATE UNIQUE INDEX/); assert.doesNotMatch(s, /\b(BEGIN|COMMIT|ROLLBACK)\s*;/i); } });
+test("R2 ownership and allocation constraints are company-scoped", () => { const s = fs.readFileSync(path.join(dir, "company-financial-constraints-CANDIDATE-NOT-APPROVED.sql"), "utf8"); assert.match(s, /company_id,customer_id/); assert.match(s, /company_id,payment_id/); assert.match(s, /company_id,invoice_id/); });
+test("R2 idempotency and lifecycle guards are present", () => { assert.match(fs.readFileSync(path.join(dir, "company-financial-idempotency-CANDIDATE-NOT-APPROVED.sql"), "utf8"), /UNIQUE INDEX.*idempotency/i); assert.match(fs.readFileSync(path.join(dir, "company-accounting-period-integrity-CANDIDATE-NOT-APPROVED.sql"), "utf8"), /period_status|open_accounting_period|Accounting period is closed/i); assert.match(fs.readFileSync(path.join(dir, "company-journal-ledger-integrity-CANDIDATE-NOT-APPROVED.sql"), "utf8"), /balanced/i); });
+test("R2 descriptor records hashes and excludes candidates from operational discovery", () => { const d = JSON.parse(fs.readFileSync(path.join(root, "database/design/option-b-corrected-track-dependencies-DRAFT.json"), "utf8")); for (const f of files.filter((x) => /accounting|financial|refund|period|journal|bank/.test(x))) { const u = d.units.find((x) => x.artifact.endsWith(f)); assert.ok(u, f); assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "database/design", u.artifact))).digest("hex").toUpperCase(), u.sha256); } const m = JSON.parse(fs.readFileSync(path.join(root, "database/migration-manifest-026-034.json"), "utf8")); assert.equal(m.migrations.some((x) => x.includes("CANDIDATE")), false); });
+test("R2 preserves migration lockout", () => { const s = fs.readFileSync(path.join(root, "scripts/migration-safety.mjs"), "utf8"); assert.match(s, /requireProtectedTrustAnchor/); assert.match(s, /execution is disabled/); });

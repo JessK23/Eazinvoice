@@ -1,0 +1,11 @@
+EAZINVOICE Batch A3 R3 archive verification
+Archive: 
+C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A3-R3-SOURCE-REVIEW.zip
+Entries: 
+421
+SizeBytes: 
+612241
+SHA256: 
+99F093C7AC7D79380F4E42FD66195F067B00A9574E0829E7A189C521CFC2E490
+Excluded: credentials, private keys, environment secrets, database dumps and customer/KYC records.
+Source-only package; no PostgreSQL or SQL execution performed.

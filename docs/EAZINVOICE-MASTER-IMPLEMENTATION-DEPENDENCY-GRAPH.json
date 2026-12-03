@@ -1,0 +1,8 @@
+{
+  "version":"1.0",
+  "edges":[
+    ["A1","A2"],["A1","A3-WP01"],["A3-WP01","A3-WP02"],["A3-WP02","A3-WP03"],["A3-WP03","A3-WP04"],["A3-WP04","A3-WP05"],["CIR-1","CIR-2"],["CIR-2","CIR-3"],["CIR-3","CIR-4"],["CIR-4","CIR-5"],["CIR-5","CIR-6"]
+  ],
+  "current_ready_action":"A3-WP01-R4B-R3",
+  "blocked_actions":["live database verification","operational migration","Unit06 modification without release"]
+}

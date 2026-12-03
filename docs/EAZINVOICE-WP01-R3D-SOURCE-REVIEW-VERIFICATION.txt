@@ -1,0 +1,12 @@
+WP01-R3D SOURCE-REVIEW VERIFICATION
+ZIP: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-R3D-SOURCE-REVIEW.zip
+Entries: 121
+Bytes: 169920
+SHA-256: 93B5E4599A8F6A77D08FDE79668D5B615F382C72DFB9AC723DD4CC6921B7CD18
+ZIP integrity: PASS
+Duplicate paths: 0
+Unsafe paths: 0
+Missing required artifacts: 0
+Architecture records: 44 match, 0 changed, 0 missing
+Offline regression: 323 passed, 0 failed
+Status: EAZINVOICE_BATCH_A3_CONTROLLED_CLOSURE_WP01_R3D_PARTIAL

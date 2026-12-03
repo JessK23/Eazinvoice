@@ -1,0 +1,4 @@
+JSON validation command: node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('docs/EAZINVOICE-WP01-U05-FK-CONTRACT-V1.0.json','utf8')); console.log(JSON.stringify({present:j.present_relationships.length,absent:j.expected_absent_legacy_relationships.length,outgoing:j.present_relationships.reduce((n,x)=>n+x.outgoing_dependencies.length,0),incoming:j.present_relationships.reduce((n,x)=>n+x.incoming_dependencies.length,0),roles:j.present_relationships.reduce((n,x)=>n+x.trigger_roles.length,0),unresolved:j.unresolved_contract_fields},null,2));"
+Actual output: present 8; absent 4; outgoing 6; incoming 4; roles 4; unresolved true.
+JSON parse: PASS.
+Contract readiness: PARTIAL; exact expanded arrays and complete post-field audit are incomplete.

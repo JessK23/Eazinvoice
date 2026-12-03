@@ -1,0 +1,13 @@
+Archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-WP01-R3A-SOURCE-REVIEW.zip
+Entries: 39
+Bytes: 47238
+SHA-256: 73517DD626A740F2DBE15DFB67B3FDA35F616F30C5F58932A80205E079996B19
+ZIP integrity: PASS
+Duplicate paths: 0
+Missing required entries: 0
+Target architecture documents: 25
+Reopened final ZIP: PASS
+Focused tests: 5 passed, 0 failed, 0 skipped, 0 todo
+Applicable tests: 322 passed, 0 failed, 0 skipped, 0 todo
+No credentials, private keys, dumps, environment secrets or nested archives included.
+Status: OFFLINE_READY for bounded validator scope; independent acceptance and live catalog remain blocked.

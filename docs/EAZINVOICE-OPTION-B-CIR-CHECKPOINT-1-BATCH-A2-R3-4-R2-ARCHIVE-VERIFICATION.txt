@@ -1,0 +1,6 @@
+Archive: EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A2-R3-4-R2-SOURCE-REVIEW.zip
+Entries: 404
+Size: 802425 bytes
+SHA-256: F3A6AC7E8F12753F9A3C8E89109327535CDA167BA4841C5A465BE466713A025D
+ZIP integrity: verified by System.IO.Compression.ZipFile.OpenRead
+Secrets, credentials, private keys, environment files, dumps and customer/KYC records: excluded

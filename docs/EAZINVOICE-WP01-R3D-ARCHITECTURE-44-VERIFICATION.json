@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "baselinePath": "docs/EAZINVOICE-MASTER-ARCHITECTURE-BASELINE-V1.0.md",
+  "baselineSha256": "66ED0EBEF2AB4AF26BF5BDF302953C13FA6137E1389D64DA8620F3E70BD55EF9",
+  "status": "verified-offline",
+  "records": [
+    {
+      "path": "docs/architecture.md",
+      "expectedSha256": "F5F9D6AB64E209EA93D6170E2255F403EB1AB33AF36A6B4CE8D47D7D5295D4BE",
+      "actualSha256": "F5F9D6AB64E209EA93D6170E2255F403EB1AB33AF36A6B4CE8D47D7D5295D4BE",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/BACKEND-ARCHITECTURE-RESUMPTION-GLOBAL-STATE-AND-COMPANY-PROVISIONING.md",
+      "expectedSha256": "287A078596B2DA838EF49692478D0F2B7151C1DA08DB2A9733F063E716500AA6",
+      "actualSha256": "287A078596B2DA838EF49692478D0F2B7151C1DA08DB2A9733F063E716500AA6",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/DATABASE_SECURITY_REVIEW_2026-10-31.md",
+      "expectedSha256": "FD4AE4D0E93025C9900B15147F23296C9C3C2F60D65614C882574A045229C061",
+      "actualSha256": "FD4AE4D0E93025C9900B15147F23296C9C3C2F60D65614C882574A045229C061",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZ-RENDER-PG17-DEPLOYMENT-SECURITY-CONTRACT-01.md",
+      "expectedSha256": "B92D1D4E1CC89ADB1B7DA5FCBA47BBF8D9CCE7FDAEC154DA886A29F37EB4EA6C",
+      "actualSha256": "B92D1D4E1CC89ADB1B7DA5FCBA47BBF8D9CCE7FDAEC154DA886A29F37EB4EA6C",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-ACCOUNTING-AND-FINANCIAL-INTEGRITY-POLICY-V1.0.md",
+      "expectedSha256": "52702E214D9F9B49A241B81C591A7D0BE36EF3D53DE74BE4F300119B3D8199FB",
+      "actualSha256": "52702E214D9F9B49A241B81C591A7D0BE36EF3D53DE74BE4F300119B3D8199FB",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-END-TO-END-PROCESS-AUDIT-AND-MASTER-ARCHITECTURE-ALIGNMENT-PROTOCOL-V1.0.md",
+      "expectedSha256": "07C4A82D7A6695FF1E711504C4EC6F47C9F03B88AA3814D477C426A8EE6EB1C6",
+      "actualSha256": "07C4A82D7A6695FF1E711504C4EC6F47C9F03B88AA3814D477C426A8EE6EB1C6",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-FINANCIAL-POSTING-AUTHORITY-AND-RECOGNITION-ADDENDUM-V1.0.md",
+      "expectedSha256": "E17DA647C88B3BCBC888EDA54C90B823FF0F8BDEA3C0BB3863803B96EBA0C2C9",
+      "actualSha256": "E17DA647C88B3BCBC888EDA54C90B823FF0F8BDEA3C0BB3863803B96EBA0C2C9",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-FINANCIAL-POSTING-END-TO-END-ARCHITECTURE-AUDIT.md",
+      "expectedSha256": "92BD445622863C386E4FBCB8FCBA271DAA61C8BBEECA77D9EA228371CE4F0571",
+      "actualSha256": "92BD445622863C386E4FBCB8FCBA271DAA61C8BBEECA77D9EA228371CE4F0571",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-MASTER-ARCHITECTURE-BASELINE-SOURCE-INVENTORY.json",
+      "expectedSha256": "E485D2BF3AF2794758E5E3355C5BBF10F8E5EB28E37D09593F4E0694CEEA4337",
+      "actualSha256": "E485D2BF3AF2794758E5E3355C5BBF10F8E5EB28E37D09593F4E0694CEEA4337",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-MASTER-ARCHITECTURE-BASELINE-SOURCE-INVENTORY.md",
+      "expectedSha256": "9D771A1489FC84BCBFC9EE28946D11E5A82C6F29FA620C5F6EF14BDFEFFC99A0",
+      "actualSha256": "9D771A1489FC84BCBFC9EE28946D11E5A82C6F29FA620C5F6EF14BDFEFFC99A0",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-ACCEPTANCE.json",
+      "expectedSha256": "6594F6E4586AAB67FE75AA48E25AB4390DB31608C319842A97EFD5D400785170",
+      "actualSha256": "6594F6E4586AAB67FE75AA48E25AB4390DB31608C319842A97EFD5D400785170",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-OPTION-B-MIGRATION-DISPOSITION-REGISTER.md",
+      "expectedSha256": "6790CDEF1C3A9EFF6F6FC000AF545C8F90520B1832B6812E9BA7EFB108913EF4",
+      "actualSha256": "6790CDEF1C3A9EFF6F6FC000AF545C8F90520B1832B6812E9BA7EFB108913EF4",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-OPTION-B-PHASE-2B2-MEMBERSHIP-ENTITLEMENT-REPORT.md",
+      "expectedSha256": "2573A40A9997F27C23D8700238A91C59125A23540132202493DA7CBA00DEDAD3",
+      "actualSha256": "2573A40A9997F27C23D8700238A91C59125A23540132202493DA7CBA00DEDAD3",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-OPTION-B-PHASE-2B3-COMPANY-AUTHORIZATION-REPORT.md",
+      "expectedSha256": "1D749944C36CEC2C30834ECD943743731B0A06B5F6DAB54DFD798D9BD7E04E80",
+      "actualSha256": "1D749944C36CEC2C30834ECD943743731B0A06B5F6DAB54DFD798D9BD7E04E80",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/EAZINVOICE-OPTION-B-PHASE-2B5-KYC-SEPARATION-REPORT.md",
+      "expectedSha256": "D24D437C795886D4F422A511D6F04026A954A1FC9F0EDC0B11906F8FD5109883",
+      "actualSha256": "D24D437C795886D4F422A511D6F04026A954A1FC9F0EDC0B11906F8FD5109883",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/paid-tier-completion-roadmap.md",
+      "expectedSha256": "AFCF72186F8D01DDAC40DFB4A2BDD4B14FA0A122A2FD350A43DA6B9F43B03DB9",
+      "actualSha256": "AFCF72186F8D01DDAC40DFB4A2BDD4B14FA0A122A2FD350A43DA6B9F43B03DB9",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/STAGE-1C-ACCOUNTING-INTEGRITY.md",
+      "expectedSha256": "63C7F9D0EDA2BEC11E071B5488C4A6C21126EBF1B0B9C1EE619CF624AF9AB18C",
+      "actualSha256": "63C7F9D0EDA2BEC11E071B5488C4A6C21126EBF1B0B9C1EE619CF624AF9AB18C",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/STAGE-1D-FINANCIAL-INTEGRITY.md",
+      "expectedSha256": "59320C8A9BD2EEA3B577E0049E88BAD16D2A04ACB0B484B3A5C5B323B1F11504",
+      "actualSha256": "59320C8A9BD2EEA3B577E0049E88BAD16D2A04ACB0B484B3A5C5B323B1F11504",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/technical-architecture.md",
+      "expectedSha256": "8FDA3C7A139D77E49C0B84179D3EC529D27B3BD134B98C7C3DD5A99FDCFBFAFB",
+      "actualSha256": "8FDA3C7A139D77E49C0B84179D3EC529D27B3BD134B98C7C3DD5A99FDCFBFAFB",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/01-foundational-architecture.md",
+      "expectedSha256": "1E01D381A89A4A1920370F43B898915D4D28E461F3FA696D496F7930AB3FEAB1",
+      "actualSha256": "1E01D381A89A4A1920370F43B898915D4D28E461F3FA696D496F7930AB3FEAB1",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/02-domain-ownership.md",
+      "expectedSha256": "9A2CF8134CD4BD2870D39E86FBDF711C894A8099FEB6FB7B0CB9A266CB1D28B1",
+      "actualSha256": "9A2CF8134CD4BD2870D39E86FBDF711C894A8099FEB6FB7B0CB9A266CB1D28B1",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/03-web-information-architecture.md",
+      "expectedSha256": "61FEFE0DC4C18D7E407D6E27DD2B6988EFDE63B471B0253AF21692206526F60E",
+      "actualSha256": "61FEFE0DC4C18D7E407D6E27DD2B6988EFDE63B471B0253AF21692206526F60E",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/04-mobile-information-architecture.md",
+      "expectedSha256": "DE650EBD647F217918251F9EB3FED1148C49336EA0D559606211F9F3B733DF8D",
+      "actualSha256": "DE650EBD647F217918251F9EB3FED1148C49336EA0D559606211F9F3B733DF8D",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/05-page-ownership-matrix.md",
+      "expectedSha256": "A13668FFBF7494DDFB0328882E3454F9C2D366311C428846933BE5E5CDBD3D6C",
+      "actualSha256": "A13668FFBF7494DDFB0328882E3454F9C2D366311C428846933BE5E5CDBD3D6C",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/06-web-page-action-contracts.md",
+      "expectedSha256": "28CD16446FCD1F80FF97A784515651CBA6BCD55B1642C723FE7C3EEE5C1CE80D",
+      "actualSha256": "28CD16446FCD1F80FF97A784515651CBA6BCD55B1642C723FE7C3EEE5C1CE80D",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/07-mobile-page-action-contracts.md",
+      "expectedSha256": "5D32311E1E95819318FAA6C43F881DDA0A98CB22C4C9A2BE23C1C52A727EBAEF",
+      "actualSha256": "5D32311E1E95819318FAA6C43F881DDA0A98CB22C4C9A2BE23C1C52A727EBAEF",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/08-sales-process-architecture.md",
+      "expectedSha256": "197DB8EC691081CB2E1FE3E2C89359285410DAE621F1337390C5C92CE00AD3C2",
+      "actualSha256": "197DB8EC691081CB2E1FE3E2C89359285410DAE621F1337390C5C92CE00AD3C2",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/09-purchases-process-architecture.md",
+      "expectedSha256": "12950253D0354584AA84CA253005E1578AC2867DBEE111E9AA162583DA27EDCA",
+      "actualSha256": "12950253D0354584AA84CA253005E1578AC2867DBEE111E9AA162583DA27EDCA",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/10-expense-process-architecture.md",
+      "expectedSha256": "3E58C36206EF7DC07ADD518FB84A846A2EDCC76243EF174A73BADAE8C970059C",
+      "actualSha256": "3E58C36206EF7DC07ADD518FB84A846A2EDCC76243EF174A73BADAE8C970059C",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/11-banking-reconciliation-architecture.md",
+      "expectedSha256": "A5AB77907B5F65494C011D6A6719BB257DEA241060F1AD712DB95A37ACFAB8C7",
+      "actualSha256": "A5AB77907B5F65494C011D6A6719BB257DEA241060F1AD712DB95A37ACFAB8C7",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/12-accounting-process-architecture.md",
+      "expectedSha256": "0D704B3F8D77A23C69640A7D3C9B5F111641A027CD6C7D571E2DE008A6A52474",
+      "actualSha256": "0D704B3F8D77A23C69640A7D3C9B5F111641A027CD6C7D571E2DE008A6A52474",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/13-compliance-process-architecture.md",
+      "expectedSha256": "0A68CD93228D824E6080E01E79F8B034F2E84230D7FA9F1D24D5F0DA5D999346",
+      "actualSha256": "0A68CD93228D824E6080E01E79F8B034F2E84230D7FA9F1D24D5F0DA5D999346",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/14-kyc-subscription-architecture.md",
+      "expectedSha256": "3C9FE39FCA6DA012C3FA4F1699CA5874A497459B37339453D19E20A2A4324348",
+      "actualSha256": "3C9FE39FCA6DA012C3FA4F1699CA5874A497459B37339453D19E20A2A4324348",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/15-document-architecture.md",
+      "expectedSha256": "06970322618A311C29D690B64558304E0383E9DE26DBD3694A45A1025FBC69D3",
+      "actualSha256": "06970322618A311C29D690B64558304E0383E9DE26DBD3694A45A1025FBC69D3",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/16-eazy-ai-architecture.md",
+      "expectedSha256": "D5951DC8FB7112198383435F80E93AFAEC33D93A5A4AD4DD80AD3FA91D93A341",
+      "actualSha256": "D5951DC8FB7112198383435F80E93AFAEC33D93A5A4AD4DD80AD3FA91D93A341",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/17-cross-process-handoff-matrix.md",
+      "expectedSha256": "EF0A811A18785121592A13912E26359C8E42F56BEEE38F21D03DBF7FE1523C18",
+      "actualSha256": "EF0A811A18785121592A13912E26359C8E42F56BEEE38F21D03DBF7FE1523C18",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/18-web-mobile-parity-contract.md",
+      "expectedSha256": "B5EC162E158798E6CE868006EAD4616873DF5FB5620CEFB7F843799E854BDE83",
+      "actualSha256": "B5EC162E158798E6CE868006EAD4616873DF5FB5620CEFB7F843799E854BDE83",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/19-tier-role-entitlement-matrix.md",
+      "expectedSha256": "8C83FB6B94C399B1BB1FC21A391502ED22EEDD045C9CB88D08C58B8F8647CF20",
+      "actualSha256": "8C83FB6B94C399B1BB1FC21A391502ED22EEDD045C9CB88D08C58B8F8647CF20",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/20-existing-authorities-to-preserve.md",
+      "expectedSha256": "83FD091FAA3D6858AD08275DFC4E76A780D28DA2E036C70D241BC6D9D2515C9C",
+      "actualSha256": "83FD091FAA3D6858AD08275DFC4E76A780D28DA2E036C70D241BC6D9D2515C9C",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/21-architectural-conflicts.md",
+      "expectedSha256": "E0A68A70D50396F2909F067685949F54FB680EEA4686D179D030B7087862C434",
+      "actualSha256": "E0A68A70D50396F2909F067685949F54FB680EEA4686D179D030B7087862C434",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/22-capability-reuse-map.md",
+      "expectedSha256": "71B33CA706BB5B2B2E67FD01EE36746B476653367F30241DEBD9E664554CCD66",
+      "actualSha256": "71B33CA706BB5B2B2E67FD01EE36746B476653367F30241DEBD9E664554CCD66",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/23-runtime-verification-requirements.md",
+      "expectedSha256": "61C5AB8E83577139C04E6A79C5D2DA27640FF2D9E463271E4F2AD100FB72B1C4",
+      "actualSha256": "61C5AB8E83577139C04E6A79C5D2DA27640FF2D9E463271E4F2AD100FB72B1C4",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/24-phase-3b-validation-summary.md",
+      "expectedSha256": "016B619D300426AA495AADCACAB75E29F108E673F8BA6D4E9AE6A3F6C2872316",
+      "actualSha256": "016B619D300426AA495AADCACAB75E29F108E673F8BA6D4E9AE6A3F6C2872316",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    },
+    {
+      "path": "docs/eazinvoice-target-architecture/README.md",
+      "expectedSha256": "F74DF1A9986C13EE7FB82475E233C1DC6585BD76D812144C22EFDCA9D668F601",
+      "actualSha256": "F74DF1A9986C13EE7FB82475E233C1DC6585BD76D812144C22EFDCA9D668F601",
+      "authority": "from approved baseline Section 15",
+      "status": "match"
+    }
+  ]
+}
+

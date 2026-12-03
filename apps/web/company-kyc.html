@@ -1,0 +1,10 @@
+<section id="company-kyc-wizard" class="panel dashboard-page" data-dashboard-page="company-kyc" data-surface-owner="company-kyc" data-surface-purpose="verification" hidden>
+  <div class="dashboard-head"><div><p class="eyebrow">Company KYC</p><h1>Verify <span data-kyc-company-name>selected company</span></h1><p class="hint">Mock verification only. This workflow is disabled unless explicitly enabled for a non-production test environment.</p></div></div>
+  <div class="stack" data-kyc-steps>
+    <article data-kyc-step="pan"><strong>PAN verification</strong><span class="hint">Required first.</span><button type="button" class="primary" data-kyc-start="pan" disabled>Start</button></article>
+    <article data-kyc-step="gstin"><strong>GSTIN verification</strong><span class="hint">Unlocked only when applicable and PAN is verified.</span><button type="button" class="primary" data-kyc-start="gstin" disabled>Start</button></article>
+    <article data-kyc-step="mca"><strong>MCA CIN/LLPIN verification</strong><span class="hint">Applicable registered entities only.</span><button type="button" class="primary" data-kyc-start="mca" disabled>Start</button></article>
+    <article data-kyc-step="udyam"><strong>Udyam verification</strong><span class="hint">Applicable entities only.</span><button type="button" class="primary" data-kyc-start="udyam" disabled>Start</button></article>
+    <article data-kyc-step="final"><strong>Final assessment</strong><span class="hint">Requires valid consent and eligible evidence.</span></article>
+  </div>
+</section>

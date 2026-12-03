@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { buildTenantChildEnvironment, buildTransactionContext, validateCompanyCapability, validateCompanySelection } from "../apps/api/src/company-authorization-contract.js";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const draft = path.join(root, "database", "design", "company-authorization-capability-DRAFT-NOT-EXECUTABLE.sql");
+const fixture = { id: "co_a", businessId: "biz_1", lifecycleStatus: "active" };
+const membership = { userId: "usr_1", businessId: "biz_1", companyId: "co_a", status: "active" };
+const selection = { userId: "usr_1", businessId: "biz_1", companyId: "co_a", company: fixture, membership, operation: "invoice.read" };
+const capability = { capabilityId: "cap_1", userId: "usr_1", businessId: "biz_1", companyId: "co_a", audience: "eazinvoice-company", purpose: "company-accounting", operation: "invoice.read", issuedAt: Date.now() - 1000, expiresAt: Date.now() + 60000, nonce: "nonce_1", authorizationVersion: "1" };
+test("company selection requires explicit matching parent and company", () => { assert.deepEqual(validateCompanySelection(selection), { userId: "usr_1", businessId: "biz_1", companyId: "co_a", operation: "invoice.read" }); assert.throws(() => validateCompanySelection({ ...selection, companyId: "co_b" }), /not part/); assert.throws(() => validateCompanySelection({ ...selection, membership: null }), /membership/); });
+test("capability validation binds identity, operation and replay nonce", () => { const replay = new Set(); assert.equal(validateCompanyCapability({ capability, selection, verifier: () => true, replayStore: replay }), true); assert.throws(() => validateCompanyCapability({ capability: { ...capability, companyId: "co_b", nonce: "nonce_2" }, selection, verifier: () => true, replayStore: replay }), /mismatch/); assert.throws(() => validateCompanyCapability({ capability, selection, verifier: () => true, replayStore: replay }), /already/); });
+test("transaction context cannot be built from mismatched company identity", () => { assert.equal(buildTransactionContext(selection, capability).companyId, "co_a"); assert.throws(() => buildTransactionContext(selection, { ...capability, companyId: "co_b" }), /match/); });
+test("tenant child environment excludes PostgreSQL overrides", () => { const env = buildTenantChildEnvironment({ PATH: "safe", PGHOST: "bad", PGOPTIONS: "bad", DATABASE_URL: "secret" }); assert.equal(env.PGHOST, undefined); assert.equal(env.PGOPTIONS, undefined); assert.equal(env.DATABASE_URL, undefined); });
+test("authorization draft is isolated and non-operational", () => { const sql = fs.readFileSync(draft, "utf8"); const manifest = JSON.parse(fs.readFileSync(path.join(root, "database", "migration-manifest-026-034.json"), "utf8")); assert.equal(manifest.migrations.includes(path.basename(draft)), false); assert.match(sql, /authorization_version/); assert.match(sql, /Raw app\.business_id\/app\.company_id values are not authorization proof/); assert.doesNotMatch(sql, /BEGIN\s*;|COMMIT\s*;|ROLLBACK\s*;/i); });

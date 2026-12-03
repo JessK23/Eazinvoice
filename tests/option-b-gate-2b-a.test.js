@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
+test("candidate is non-executable and does not alter the operational manifest", () => { const d = JSON.parse(read("database/design/option-b-corrected-track-DESIGN-ONLY.json")); assert.equal(d.executable, false); const manifest = JSON.parse(read("database/migration-manifest-026-034.json")); assert.equal(manifest.migrations.some((x) => x.includes("DRAFT")), false); });
+test("historical blockers and excluded candidates are explicit", () => { const d = JSON.parse(read("database/design/option-b-corrected-track-dependencies-DRAFT.json")); assert.equal(d.blockedHistoricalUnits.length, 4); assert.deepEqual(d.excludedCandidates, ["046", "047", "048", "049", "050", "051", "052"]); assert.ok(d.preservedHistoricalUnits.includes("053_startup_read_role.sql")); });
+test("candidate units have exact artifacts, hashes and dependency references", () => { const d = JSON.parse(read("database/design/option-b-corrected-track-dependencies-DRAFT.json")); const ids = new Set(d.units.map((x) => x.id)); const external = new Set(d.allowedExternalDependencies || ["verified-baseline-025"]); for (const u of d.units) { assert.ok(u.artifact.endsWith("DRAFT-NOT-EXECUTABLE.sql") || u.artifact.endsWith("CANDIDATE-NOT-APPROVED.sql")); assert.ok(u.sha256.length === 64); for (const dep of u.dependsOn) assert.ok(external.has(dep) || ids.has(dep)); } });
+test("draft SQL is incomplete by design and therefore cannot be accepted as executable SQL", () => { const sql = read("database/design/company-rls-integration-DRAFT-NOT-EXECUTABLE.sql"); assert.match(sql, /NOT AN EXECUTABLE/); assert.doesNotMatch(sql, /CREATE\s+POLICY/i); const auth = read("database/design/company-authorization-capability-DRAFT-NOT-EXECUTABLE.sql"); assert.match(auth, /Raw app\.business_id/); });
+test("legacy migration safety remains fail closed", () => { const safety = read("scripts/migration-safety.mjs"); assert.match(safety, /requireProtectedTrustAnchor/); assert.match(safety, /No independently protected migration trust anchor/); assert.match(safety, /BLOCKED_MIGRATIONS/); });
+test("canonical identity substitution is rejected by the actual offline contract", async () => { const { validateAccountingOwnership } = await import("../apps/api/src/company-accounting-integrity-contract.js"); assert.throws(() => validateAccountingOwnership({ record: { companyId: "biz", businessId: "biz" }, company: { companyId: "biz", businessId: "biz" }, operation: "invoice.create" }), /distinct/); });

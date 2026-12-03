@@ -1,0 +1,8 @@
+Archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-OPTION-B-CIR-CHECKPOINT-1-BATCH-A2-R3-4-R4-SOURCE-REVIEW.zip
+Entries: 404
+SizeBytes: 599495
+SHA256: D54E22E3F90D5CEA2476C2AB256EFAFEC847785DA9BC6A9504A7F096D905449F
+ZIP integrity: verified by OpenRead.
+Generated from current repository sources; excludes credentials, private keys, environment secrets, database dumps and customer/KYC records.
+No PostgreSQL, SQL, migration, service or production operation was executed.
+

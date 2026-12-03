@@ -1,0 +1,16 @@
+ALTER TABLE eazinvoice_customers VALIDATE CONSTRAINT a1_c1;
+ALTER TABLE eazinvoice_customers VALIDATE CONSTRAINT a1_c2;
+ALTER TABLE eazinvoice_vendors VALIDATE CONSTRAINT a1_c3;
+ALTER TABLE eazinvoice_vendors VALIDATE CONSTRAINT a1_c4;
+ALTER TABLE eazinvoice_invoices VALIDATE CONSTRAINT a1_c5;
+ALTER TABLE eazinvoice_invoices VALIDATE CONSTRAINT a1_c6;
+ALTER TABLE eazinvoice_invoice_items VALIDATE CONSTRAINT a1_c7;
+ALTER TABLE eazinvoice_invoice_items VALIDATE CONSTRAINT a1_c8;
+ALTER TABLE eazinvoice_payments VALIDATE CONSTRAINT a1_c9;
+ALTER TABLE eazinvoice_payments VALIDATE CONSTRAINT a1_c10;
+ALTER TABLE eazinvoice_payment_allocations VALIDATE CONSTRAINT a1_c11;
+ALTER TABLE eazinvoice_payment_allocations VALIDATE CONSTRAINT a1_c12;
+ALTER TABLE eazinvoice_purchase_orders VALIDATE CONSTRAINT a1_c13;
+ALTER TABLE eazinvoice_purchase_orders VALIDATE CONSTRAINT a1_c14;
+ALTER TABLE eazinvoice_purchase_order_items VALIDATE CONSTRAINT a1_c15;
+ALTER TABLE eazinvoice_purchase_order_items VALIDATE CONSTRAINT a1_c16;

@@ -160,8 +160,15 @@ const expenseCreateStatus = document.getElementById("expenseCreateStatus");
 const expenseCreateSubmit = document.getElementById("expenseCreateSubmit");
 const expenseDateInput = document.getElementById("expenseDateInput");
 const expenseCurrencyInput = document.getElementById("expenseCurrencyInput");
+const expenseCategoryInput = document.getElementById("expenseCategoryInput");
+const expenseCategoryLedgerStatus = document.getElementById("expenseCategoryLedgerStatus");
+const expenseCategoryNameInput = document.getElementById("expenseCategoryNameInput");
+const expenseCategoryLedgerInput = document.getElementById("expenseCategoryLedgerInput");
+const expenseCategoryCreateButton = document.getElementById("expenseCategoryCreateButton");
+const expenseCategoryManagementStatus = document.getElementById("expenseCategoryManagementStatus");
 const expenseAccountInput = document.getElementById("expenseAccountInput");
 const expenseFundingAccountInput = document.getElementById("expenseFundingAccountInput");
+let expenseCategories = [];
 const customerForm = document.getElementById("customerForm");
 const customerFormStatus = document.getElementById("customerFormStatus");
 const vendorForm = document.getElementById("vendorForm");
@@ -4539,22 +4546,53 @@ function expenseFundingAccountLabel(account) {
   return `${account.displayName || account.accountName || account.id} · ${String(account.accountType || "bank").toUpperCase()}`;
 }
 
+function resolveExpenseCategoryLedger(category) {
+  if (!category) return null;
+  return expenseLedgerAccounts.find((account) => (
+    account.id === category.defaultLedgerAccountId
+    || (category.ledgerAccountCode && String(account.accountCode || "").toUpperCase() === String(category.ledgerAccountCode).toUpperCase())
+  )) || null;
+}
+
+function normalizeExpenseLedgerAccountsResponse(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (payload?.enabled === true && Array.isArray(payload.accounts)) return payload.accounts;
+  throw new Error("Ledger account authority response is invalid.");
+}
+
 function renderExpenseCreateForm() {
   if (!expenseCreateForm) return;
   const canWrite = workspaceCanWriteRecords();
-  const hasAuthorities = expenseLedgerAccounts.length > 0 && expenseFundingAccounts.length > 0;
+  const hasAuthorities = expenseCategories.length > 0 && expenseFundingAccounts.length > 0;
   if (expenseCreatePermissionNotice) {
     expenseCreatePermissionNotice.hidden = canWrite;
     expenseCreatePermissionNotice.textContent = canWrite ? "" : workspaceWriteLockMessage("record Expenses");
   }
   if (expenseCurrencyInput) expenseCurrencyInput.value = expenseBusinessCurrency();
   if (expenseDateInput && !expenseDateInput.value) expenseDateInput.value = new Date().toISOString().slice(0, 10);
+  if (expenseCategoryInput) {
+    const selectedCategory = expenseCategoryInput.value;
+    expenseCategoryInput.innerHTML = expenseCategories.length
+      ? `<option value="">Select an Expense category</option>${expenseCategories.map((category) => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.name)}${category.ledgerAccountCode ? ` · ${escapeHtml(category.ledgerAccountCode)}` : ""}</option>`).join("")}`
+      : '<option value="">No active Expense categories configured</option>';
+    if (expenseCategories.some((category) => category.id === selectedCategory)) expenseCategoryInput.value = selectedCategory;
+  }
   if (expenseAccountInput) {
-    const selected = expenseAccountInput.value;
-    expenseAccountInput.innerHTML = expenseLedgerAccounts.length
-      ? `<option value="">Select an eligible expense account</option>${expenseLedgerAccounts.map((account) => `<option value="${escapeHtml(account.id)}">${escapeHtml(expenseAccountLabel(account))}</option>`).join("")}`
-      : '<option value="">No eligible expense account authority available</option>';
-    if (expenseLedgerAccounts.some((account) => account.id === selected)) expenseAccountInput.value = selected;
+    const selectedCategory = expenseCategories.find((category) => category.id === expenseCategoryInput?.value);
+    const linkedLedger = resolveExpenseCategoryLedger(selectedCategory);
+    expenseAccountInput.innerHTML = linkedLedger
+      ? `<option value="${escapeHtml(linkedLedger.id)}">${escapeHtml(expenseAccountLabel(linkedLedger))}</option>`
+      : '<option value="">Select a category first</option>';
+    expenseAccountInput.value = linkedLedger?.id || "";
+    expenseAccountInput.disabled = true;
+    if (expenseCategoryLedgerStatus) expenseCategoryLedgerStatus.textContent = linkedLedger ? "Ledger is selected by the category mapping." : "Choose an active category with a valid ledger mapping.";
+  }
+  if (expenseCategoryLedgerInput) {
+    const selected = expenseCategoryLedgerInput.value;
+    expenseCategoryLedgerInput.innerHTML = expenseLedgerAccounts.length
+      ? `<option value="">Select an eligible expense ledger</option>${expenseLedgerAccounts.map((account) => `<option value="${escapeHtml(account.id)}">${escapeHtml(expenseAccountLabel(account))}</option>`).join("")}`
+      : '<option value="">No eligible expense ledger authority available</option>';
+    if (expenseLedgerAccounts.some((account) => account.id === selected)) expenseCategoryLedgerInput.value = selected;
   }
   if (expenseFundingAccountInput) {
     const selected = expenseFundingAccountInput.value;
@@ -4579,15 +4617,16 @@ async function loadExpenseCreateAuthorities() {
   const workspaceOptions = selectedWorkspaceOptions();
   if (expenseCreateAuthorityStatus) expenseCreateAuthorityStatus.textContent = "Loading account authorities...";
   try {
-    const [ledgerResult, bankAccounts] = await Promise.all([
+    const [ledgerResult, bankAccounts, categories] = await Promise.all([
       apiClient.listLedgerAccounts(token, workspaceOptions),
       apiClient.listBankAccounts(token, workspaceOptions),
+      apiClient.listExpenseCategories(token, workspaceOptions),
     ]);
     const currentOptions = selectedWorkspaceOptions();
     if (currentOptions.workspaceOwnerUserId !== workspaceOptions.workspaceOwnerUserId
       || currentOptions.businessId !== workspaceOptions.businessId) return;
-    const accounts = Array.isArray(ledgerResult) ? ledgerResult : ledgerResult?.accounts;
-    expenseLedgerAccounts = (Array.isArray(accounts) ? accounts : []).filter((account) => (
+    const accounts = normalizeExpenseLedgerAccountsResponse(ledgerResult);
+    expenseLedgerAccounts = accounts.filter((account) => (
       String(account.status || "active").toLowerCase() === "active"
       && String(account.accountType || "").toLowerCase() === "expense"
       && String(account.normalBalance || "").toLowerCase() === "debit"
@@ -4598,10 +4637,12 @@ async function loadExpenseCreateAuthorities() {
       && String(account.accountType || "").toLowerCase() !== "clearing"
       && String(account.ledgerAccountCode || account.accountCode || "") !== "1110"
     ));
+    expenseCategories = (Array.isArray(categories) ? categories : []).filter((category) => String(category.status || "active").toLowerCase() === "active");
     renderExpenseCreateForm();
   } catch (error) {
     expenseLedgerAccounts = [];
     expenseFundingAccounts = [];
+    expenseCategories = [];
     renderExpenseCreateForm();
     if (expenseCreateAuthorityStatus) expenseCreateAuthorityStatus.textContent = backendErrorMessage(error);
   }
@@ -4616,6 +4657,7 @@ function expenseFormFingerprint(payload) {
     description: payload.description,
     amount: payload.amount,
     currency: payload.currency,
+    categoryId: payload.categoryId,
     expenseAccountId: payload.expenseAccountId,
     bankAccountId: payload.bankAccountId,
   });
@@ -4641,6 +4683,7 @@ expenseCreateForm?.addEventListener("submit", async (event) => {
     description: String(formData.get("description") || "").trim(),
     amount: String(formData.get("amount") || "").trim(),
     currency: String(formData.get("currency") || expenseBusinessCurrency()).trim().toUpperCase(),
+    categoryId: String(formData.get("categoryId") || "").trim(),
     expenseAccountId: String(formData.get("expenseAccountId") || "").trim(),
     bankAccountId: String(formData.get("bankAccountId") || "").trim(),
   };
@@ -4648,6 +4691,14 @@ expenseCreateForm?.addEventListener("submit", async (event) => {
   if (!payload.payeeName) return setInlineStatus(expenseCreateStatus, "Payee is required.", "error");
   if (!payload.description) return setInlineStatus(expenseCreateStatus, "Description or purpose is required.", "error");
   if (!Number.isFinite(Number(payload.amount)) || Number(payload.amount) <= 0) return setInlineStatus(expenseCreateStatus, "Enter a positive Expense amount.", "error");
+  const selectedCategory = expenseCategories.find((category) => category.id === payload.categoryId);
+  if (!selectedCategory) return setInlineStatus(expenseCreateStatus, "Select an active Expense category.", "error");
+  const linkedLedger = resolveExpenseCategoryLedger(selectedCategory);
+  if (!linkedLedger) return setInlineStatus(expenseCreateStatus, "The category ledger mapping is invalid. Refresh before continuing.", "error");
+  // The category controls the disabled ledger selector, so it is omitted from
+  // FormData. Carry forward only the already validated canonical ledger ID.
+  payload.expenseAccountId = linkedLedger.id;
+  if (payload.expenseAccountId !== linkedLedger.id) return setInlineStatus(expenseCreateStatus, "The category ledger mapping is invalid. Refresh before continuing.", "error");
   if (!payload.expenseAccountId || !expenseLedgerAccounts.some((account) => account.id === payload.expenseAccountId)) return setInlineStatus(expenseCreateStatus, "Select an eligible Expense account.", "error");
   if (!payload.bankAccountId || !expenseFundingAccounts.some((account) => account.id === payload.bankAccountId)) return setInlineStatus(expenseCreateStatus, "Select an eligible bank or cash account.", "error");
   const fingerprint = expenseFormFingerprint(payload);
@@ -4673,6 +4724,26 @@ expenseCreateForm?.addEventListener("submit", async (event) => {
     setInlineStatus(expenseCreateStatus, backendErrorMessage(error), "error");
   } finally {
     if (expenseCreateSubmit) expenseCreateSubmit.disabled = !workspaceCanWriteRecords() || !(expenseLedgerAccounts.length && expenseFundingAccounts.length);
+  }
+});
+
+expenseCategoryInput?.addEventListener("change", () => renderExpenseCreateForm());
+
+expenseCategoryCreateButton?.addEventListener("click", async () => {
+  if (!workspaceCanWriteRecords()) return setInlineStatus(expenseCategoryManagementStatus, workspaceWriteLockMessage("manage Expense categories"), "error");
+  const name = String(expenseCategoryNameInput?.value || "").trim();
+  const defaultLedgerAccountId = String(expenseCategoryLedgerInput?.value || "").trim();
+  if (!name || !defaultLedgerAccountId) return setInlineStatus(expenseCategoryManagementStatus, "Enter a category name and select its ledger.", "error");
+  try {
+    setInlineStatus(expenseCategoryManagementStatus, "Creating category...", "");
+    await apiClient.createExpenseCategory(token, { ...selectedWorkspaceOptions(), name, defaultLedgerAccountId });
+    expenseCategoryNameInput.value = "";
+    expenseCategoryLedgerInput.value = "";
+    expenseCategories = await apiClient.listExpenseCategories(token, selectedWorkspaceOptions());
+    renderExpenseCreateForm();
+    setInlineStatus(expenseCategoryManagementStatus, "Expense category created.", "success");
+  } catch (error) {
+    setInlineStatus(expenseCategoryManagementStatus, backendErrorMessage(error), "error");
   }
 });
 
@@ -5793,6 +5864,7 @@ async function loadSubscriptionPanel(existingSubscriptions) {
   }
   renderPlanCards(activePlanSummary.plan || "free");
   await loadBusinessWorkspace().catch(() => renderBusinessWorkspace());
+  renderCompanyKycPreview();
 }
 
 profileMenuButton?.addEventListener("click", () => {
@@ -6826,7 +6898,11 @@ async function initializeDashboard() {
   dashboardVendorBills = vendorBills;
   dashboardPurchaseOrders = purchaseOrders;
   dashboardPayments = payments;
-  showProfileSetupDialog(getProfileSetupState(currentUser, dashboardCompanies));
+  const activation = await fetch("/account/activation", {
+    headers: { Authorization: `Bearer ${token}` },
+  }).then((response) => response.ok ? response.json() : null).catch(() => null);
+  const profileSetupState = getProfileSetupState(currentUser, dashboardCompanies);
+  showProfileSetupDialog({ ...profileSetupState, ...getProfileSetupState(currentUser, dashboardCompanies, activation) });
   populateReportFilters(dashboardInvoices, dashboardPurchaseOrders);
   await refreshDashboardReportSummary();
   await refreshAccountingSummary();

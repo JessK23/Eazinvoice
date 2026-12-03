@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "status": "partial",
+  "unknownSourcePolicy": "reject",
+  "sourceTypes": [
+    {"sourceType":"invoice","relation":"eazinvoice_invoices","identity":"id","ownership":["business_id","company_id"],"lineage":[],"status":"supported"},
+    {"sourceType":"payment","relation":"eazinvoice_payments","identity":"id","ownership":["business_id","company_id"],"lineage":[],"status":"supported"},
+    {"sourceType":"payment_allocation","relation":"eazinvoice_payment_allocations","identity":"id","ownership":["business_id","company_id"],"lineage":["payment_id","invoice_id"],"status":"supported"},
+    {"sourceType":"vendor_bill","relation":"eazinvoice_vendor_bills","identity":"id","ownership":["business_id","company_id"],"lineage":[],"status":"supported"},
+    {"sourceType":"customer_refund","relation":"eazinvoice_customer_refunds","identity":"id","ownership":["business_id","company_id"],"lineage":["source_credit_note_id"],"status":"supported"},
+    {"sourceType":"vendor_refund","relation":"eazinvoice_vendor_refunds","identity":"id","ownership":["business_id","company_id"],"lineage":["source_vendor_credit_id"],"status":"supported"},
+    {"sourceType":"sales_credit_note","relation":"eazinvoice_credit_notes","identity":"id","ownership":["business_id","company_id"],"lineage":["reverses_financial_event_id"],"status":"supported"},
+    {"sourceType":"vendor_credit","relation":"eazinvoice_vendor_credits","identity":"id","ownership":["business_id","company_id"],"lineage":["reverses_financial_event_id"],"status":"supported"},
+    {"sourceType":"provider_settlement","relation":null,"identity":null,"ownership":[],"lineage":[],"status":"blocked-unresolved-relation"},
+    {"sourceType":"expense","relation":null,"identity":null,"ownership":[],"lineage":[],"status":"blocked-unresolved-relation"},
+    {"sourceType":"payment_allocation_reversal","relation":"eazinvoice_payment_allocations","identity":"id","ownership":["business_id","company_id"],"lineage":["reverses_financial_event_id"],"status":"writer-evidence-requires-lineage-review"},
+    {"sourceType":"customer_payment_reversal","relation":"eazinvoice_payment_reversals","identity":"id","ownership":["business_id","company_id"],"lineage":["reverses_financial_event_id"],"status":"writer-evidence-requires-lineage-review"},
+    {"sourceType":"vendor_payment","relation":"eazinvoice_payments","identity":"id","ownership":["business_id","company_id"],"lineage":["vendor_bill_id"],"status":"writer-evidence-requires-lineage-review"},
+    {"sourceType":"vendor_payment_reversal","relation":"eazinvoice_vendor_payment_reversals","identity":"id","ownership":["business_id","company_id"],"lineage":["reverses_financial_event_id"],"status":"writer-evidence-requires-lineage-review"},
+    {"sourceType":"expense_reversal","relation":null,"identity":null,"ownership":[],"lineage":["reverses_financial_event_id"],"status":"blocked-unresolved-relation"},
+    {"sourceType":"manual","relation":null,"identity":null,"ownership":["business_id","company_id"],"lineage":[],"status":"approved-explicit-path"},
+    {"sourceType":"opening","relation":null,"identity":null,"ownership":["business_id","company_id"],"lineage":[],"status":"approved-explicit-path"},
+    {"sourceType":"closing","relation":null,"identity":null,"ownership":["business_id","company_id"],"lineage":[],"status":"approved-explicit-path"},
+    {"sourceType":"corrective","relation":null,"identity":null,"ownership":["business_id","company_id"],"lineage":["reverses_financial_event_id"],"status":"approved-explicit-path"}
+  ],
+  "liveVerificationRequired": true
+}

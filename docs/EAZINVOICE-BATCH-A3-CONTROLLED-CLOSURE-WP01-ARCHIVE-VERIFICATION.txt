@@ -1,0 +1,13 @@
+Archive: C:\Users\Jess\Documents\eazinvoice\docs\EAZINVOICE-BATCH-A3-CONTROLLED-CLOSURE-WP01-SOURCE-REVIEW.zip
+Entries: 52
+Bytes: 76727
+SHA-256: F234B7EA73E3E0D7CB56F6455A6B546D96E09A42137472BDE24F8013CD17FE27
+ZIP integrity: PASS
+Duplicate paths: 0
+Missing required entries: 0
+Packaged entries: 52
+Reopened final ZIP: PASS
+Focused tests: 28 passed, 0 failed, 0 skipped, 0 todo
+Applicable tests: 321 passed, 0 failed, 0 skipped, 0 todo
+No credentials, private keys, dumps, environment secrets or nested review archives included.
+Status: PARTIAL; live catalog, historical, lineage and operational acceptance remain blocked.
