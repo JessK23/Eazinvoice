@@ -1,0 +1,25 @@
+import fs from "node:fs";
+import path from "node:path";
+import net from "node:net";
+import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("../", import.meta.url));
+const blockers = [];
+const report = [];
+const check = (name, ok) => { report.push({check:name, status:ok?"PASS":"BLOCKED"}); if(!ok) blockers.push(name); };
+check("Node version >= 22", Number(process.versions.node.split(".")[0]) >= 22);
+check("Separate preview worktree", path.basename(path.resolve(root)) === "eazinvoice-ui-preview");
+check("No local .env file", !fs.existsSync(path.join(root,".env")));
+const risky = Object.keys(process.env).filter(k => /DATABASE|POSTGRES|^PG(?:HOST|PORT|USER|PASSWORD|DATABASE|SERVICE|SSLMODE)|SUPABASE|SMTP|RAZORPAY|AZURE|GOOGLE|OPENAI|ANTHROPIC|API_KEY|ACCESS_KEY|^NODE_OPTIONS$|^EAZINVOICE_/i.test(k) && String(process.env[k]||"").trim());
+check("No ambient service configuration", risky.length === 0);
+check("Installed runtime dependencies", ["pg","@azure/storage-blob"].every(p=>fs.existsSync(path.join(root,"node_modules",p,"package.json"))));
+const portFree = await new Promise(resolve => {
+ const probe = net.createServer();
+ probe.once("error",()=>resolve(false));
+ probe.listen(3003,"127.0.0.1",()=>probe.close(()=>resolve(true)));
+});
+check("Loopback port 3003 available",portFree);
+console.table(report);
+if(risky.length) console.log("Ambient configuration variable names only:",risky.join(", "));
+console.log("No application imported; no database, migration, provider or application startup performed.");
+console.log("Runtime launch remains gated pending provider isolation and synthetic authentication verification.");
+if(blockers.length) process.exitCode=1;
