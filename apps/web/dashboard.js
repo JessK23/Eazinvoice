@@ -3524,14 +3524,18 @@ function renderMainReportCharts() {
       poCount: 0,
     }));
     renderLiveBarChart(mainRevenueChart, buckets.slice(-6), "revenue", { tone: "revenue" });
+    renderLiveBarChart(document.getElementById("homeRevenueChart"), buckets.slice(-6), "revenue", { tone: "revenue" });
     renderLiveBarChart(mainProfitChart, buckets.slice(-6), "profit", { tone: "profit" });
+    renderLiveBarChart(document.getElementById("homeProfitChart"), buckets.slice(-6), "profit", { tone: "profit" });
     return;
   }
   const invoices = selectedPeriodInvoices(createdInvoicesOnly(dashboardInvoices));
   const purchaseOrders = selectedPeriodPurchaseOrders(activeCreatedPurchaseOrders());
   const buckets = buildMonthlyBuckets(invoices, purchaseOrders, recentMonthKeys(6));
   renderLiveBarChart(mainRevenueChart, buckets.slice(-6), "revenue", { tone: "revenue" });
+    renderLiveBarChart(document.getElementById("homeRevenueChart"), buckets.slice(-6), "revenue", { tone: "revenue" });
   renderLiveBarChart(mainProfitChart, buckets.slice(-6), "profit", { tone: "profit" });
+    renderLiveBarChart(document.getElementById("homeProfitChart"), buckets.slice(-6), "profit", { tone: "profit" });
 }
 
 function renderReportTable(headers, rows) {
@@ -4170,6 +4174,8 @@ function renderRecentActivity(invoices, companies) {
   recentActivity.innerHTML = [...recentInvoices, ...recentCompanies].length
     ? [...recentInvoices, ...recentCompanies].join("")
     : "<p>No activity yet. Create your first invoice to start the timeline.</p>";
+  const homeActivity = document.getElementById("homeRecentActivity");
+  if (homeActivity) homeActivity.replaceChildren(...Array.from(recentActivity.childNodes, node => node.cloneNode(true)));
 }
 
 function renderBusinessProfiles(companies) {
