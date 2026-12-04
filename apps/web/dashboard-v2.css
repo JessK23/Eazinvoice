@@ -1,0 +1,48 @@
+/* V2 authenticated shell and finance cockpit; no public or document scope. */
+html[data-eaz-theme] body:has(#appShell){margin:0;background:var(--eaz-app-workspace);font-size:14px}
+html[data-eaz-theme] body:has(#appShell)>.topbar{position:sticky;top:0;z-index:40;min-height:64px;height:auto;padding:10px 24px 10px 260px;background:#fff;border-bottom:1px solid #e1e6ef;box-shadow:none;display:flex;align-items:center;justify-content:flex-end}
+html[data-eaz-theme] body:has(#appShell)>.topbar>.brand{display:none}
+html[data-eaz-theme] body:has(#appShell)>.topbar .topnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-eaz-theme] #appShell{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;min-height:calc(100vh - 64px)}
+html[data-eaz-theme] #appShell[hidden],html[data-eaz-theme] #appShell [hidden]{display:none!important}
+html[data-eaz-theme] #appShell>.sidebar{position:fixed;inset:0 auto 0 0;width:240px;max-width:none;height:100dvh;overflow:auto;z-index:50;padding:20px 14px;box-sizing:border-box;scrollbar-width:thin}
+html[data-eaz-theme] #appShell>.sidebar .brand{margin:0 0 22px;gap:10px}
+html[data-eaz-theme] #appShell>.sidebar .mark{width:42px;height:42px;min-width:42px}
+html[data-eaz-theme] #appShell>.sidebar .nav{display:flex;flex-direction:column;gap:3px}
+html[data-eaz-theme] #appShell .nav-section-label{font-size:10px;letter-spacing:.09em;margin:14px 8px 4px;color:#c5d1e3}
+html[data-eaz-theme] #appShell .sidebar :is(.nav-item,.nav-subitem){display:flex;align-items:center;gap:10px;min-height:38px;padding:9px 10px;font-size:13px;text-decoration:none;line-height:1.35;box-sizing:border-box}
+html[data-eaz-theme] #appShell .sidebar .nav-subitems{padding:3px 0 3px 14px}
+html[data-eaz-theme] #appShell .sidebar .nav-item.active{box-shadow:inset 3px 0 var(--eaz-app-accent)}
+html[data-eaz-theme] #appShell .sidebar .nav-item:hover{transform:none}
+html[data-eaz-theme] #appShell>.main{grid-column:2;display:block;min-width:0;padding:20px 24px;background:var(--eaz-app-workspace)}
+html[data-eaz-theme] #appShell #tierIndicatorBanner{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:0!important;height:auto!important;max-height:none;padding:10px 14px;margin:0 0 12px;border-radius:9px;background:var(--eaz-app-soft);box-shadow:none;font-size:12px}
+html[data-eaz-theme] #appShell .app-context-bar{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px;min-height:0!important;height:auto!important;padding:12px 16px;margin:0 0 20px;border-radius:12px;box-shadow:none}
+html[data-eaz-theme] #appShell .app-context-bar>div{min-height:0!important;height:auto!important;padding:0 10px;border:0;background:none;box-shadow:none}
+html[data-eaz-theme] #appShell .app-context-bar strong{font-size:14px}
+html[data-eaz-theme] #appShell .app-context-bar small{font-size:11px}
+html[data-eaz-theme] #dashboard-home{background:none;border:0;box-shadow:none;padding:0;display:grid;gap:16px;min-height:0}
+html[data-eaz-theme] #dashboard-home .dashboard-head{margin:0;align-items:center;gap:12px}
+html[data-eaz-theme] #dashboard-home h1{font-size:26px;line-height:1.2;margin:0;color:#14243b}
+html[data-eaz-theme] #dashboard-home .dashboard-head .pill{display:none}
+html[data-eaz-theme] #dashboard-home .dashboard-search{display:flex;gap:10px;flex-wrap:wrap;width:auto}
+html[data-eaz-theme] #dashboard-home .primary{background:var(--eaz-app-primary);color:white;border:0;border-radius:8px}
+html[data-eaz-theme] #dashboard-home .finance-cockpit{display:grid;gap:14px;background:none;border:0;box-shadow:none;padding:0}
+html[data-eaz-theme] #dashboard-home .finance-cockpit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html[data-eaz-theme] #dashboard-home :is(.finance-signal-card,.metric-card){background:#fff;border:1px solid #e0e6ee;border-radius:12px;box-shadow:0 2px 6px #10243b08;padding:16px;min-height:104px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+html[data-eaz-theme] #dashboard-home :is(.finance-signal-card,.metric-card) strong{font-size:clamp(16px,1.5vw,24px);font-variant-numeric:tabular-nums;color:#14243b}
+html[data-eaz-theme] #dashboard-home .finance-signal-card small{font-size:11px;color:#526071}
+html[data-eaz-theme] #dashboard-home .metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+html[data-eaz-theme] #dashboard-home .v2-insights{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+html[data-eaz-theme] #dashboard-home .v2-panel{min-width:0;background:white;border:1px solid #e0e6ee;border-radius:12px;padding:16px;box-shadow:0 2px 6px #10243b08}
+html[data-eaz-theme] #dashboard-home .v2-panel h2{font-size:16px;margin:0 0 12px}
+html[data-eaz-theme] #dashboard-home .v2-panel .quick-actions{display:grid;grid-template-columns:1fr;gap:8px;margin:0}
+html[data-eaz-theme] #dashboard-home .v2-panel .quick-actions a{background:white;color:var(--eaz-app-primary);border:1px solid #e0e6ee;text-align:left;border-radius:8px;padding:10px}
+html[data-eaz-theme] #dashboard-home .v2-panel .live-bar-chart{min-height:150px;overflow:auto}
+html[data-eaz-theme] #dashboard-home .v2-panel .live-chart-track{height:110px}
+html[data-eaz-theme] #dashboard-home .finance-readiness-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html[data-eaz-theme] #dashboard-home .first-run-panel{background:white;border:1px solid #e0e6ee;border-radius:12px;padding:16px;margin:0}
+html[data-eaz-theme] #dashboard-home .v2-panel .invoice-card{padding:10px 0;border-bottom:1px solid #e0e6ee;box-shadow:none}
+html[data-eaz-theme] #appShell .v2-icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html[data-eaz-theme] #appShell .finance-signal-card .v2-icon{width:24px;height:24px;color:var(--eaz-app-primary)}
+@media(max-width:1040px){html[data-eaz-theme] body:has(#appShell)>.topbar{padding:10px 16px}html[data-eaz-theme] #appShell{grid-template-columns:1fr}html[data-eaz-theme] #appShell>.sidebar{position:relative;width:auto;height:auto;max-height:42vh;grid-column:1;z-index:1}html[data-eaz-theme] #appShell>.main{grid-column:1;padding:16px}html[data-eaz-theme] #appShell .app-context-bar{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-eaz-theme] #dashboard-home .finance-cockpit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){html[data-eaz-theme] #dashboard-home :is(.v2-insights,.finance-readiness-board){grid-template-columns:1fr}html[data-eaz-theme] #dashboard-home .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-eaz-theme] #dashboard-home .dashboard-head{display:block}html[data-eaz-theme] #dashboard-home .dashboard-search{margin-top:12px}html[data-eaz-theme] #appShell .app-context-bar{grid-template-columns:1fr}}
