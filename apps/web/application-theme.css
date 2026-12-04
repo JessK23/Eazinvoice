@@ -1,0 +1,21 @@
+/* Authenticated dashboard opt-in only. Existing workflow and entitlement markup remains authoritative. */
+html[data-eaz-theme-scope="application"][data-eaz-theme] body{background:var(--eaz-app-workspace)}
+html[data-eaz-theme] #appShell .sidebar{background:var(--eaz-app-nav);color:#fff}
+html[data-eaz-theme] #appShell .sidebar .nav-item:not([hidden]),html[data-eaz-theme] #appShell .sidebar .nav-subitem:not([hidden]){background:transparent;color:#fff;border-color:transparent;box-shadow:none;border-radius:8px}
+html[data-eaz-theme] #appShell .sidebar .nav-item.active,html[data-eaz-theme] #appShell .sidebar .nav-subitem.active{background:var(--eaz-app-soft);color:var(--eaz-app-nav);font-weight:650}
+html[data-eaz-theme] #appShell .sidebar .nav-item:hover,html[data-eaz-theme] #appShell .sidebar .nav-subitem:hover{background:var(--eaz-app-soft);color:var(--eaz-app-nav)}
+html[data-eaz-theme] #appShell .sidebar .nav-item-toggle::after{color:inherit;background:transparent}
+html[data-eaz-theme] #appShell .sidebar .mark{background:white;border-radius:8px}
+html[data-eaz-theme] #appShell .main{background:var(--eaz-app-workspace)}
+html[data-eaz-theme] #appShell .app-context-bar{border-color:#d8e0ea;background:white}
+html[data-eaz-theme] #appShell .eaz-button--primary{background:var(--eaz-app-nav);color:white}
+#eazAppearanceDialog{width:min(620px,94vw);max-height:90vh;overflow:auto;border:1px solid #d8e0ea;border-radius:16px;padding:24px;background:white;color:#111827}
+#eazAppearanceDialog::backdrop{background:#10182880}
+#eazAppearanceDialog .appearance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+#eazAppearanceDialog button{font:inherit;min-height:44px;cursor:pointer}
+#eazAppearanceDialog .appearance-choice{background:white;color:#111827;border:1px solid #d8e0ea;border-radius:10px;padding:12px;text-align:left}
+#eazAppearanceDialog .appearance-choice[aria-pressed=true]{outline:2px solid var(--eaz-app-nav);background:var(--eaz-app-soft)}
+#eazAppearanceDialog .appearance-swatches{display:flex;height:24px;border-radius:5px;overflow:hidden;margin-bottom:8px}
+#eazAppearanceDialog .appearance-swatches span{flex:1}
+#eazAppearanceDialog button:focus-visible,#eazAppearanceButton:focus-visible{outline:3px solid #155eef;outline-offset:3px}
+@media(max-width:600px){#eazAppearanceDialog .appearance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
