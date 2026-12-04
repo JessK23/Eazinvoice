@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./sidebar-fix.css?v=20260724-sidebar-contrast-1" />
   <script src="./nav.js?v=20260614-responsive-menu" defer></script>
   <link rel="stylesheet" href="./application-theme.css?v=design07-r1" />
+  <link rel="stylesheet" href="./dashboard-v2.css?v=1" />
 </head>
 <body>
   <header class="topbar">
@@ -50,19 +51,19 @@
       </div>
       <nav class="nav nav-groups" aria-label="EazInvoice workspace navigation">
         <div class="nav-section-label">My Workspace</div>
-        <a class="nav-item active" href="/apps/web/dashboard.html" data-page-link="home">Dashboard</a>
+        <a class="nav-item active" href="/apps/web/dashboard.html" data-page-link="home"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v11H3z M9 21v-7h6v7"/></svg>Dashboard</a>
 
         <div class="nav-section-label">Command Center</div>
-        <a class="nav-item nav-item-featured" href="/apps/web/dashboard.html#ai-agent" data-page-link="ai-agent">AI Agent</a>
-        <a id="adminOperationsSideLink" class="nav-item" href="/apps/web/dashboard.html#admin-operations" data-page-link="admin-operations" hidden>Admin Operations</a>
+        <a class="nav-item nav-item-featured" href="/apps/web/dashboard.html#ai-agent" data-page-link="ai-agent"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5 M4 19h16 M8 15l4-5 4 2 4-7"/></svg>AI Agent</a>
+        <a id="adminOperationsSideLink" class="nav-item" href="/apps/web/dashboard.html#admin-operations" data-page-link="admin-operations" hidden><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h8 M8 13h8"/></svg>Admin Operations</a>
 
         <div class="nav-section-label">Reports</div>
-        <a class="nav-item" href="/apps/web/dashboard.html#reports" data-page-link="reports">Reports</a>
+        <a class="nav-item" href="/apps/web/dashboard.html#reports" data-page-link="reports"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z M7 7V4h10v3"/></svg>Reports</a>
 
         <div class="nav-section-label">Sales</div>
-        <a class="nav-item" href="/apps/web/dashboard.html#invoices" data-page-link="invoices">Invoices and Payments</a>
+        <a class="nav-item" href="/apps/web/dashboard.html#invoices" data-page-link="invoices"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18 M12 3v18"/></svg>Invoices and Payments</a>
         <details class="nav-group">
-          <summary class="nav-item nav-item-toggle">Customers and Credits</summary>
+          <summary class="nav-item nav-item-toggle"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 10h16"/></svg>Customers and Credits</summary>
           <div class="nav-subitems">
             <a class="nav-subitem" href="/apps/web/dashboard.html#customers" data-page-link="customers">Customers</a>
             <a class="nav-subitem" href="/apps/web/dashboard.html#report-invoices" data-page-link="report-invoices">A/R and Ageing</a>
@@ -71,9 +72,9 @@
         </details>
 
         <div class="nav-section-label">Purchases</div>
-        <a class="nav-item" href="/apps/web/dashboard.html#purchase-orders" data-page-link="purchase-orders">Purchases and Payables</a>
+        <a class="nav-item" href="/apps/web/dashboard.html#purchase-orders" data-page-link="purchase-orders"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v11H3z M9 21v-7h6v7"/></svg>Purchases and Payables</a>
         <details class="nav-group">
-          <summary class="nav-item nav-item-toggle">Vendors and Bills</summary>
+          <summary class="nav-item nav-item-toggle"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5 M4 19h16 M8 15l4-5 4 2 4-7"/></svg>Vendors and Bills</summary>
           <div class="nav-subitems">
             <a class="nav-subitem" href="/apps/web/dashboard.html#vendors" data-page-link="vendors">Vendors</a>
             <a class="nav-subitem" href="/apps/web/dashboard.html#vendor-bills" data-page-link="vendor-bills">Vendor Bills</a>
@@ -85,7 +86,7 @@
 
         <div class="nav-section-label">Accounting</div>
         <details class="nav-group" open>
-          <summary class="nav-item nav-item-toggle">Books and Statements</summary>
+          <summary class="nav-item nav-item-toggle"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h8 M8 13h8"/></svg>Books and Statements</summary>
           <div class="nav-subitems">
             <a class="nav-subitem" href="/apps/web/dashboard.html#accounting" data-page-link="accounting">Accounting Overview</a>
             <a class="nav-subitem" href="/apps/web/dashboard.html#accounting" data-page-link="accounting">Chart and Trial Balance</a>
@@ -99,7 +100,7 @@
 
         <div class="nav-section-label">Banking</div>
         <details class="nav-group">
-          <summary class="nav-item nav-item-toggle">Bank and Cash</summary>
+          <summary class="nav-item nav-item-toggle"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z M7 7V4h10v3"/></svg>Bank and Cash</summary>
           <div class="nav-subitems">
             <a class="nav-subitem" href="/apps/web/dashboard.html#banking" data-page-link="banking">Banking Overview</a>
             <a class="nav-subitem" href="/apps/web/dashboard.html#accounting" data-page-link="accounting" data-nav-owner="accounting" data-owner-decision="accounting-book">Bank Book</a>
@@ -110,7 +111,7 @@
 
         <div class="nav-section-label">Compliance</div>
         <details class="nav-group">
-          <summary class="nav-item nav-item-toggle">GST and TDS</summary>
+          <summary class="nav-item nav-item-toggle"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18 M12 3v18"/></svg>GST and TDS</summary>
           <div class="nav-subitems">
             <a class="nav-subitem" href="/apps/web/dashboard.html#report-gst" data-page-link="report-gst">GST Position</a>
             <a class="nav-subitem" href="/apps/web/dashboard.html#report-compliance" data-page-link="report-compliance">Obligations and Calendar</a>
@@ -121,7 +122,7 @@
 
         <div class="nav-section-label">Business</div>
         <details class="nav-group" id="businessWorkspaceNavGroup">
-          <summary class="nav-item nav-item-toggle">Workspace and Governance</summary>
+          <summary class="nav-item nav-item-toggle"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 10h16"/></svg>Workspace and Governance</summary>
           <div class="nav-subitems">
             <a class="nav-subitem" href="/apps/web/dashboard.html#business-workspace" data-page-link="business-workspace">Workspace Overview</a>
             <a class="nav-subitem" href="/apps/web/dashboard.html#business-profiles" data-page-link="business-profiles">Business Profiles</a>
@@ -134,8 +135,8 @@
             <a class="nav-subitem" href="/apps/web/dashboard.html#business-workspace" data-page-link="business-workspace" data-workspace-target="workspace-audit-trail">Audit Trail</a>
           </div>
         </details>
-        <a class="nav-item" href="/apps/web/dashboard.html#subscription" data-page-link="subscription">Subscription and Billing</a>
-        <a class="nav-item" href="/apps/web/dashboard.html#help" data-page-link="help">Help and Manuals</a>
+        <a class="nav-item" href="/apps/web/dashboard.html#subscription" data-page-link="subscription"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v11H3z M9 21v-7h6v7"/></svg>Subscription and Billing</a>
+        <a class="nav-item" href="/apps/web/dashboard.html#help" data-page-link="help"><svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5 M4 19h16 M8 15l4-5 4 2 4-7"/></svg>Help and Manuals</a>
       </nav>
       <div class="plan-card">
         <div class="plan-label">Free Plan</div>
@@ -269,25 +270,13 @@
         <div class="dashboard-head">
           <div>
             <span class="pill blue">MSME workspace</span>
-            <h1>Workspace Dashboard</h1>
+            <h1>Financial Dashboard</h1>
           </div>
           <div class="dashboard-search">
             <input id="dashboardSearch" placeholder="Search invoices, customers, payments" />
           <a class="primary" href="/apps/web/invoice.html">Create New Invoice</a>
           </div>
         </div>
-        <section id="firstRunSetupPanel" class="first-run-panel" aria-labelledby="firstRunTitle">
-          <div class="panel-head compact-head">
-            <div>
-              <span class="pill gold">First-run setup</span>
-              <h2 id="firstRunTitle">Start With The Next Useful Action</h2>
-              <p class="hint">This checklist uses saved records only; invoice, tax, payment, and accounting outcomes still come from the backend.</p>
-            </div>
-            <a class="ghost small" href="/apps/web/onboarding.html">Open Setup</a>
-          </div>
-          <div id="firstRunChecklist" class="setup-checklist" aria-live="polite"></div>
-          <div id="dailyActionBand" class="dashboard-daily-actions" aria-label="Daily actions"></div>
-        </section>
         <section class="finance-cockpit" aria-labelledby="financeCockpitTitle">
           <div class="panel-head compact-head">
             <div>
@@ -299,26 +288,48 @@
           </div>
           <div class="finance-cockpit-grid">
             <article class="finance-signal-card">
-              <span>Profit/Loss</span>
+              <svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5 M4 19h16 M8 15l4-5 4 2 4-7"/></svg><span>Profit/Loss</span>
               <strong id="p22ProfitMetric">INR 0.00</strong>
               <small id="p22ProfitHint">Waiting for backend summary</small>
             </article>
             <article class="finance-signal-card">
-              <span>Receivables</span>
+              <svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h8 M8 13h8"/></svg><span>Receivables</span>
               <strong id="p22ReceivablesMetric">INR 0.00</strong>
               <small id="p22ReceivablesHint">Customer money outstanding</small>
             </article>
             <article class="finance-signal-card">
-              <span>Payables</span>
+              <svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z M7 7V4h10v3"/></svg><span>Payables</span>
               <strong id="p22PayablesMetric">INR 0.00</strong>
               <small id="p22PayablesHint">Vendor money outstanding</small>
             </article>
             <article class="finance-signal-card">
-              <span>GST Position</span>
+              <svg class="v2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 10h16"/></svg><span>GST Position</span>
               <strong id="p22GstMetric">INR 0.00</strong>
               <small id="p22GstHint">Output less input GST</small>
             </article>
           </div>
+        </section>
+        <div class="metric-grid">
+          <article class="metric-card"><span>Total invoices</span><strong id="totalInvoices">0</strong></article>
+          <article class="metric-card"><span>Paid amount</span><strong id="paidAmount">INR 0.00</strong></article>
+          <article class="metric-card"><span>Unpaid amount</span><strong id="unpaidAmount">INR 0.00</strong></article>
+          <article class="metric-card"><span>Overdue</span><strong id="overdueCount">0</strong></article>
+          <article class="metric-card"><span>Revenue this month</span><strong id="monthlyRevenue">INR 0.00</strong></article>
+          <article class="metric-card"><span>Pending payments</span><strong id="pendingPayments">0</strong></article>
+        </div>
+
+        <div class="v2-insights">
+          <section class="v2-panel"><h2>Monthly Growth</h2><div id="homeRevenueChart" class="live-bar-chart"></div><h2>Profit Trend</h2><div id="homeProfitChart" class="live-bar-chart compact"></div><a href="/apps/web/dashboard.html#reports" data-page-link="reports">View reports</a></section>
+          <section class="v2-panel"><h2>Quick Actions</h2>        <div class="quick-actions">
+          <a href="/apps/web/invoice.html">Create Invoice</a>
+          <a href="/apps/web/invoice.html?type=gst">Create GST Invoice</a>
+          <span class="quick-action-disabled" title="Quotation workflow is paused until the backend quotation model is implemented.">Quotation Coming Later</span>
+          <a href="/apps/web/invoice.html?type=po">Create Purchase Order</a>
+          <a href="/apps/web/dashboard.html#customers" data-page-link="customers">Add Customer</a>
+          <a href="/apps/web/invoice.html#itemsStep">Add Item</a>
+        </div></section>
+        </div>
+        <section class="v2-panel"><h2>Recent Activity</h2><div id="homeRecentActivity" class="list" aria-live="polite">Waiting for account data.</div></section>
           <div class="finance-readiness-board">
             <article>
               <strong>Owner Actions</strong>
@@ -333,23 +344,18 @@
               <div id="p22ComplianceReadinessList" class="readiness-list"></div>
             </article>
           </div>
+        <section id="firstRunSetupPanel" class="first-run-panel" aria-labelledby="firstRunTitle">
+          <div class="panel-head compact-head">
+            <div>
+              <span class="pill gold">First-run setup</span>
+              <h2 id="firstRunTitle">Start With The Next Useful Action</h2>
+              <p class="hint">This checklist uses saved records only; invoice, tax, payment, and accounting outcomes still come from the backend.</p>
+            </div>
+            <a class="ghost small" href="/apps/web/onboarding.html">Open Setup</a>
+          </div>
+          <div id="firstRunChecklist" class="setup-checklist" aria-live="polite"></div>
+          <div id="dailyActionBand" class="dashboard-daily-actions" aria-label="Daily actions"></div>
         </section>
-        <div class="metric-grid">
-          <article class="metric-card"><span>Total invoices</span><strong id="totalInvoices">0</strong></article>
-          <article class="metric-card"><span>Paid amount</span><strong id="paidAmount">INR 0.00</strong></article>
-          <article class="metric-card"><span>Unpaid amount</span><strong id="unpaidAmount">INR 0.00</strong></article>
-          <article class="metric-card"><span>Overdue</span><strong id="overdueCount">0</strong></article>
-          <article class="metric-card"><span>Revenue this month</span><strong id="monthlyRevenue">INR 0.00</strong></article>
-          <article class="metric-card"><span>Pending payments</span><strong id="pendingPayments">0</strong></article>
-        </div>
-        <div class="quick-actions">
-          <a href="/apps/web/invoice.html">Create Invoice</a>
-          <a href="/apps/web/invoice.html?type=gst">Create GST Invoice</a>
-          <span class="quick-action-disabled" title="Quotation workflow is paused until the backend quotation model is implemented.">Quotation Coming Later</span>
-          <a href="/apps/web/invoice.html?type=po">Create Purchase Order</a>
-          <a href="/apps/web/dashboard.html#customers" data-page-link="customers">Add Customer</a>
-          <a href="/apps/web/invoice.html#itemsStep">Add Item</a>
-        </div>
       </section>
       <section id="reports" class="panel dashboard-page" data-dashboard-page="reports" data-surface-owner="reports" data-surface-purpose="report-consumption" hidden>
         <div class="dashboard-head">
