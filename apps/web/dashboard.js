@@ -1,10 +1,13 @@
 ﻿import { apiClient, clearToken, money, mountAdminPlanPreview, requireSession } from "./common.js?v=20260924-oauth-cleanup";
 import { getProfileSetupState, showProfileSetupDialog } from "./profile-setup.js?v=20260920-stage2a";
 
+import { mountApplicationAppearance } from "./application-appearance.js?v=design07-r1";
+
 const sessionContext = await requireSession();
 const token = sessionContext?.token;
 const currentUser = sessionContext?.session?.user;
 if (!token) throw new Error("Authentication required");
+mountApplicationAppearance(currentUser);
 mountAdminPlanPreview(sessionContext);
 document.getElementById("appShell")?.removeAttribute("hidden");
 
