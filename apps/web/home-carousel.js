@@ -14,6 +14,16 @@
   let timer = null;
   let pointerStart = null;
   let interactionPaused = false;
+  let focusPaused = false;
+  let manualPaused = false;
+  if (!slides.length) return;
+  const pause = document.createElement('button');
+  pause.type = 'button';
+  pause.textContent = 'Pause slides';
+  pause.setAttribute('aria-pressed','false');
+  pause.style.cssText = 'position:absolute;right:16px;bottom:12px;z-index:5;background:#061a3a;color:white;border:1px solid #ffffff80;border-radius:6px;padding:8px 12px;min-height:44px';
+  carousel.append(pause);
+  pause.addEventListener('click',()=>{manualPaused=!manualPaused;pause.textContent=manualPaused?'Resume slides':'Pause slides';pause.setAttribute('aria-pressed',String(manualPaused));startRotation();});
 
   function normalize(index) {
     return (index + slides.length) % slides.length;
@@ -55,7 +65,7 @@
 
   function startRotation() {
     stopRotation();
-    if (reducedMotion.matches || interactionPaused || slides.length < 2) return;
+    if (reducedMotion.matches || interactionPaused || focusPaused || manualPaused || document.hidden || pointerStart !== null || slides.length < 2) return;
     timer = window.setInterval(() => showSlide(activeIndex + 1, { announce: false }), 6000);
   }
 
@@ -94,24 +104,29 @@
     interactionPaused = false;
     startRotation();
   });
-  carousel.addEventListener("focusin", stopRotation);
+  carousel.addEventListener("focusin", () => { focusPaused = true; stopRotation(); });
   carousel.addEventListener("focusout", (event) => {
     if (event.relatedTarget instanceof Node && carousel.contains(event.relatedTarget)) return;
+    focusPaused = false;
     startRotation();
   });
 
   carousel.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "mouse") return;
-    pointerStart = event.clientX;
+    if (!event.isPrimary || event.button !== 0 || event.target.closest("a,button,input,select,textarea,[role=button]")) return;
+    pointerStart = {x:event.clientX,y:event.clientY,id:event.pointerId};
     stopRotation();
   });
   carousel.addEventListener("pointerup", (event) => {
     if (pointerStart === null) return;
-    const distance = event.clientX - pointerStart;
+    if (event.pointerId !== pointerStart.id) return;
+    const distance = event.clientX - pointerStart.x;
+    const vertical = event.clientY - pointerStart.y;
     pointerStart = null;
-    if (Math.abs(distance) >= 48) select(activeIndex + (distance < 0 ? 1 : -1));
+    if (Math.abs(distance) >= 48 && Math.abs(distance) > Math.abs(vertical)) select(activeIndex + (distance < 0 ? 1 : -1));
+    else if (Math.abs(distance) < 8 && Math.abs(vertical) < 8 && !event.target.closest("a,button,input,select,textarea,[role=button]")) select(activeIndex + 1);
     else startRotation();
   });
+  carousel.addEventListener("pointerleave", () => { pointerStart = null; startRotation(); });
   carousel.addEventListener("pointercancel", () => {
     pointerStart = null;
     startRotation();
