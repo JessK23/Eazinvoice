@@ -13,7 +13,7 @@ for (const key of Object.keys(process.env)) {
   if (!/^(SystemRoot|WINDIR|PATH|TEMP|TMP|HOME|USERPROFILE|APPDATA|LOCALAPPDATA|COMSPEC|PATHEXT)$/i.test(key)) delete process.env[key];
 }
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(),"eazinvoice-design07-"));
-Object.assign(process.env,{NODE_ENV:"test",EAZINVOICE_STORAGE:"json",EAZINVOICE_DATA_DIR:scratch,EAZINVOICE_UPLOADS_DIR:path.join(scratch,"uploads"),PUBLIC_APP_URL:"http://127.0.0.1:3003",PUBLIC_BASE_URL:"http://127.0.0.1:3003",RECURRING_SCHEDULER_ENABLED:"false",BUSINESS_NOTIFICATION_SCHEDULER_ENABLED:"false",PROVIDER_RECOVERY_SCHEDULER_ENABLED:"false",ADMIN_ACCESS_KEY:crypto.randomBytes(32).toString("hex")});
+Object.assign(process.env,{NODE_ENV:"test",EMAIL_OTP_EXPIRES_SECONDS:"180",EAZINVOICE_STORAGE:"json",EAZINVOICE_DATA_DIR:scratch,EAZINVOICE_UPLOADS_DIR:path.join(scratch,"uploads"),PUBLIC_APP_URL:"http://127.0.0.1:3003",PUBLIC_BASE_URL:"http://127.0.0.1:3003",RECURRING_SCHEDULER_ENABLED:"false",BUSINESS_NOTIFICATION_SCHEDULER_ENABLED:"false",PROVIDER_RECOVERY_SCHEDULER_ENABLED:"false",ADMIN_ACCESS_KEY:crypto.randomBytes(32).toString("hex")});
 process.chdir(root);
 // No environment classification: existing loader will not load .env.example.
 globalThis.fetch = async () => { throw new Error("Outbound fetch disabled in synthetic preview"); };
@@ -39,6 +39,25 @@ server.on("request",(req,res)=>{
    res.writeHead(403,{"Content-Type":"application/json"});res.end(JSON.stringify({error:"Unavailable in restricted synthetic preview"}));return;
  }
  res.setHeader("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; frame-src 'none'; object-src 'none'; form-action 'self'; base-uri 'self'");
+ if(url.pathname==="/auth/email-otp/request" && req.method==="POST"){
+   const end=res.end;
+   res.end=function(chunk,...args){
+     try {
+       const payload=JSON.parse(Buffer.isBuffer(chunk)?chunk.toString("utf8"):String(chunk));
+       if(payload.email===email && /^\d{6}$/.test(String(payload.devOtp||""))) console.log("Synthetic login OTP:",payload.devOtp);
+       if(Object.hasOwn(payload,"devOtp")){
+         delete payload.devOtp;
+         const body=JSON.stringify(payload);
+         if(!res.headersSent) res.removeHeader("Content-Length");
+         // Existing handler may already have written Content-Length; preserve byte length with JSON whitespace.
+         const original=Buffer.byteLength(chunk);
+         const padded=body+" ".repeat(Math.max(0,original-Buffer.byteLength(body)));
+         return end.call(this,padded,...args);
+       }
+     } catch {}
+     return end.call(this,chunk,...args);
+   };
+ }
  handler(req,res);
 });
 server.once("error",()=>{console.error("Preview startup failed");process.exitCode=1;});
