@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic foundation response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "companyId",
+    "moduleId",
+    "state"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "companyId": {
+      "enum": [
+        "fixture-a",
+        "fixture-b"
+      ]
+    },
+    "moduleId": {
+      "enum": [
+        "dashboard",
+        "ai",
+        "sales",
+        "purchases",
+        "inventory",
+        "finance",
+        "accounting",
+        "banking",
+        "reports",
+        "tax",
+        "tasks",
+        "documents",
+        "settings",
+        "account",
+        "help"
+      ]
+    },
+    "state": {
+      "enum": [
+        "loading",
+        "empty",
+        "denied",
+        "offline",
+        "error",
+        "ready"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 300
+    }
+  }
+}
