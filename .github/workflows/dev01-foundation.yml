@@ -94,14 +94,14 @@ jobs:
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
           ls -l /dev/kvm
           test -r /dev/kvm && test -w /dev/kvm
-          "$ANDROID_HOME/emulator/emulator" -accel-check
+          # The emulator runner installs the emulator before executing its script.
       - name: Android emulator smoke acceptance
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
           arch: x86_64
           target: google_apis
-          script: bash apps/android-next/acceptance/smoke.sh
+          script: '"$ANDROID_HOME/emulator/emulator" -accel-check && bash apps/android-next/acceptance/smoke.sh'
       - uses: actions/upload-artifact@v6
         if: always()
         with:
