@@ -14,6 +14,6 @@ test("fixture dashboard, navigation, company and appearance",async({page})=>{
  await page.getByRole("button",{name:"Royal Purple"}).click();
  await page.getByRole("button",{name:"Done"}).click();
  await page.reload();
- await expect(page.locator(".app")).toHaveCSS("--primary","#7C3AED");
+ await expect.poll(()=>page.locator(".app").evaluate(el=>getComputedStyle(el).getPropertyValue("--primary").trim().toUpperCase())).toBe("#7C3AED");
  expect(errors).toEqual([]);
 });
