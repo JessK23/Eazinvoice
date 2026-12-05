@@ -41,7 +41,10 @@ private fun Foundation() {
                     }
                 }
                 Text(page, style=MaterialTheme.typography.titleLarge)
-                Text(if(page=="Dashboard") "Illustrative workspace — $company" else "Module implementation pending")
+                val companyId = if(company=="Sample Company A") "fixture-a" else "fixture-b"
+                val moduleId = moduleIds[modules.indexOf(page)]
+                val response = validateFixtureResponse(mapOf("version" to 1,"companyId" to companyId,"moduleId" to moduleId,"state" to if(page=="Dashboard") "ready" else "empty"),companyId,moduleId)
+                WorkspaceState(response.state,if(page=="Dashboard") "Illustrative workspace — $company" else "Module implementation pending")
                 OutlinedTextField(value=search,onValueChange={search=it},label={Text("Search modules")},modifier=Modifier.fillMaxWidth(),singleLine=true)
                 LazyColumn(Modifier.weight(1f)) {
                     items(modules.filter { it.contains(search.trim(),ignoreCase=true) }) { name ->
