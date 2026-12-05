@@ -25,6 +25,16 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts
       - working-directory: apps/frontend-next
         run: npm ci --ignore-scripts
+      - name: Record dependency security findings
+        working-directory: apps/frontend-next
+        run: |
+          set +e
+          npm audit --json > dependency-audit.json
+          result=$?
+          set -e
+          node -e 'const a=require("./dependency-audit.json"); if(a.error || !a.metadata?.vulnerabilities) process.exit(2); console.log(a.metadata.vulnerabilities)'
+          exit "$result"
+        continue-on-error: true
       - working-directory: apps/frontend-next
         run: npm test
       - working-directory: apps/frontend-next
@@ -42,6 +52,7 @@ jobs:
             apps/frontend-next/package-lock.json
             apps/frontend-next/dist/
             apps/frontend-next/test-results/
+            apps/frontend-next/dependency-audit.json
   android:
     if: github.ref == 'refs/heads/development/dev-01-foundation'
     runs-on: ubuntu-24.04
