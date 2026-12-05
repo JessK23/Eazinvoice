@@ -29,8 +29,7 @@ jobs:
       - name: Browser runtime acceptance
         working-directory: apps/frontend-next
         run: |
-          npm exec --yes --package=@playwright/test@1.51.1 -- playwright install --with-deps chromium
-          npm install --no-save --package-lock=false --ignore-scripts @playwright/test@1.51.1
+          npx playwright install --with-deps chromium
           npx playwright test --config=playwright.foundation.config.ts
       - uses: actions/upload-artifact@v6
         with:
