@@ -3,6 +3,9 @@ on:
   push:
     branches: [development/dev-01-foundation]
   workflow_dispatch:
+concurrency:
+  group: dev01-foundation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -54,10 +57,25 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.9'
+          cache-read-only: false
       - working-directory: apps/android-next
-        run: gradle --no-daemon wrapper --gradle-version 8.9 --distribution-type bin
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if gradle --no-daemon --max-workers=2 wrapper --gradle-version 8.9 --distribution-type bin 2>&1 | tee "$RUNNER_TEMP/gradle-wrapper.log"; then exit 0; fi
+            if ! grep -q 'status code 429' "$RUNNER_TEMP/gradle-wrapper.log" || [ "$attempt" = 3 ]; then exit 1; fi
+            sleep "$((attempt * 90))"
+          done
+          exit 1
       - working-directory: apps/android-next
-        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon --max-workers=2 testDebugUnitTest assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"; then exit 0; fi
+            if ! grep -q 'status code 429' "$RUNNER_TEMP/gradle-build.log" || [ "$attempt" = 3 ]; then exit 1; fi
+            sleep "$((attempt * 90))"
+          done
+          exit 1
       - name: Enable KVM access
         run: |
           test -c /dev/kvm
@@ -77,6 +95,8 @@ jobs:
         with:
           name: dev01-android-wrapper-and-debug
           path: |
+            ${{ runner.temp }}/gradle-wrapper.log
+            ${{ runner.temp }}/gradle-build.log
             apps/android-next/gradlew
             apps/android-next/gradlew.bat
             apps/android-next/gradle/wrapper/
