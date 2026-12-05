@@ -17,3 +17,18 @@ test("fixture dashboard, navigation, company and appearance",async({page})=>{
  await expect.poll(()=>page.locator(".app").evaluate(el=>getComputedStyle(el).getPropertyValue("--primary").trim().toUpperCase())).toBe("#7C3AED");
  expect(errors).toEqual([]);
 });
+
+test("capture implemented dashboard visual evidence",async({page},testInfo)=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto("/");
+ await expect(page.getByRole("heading",{name:"Business dashboard"})).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath("desktop-classic.png"),fullPage:true,animations:"disabled"});
+ for(const theme of ["Emerald Executive","Midnight Gold","Slate & Teal","Royal Purple","Graphite"]){
+  await page.getByRole("button",{name:"Appearance",exact:true}).click();
+  await page.getByRole("button",{name:theme,exact:true}).click();
+  await page.getByRole("button",{name:"Done"}).click();
+  await page.screenshot({path:testInfo.outputPath(theme.toLowerCase().replace(/[^a-z]+/g,"-")+".png"),fullPage:true,animations:"disabled"});
+ }
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:testInfo.outputPath("mobile-web.png"),fullPage:true,animations:"disabled"});
+});
