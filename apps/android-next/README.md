@@ -1,0 +1,2 @@
+# Native Android fixture foundation
+Isolated application ID com.eazinvoice.foundation; never a replacement release. No INTERNET permission, backend URL, signing credentials or production configuration. Kotlin/Compose scaffold with synthetic company selection and 15 module destinations. JDK 17, SDK 35 and Gradle 8.9 proposed; wrapper not yet included. Build and device tests NOT EXECUTED. Six-theme integration, shared contract generation, official branding and release compatibility remain pending. Existing Android application untouched.
