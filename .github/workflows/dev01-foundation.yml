@@ -40,7 +40,7 @@ jobs:
   android:
     if: github.ref == 'refs/heads/development/dev-01-foundation'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
         with:
@@ -56,6 +56,13 @@ jobs:
         run: gradle --no-daemon wrapper --gradle-version 8.9 --distribution-type bin
       - working-directory: apps/android-next
         run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Android emulator smoke acceptance
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          script: bash apps/android-next/acceptance/smoke.sh
       - uses: actions/upload-artifact@v6
         with:
           name: dev01-android-wrapper-and-debug
