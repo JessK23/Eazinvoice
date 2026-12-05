@@ -26,7 +26,7 @@ jobs:
         run: npm test
       - working-directory: apps/frontend-next
         run: npm run build
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: dev01-web-lock-and-build
           path: |
@@ -51,7 +51,7 @@ jobs:
         run: gradle --no-daemon wrapper --gradle-version 8.9 --distribution-type bin
       - working-directory: apps/android-next
         run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: dev01-android-wrapper-and-debug
           path: |
