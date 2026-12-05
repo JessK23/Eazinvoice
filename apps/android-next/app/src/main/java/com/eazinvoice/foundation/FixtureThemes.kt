@@ -1,4 +1,5 @@
 package com.eazinvoice.foundation
+// Generated from design-tokens.json. Do not edit.
 import androidx.compose.ui.graphics.Color
 internal data class FixtureTheme(val id:String,val label:String,val nav:Color,val primary:Color,val accent:Color,val soft:Color,val workspace:Color)
 internal val fixtureThemes = listOf(
