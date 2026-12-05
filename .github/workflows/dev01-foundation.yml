@@ -1,0 +1,62 @@
+name: DEV-01 isolated foundation build
+on:
+  push:
+    branches: [development/dev-01-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    if: github.ref == 'refs/heads/development/dev-01-foundation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node packages/foundation-contracts/generate-themes.mjs --check
+      - working-directory: apps/frontend-next
+        run: npm install --package-lock-only --ignore-scripts
+      - working-directory: apps/frontend-next
+        run: npm ci --ignore-scripts
+      - working-directory: apps/frontend-next
+        run: npm test
+      - working-directory: apps/frontend-next
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev01-web-lock-and-build
+          path: |
+            apps/frontend-next/package-lock.json
+            apps/frontend-next/dist/
+  android:
+    if: github.ref == 'refs/heads/development/dev-01-foundation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - working-directory: apps/android-next
+        run: gradle --no-daemon wrapper --gradle-version 8.9 --distribution-type bin
+      - working-directory: apps/android-next
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev01-android-wrapper-and-debug
+          path: |
+            apps/android-next/gradlew
+            apps/android-next/gradlew.bat
+            apps/android-next/gradle/wrapper/
+            apps/android-next/app/build/outputs/apk/debug/
+            apps/android-next/app/build/test-results/testDebugUnitTest/
