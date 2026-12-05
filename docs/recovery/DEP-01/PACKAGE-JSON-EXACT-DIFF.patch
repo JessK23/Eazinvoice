@@ -1,0 +1,13 @@
+diff --git a/package.json b/package.json
+index 3ae743b..d170471 100644
+--- a/package.json
++++ b/package.json
+@@ -9,9 +9,11 @@
+     "db:check": "node scripts/postgres-check.mjs",
++    "db:preflight": "node scripts/migration-preflight.mjs --track=option-b-025-transition",
+     "db:migrate": "node scripts/postgres-check.mjs --migrate",
+     "deploy:render-predeploy": "node scripts/render-predeploy.mjs",
++    "deploy:render-app-predeploy": "node scripts/render-app-predeploy.mjs",
+@@ -33,6 +35,7 @@
+     "web:e2e:live": "playwright test --config=playwright.live.config.js",
++    "web:e2e:postgres": "playwright test --config=playwright.postgres.config.js",
