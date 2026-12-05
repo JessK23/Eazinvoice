@@ -25,7 +25,7 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts
       - working-directory: apps/frontend-next
         run: npm ci --ignore-scripts
-      - name: Record dependency security findings
+      - name: Enforce zero dependency vulnerabilities
         working-directory: apps/frontend-next
         run: |
           set +e
@@ -34,7 +34,6 @@ jobs:
           set -e
           node -e 'const a=require("./dependency-audit.json"); if(a.error || !a.metadata?.vulnerabilities) process.exit(2); console.log(a.metadata.vulnerabilities)'
           exit "$result"
-        continue-on-error: true
       - working-directory: apps/frontend-next
         run: npm test
       - working-directory: apps/frontend-next
@@ -116,3 +115,4 @@ jobs:
             apps/android-next/gradle/wrapper/
             apps/android-next/app/build/outputs/apk/debug/
             apps/android-next/app/build/test-results/testDebugUnitTest/
+            apps/android-next/app/build/acceptance/
