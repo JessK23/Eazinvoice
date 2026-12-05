@@ -1,0 +1,48 @@
+package com.eazinvoice.foundation
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+
+private val modules = listOf("Dashboard","Eazy AI","Sales & CRM","Purchases","Inventory","Financial Transactions","Accounting","Banking","Reports & Analytics","Tax & Compliance","Tasks & Approvals","Documents","Business Settings","My Account","Help & Support")
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { Foundation() }
+    }
+}
+@Composable
+private fun Foundation() {
+    var company by remember { mutableStateOf("Sample Company A") }
+    var page by remember { mutableStateOf("Dashboard") }
+    var search by remember { mutableStateOf("") }
+    MaterialTheme(colorScheme = lightColorScheme(primary=Color(0xFF0B2B64), secondary=Color(0xFFD39B16), background=Color(0xFFF6F8FC))) {
+        Surface(modifier=Modifier.fillMaxSize()) {
+            Column(Modifier.safeDrawingPadding().padding(16.dp)) {
+                Text("EazInvoice", style=MaterialTheme.typography.headlineMedium)
+                Text("Synthetic fixture • No live operations")
+                Row {
+                    listOf("Sample Company A","Sample Company B").forEach { name ->
+                        FilterChip(selected=company==name, onClick={company=name;page="Dashboard";search=""}, label={Text(name)}, modifier=Modifier.weight(1f))
+                    }
+                }
+                Text(page, style=MaterialTheme.typography.titleLarge)
+                Text(if(page=="Dashboard") "Illustrative workspace — $company" else "Module implementation pending")
+                OutlinedTextField(value=search,onValueChange={search=it},label={Text("Search modules")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+                LazyColumn(Modifier.weight(1f)) {
+                    items(modules.filter { it.contains(search.trim(),ignoreCase=true) }) { name ->
+                        TextButton(onClick={page=name;search=""},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) { Text(name) }
+                    }
+                }
+            }
+        }
+    }
+}
