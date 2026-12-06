@@ -41,6 +41,8 @@ The official Gradle 8.9 distribution checksum was retrieved as `d725d707bfabd4df
 - Android SDK directory exists at `C:\Users\Jess\AppData\Local\Android\Sdk`, with `adb` and `emulator` present, but API 35 `android.jar` and `sdkmanager` command-line tools were not found.
 - `ANDROID_HOME`/`ANDROID_SDK_ROOT`: unset.
 - Android unit/build/emulator acceptance: BLOCKED.
+- Local SDK recheck: explicit `adb` daemon start succeeded, but `adb devices -l` returned no connected devices; `emulator -list-avds` returned no configured AVDs.
+- Host SDK contains API 36/37 directories and build-tools 36.0.0, not the required API 35.
 
 ## Workflow change
 
@@ -60,3 +62,7 @@ No database migrations, backend checkpoint files, legacy application files, prod
 6. Commit and push only after all acceptance gates pass and authenticated Git access is available.
 
 DEV-02 is not started.
+
+## Published CI follow-up
+
+GitHub Actions run `47585615030` for commit `a8462afdceb124a874190fc128efeb0df2a5a56a` completed successfully. This confirms the hosted workflow, but does not replace local emulator or visual acceptance evidence.
