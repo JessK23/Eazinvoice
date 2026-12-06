@@ -22,8 +22,6 @@ jobs:
           node-version: '22'
       - run: node packages/foundation-contracts/generate-themes.mjs --check
       - working-directory: apps/frontend-next
-        run: npm install --package-lock-only --ignore-scripts
-      - working-directory: apps/frontend-next
         run: npm ci --ignore-scripts
       - name: Enforce zero dependency vulnerabilities
         working-directory: apps/frontend-next
@@ -64,28 +62,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: '8.9'
-          cache-read-only: false
       - working-directory: apps/android-next
         run: |
           set -o pipefail
-          for attempt in 1 2 3; do
-            if gradle --no-daemon --max-workers=2 wrapper --gradle-version 8.9 --distribution-type bin 2>&1 | tee "$RUNNER_TEMP/gradle-wrapper.log"; then exit 0; fi
-            if ! grep -q 'status code 429' "$RUNNER_TEMP/gradle-wrapper.log" || [ "$attempt" = 3 ]; then exit 1; fi
-            sleep "$((attempt * 90))"
-          done
-          exit 1
-      - working-directory: apps/android-next
-        run: |
-          set -o pipefail
-          for attempt in 1 2 3; do
-            if ./gradlew --no-daemon --max-workers=2 testDebugUnitTest assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"; then exit 0; fi
-            if ! grep -q 'status code 429' "$RUNNER_TEMP/gradle-build.log" || [ "$attempt" = 3 ]; then exit 1; fi
-            sleep "$((attempt * 90))"
-          done
-          exit 1
+          ./gradlew --no-daemon --max-workers=2 testDebugUnitTest assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
       - name: Enable KVM access
         run: |
           test -c /dev/kvm
