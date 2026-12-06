@@ -6,6 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -62,7 +66,7 @@ private fun Foundation() {
                 Surface(color=theme.nav, modifier=Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(horizontal=8.dp,vertical=4.dp),verticalAlignment=Alignment.CenterVertically) {
                         IconButton(onClick={menu=true}) { DashIcon("Menu",Color.White) }
-                        Text("EazInvoice",color=Color.White,fontWeight=FontWeight.Bold,style=MaterialTheme.typography.titleLarge,modifier=Modifier.weight(1f))
+                        Box(Modifier.weight(1f).padding(horizontal=4.dp),contentAlignment=Alignment.CenterStart) { Image(painterResource(R.drawable.eazinvoice_logo),contentDescription="EazInvoice — Money Managed Easy",modifier=Modifier.height(40.dp).background(Color.White,RoundedCornerShape(6.dp)).padding(4.dp),contentScale=ContentScale.Fit) }
                         IconButton(onClick={notifications=true}) { DashIcon("Notifications",Color.White) }
                         IconButton(onClick={navigate("My Account")}) { DashIcon("Profile",Color.White) }
                     }
@@ -102,6 +106,8 @@ private fun DashboardCards(secondCompany: Boolean, primary: Color, accent: Color
     val currency = NumberFormat.getCurrencyInstance(Locale("en", "IN")).apply { maximumFractionDigits=0 }
     Column(verticalArrangement=Arrangement.spacedBy(10.dp), modifier=Modifier.padding(vertical=12.dp)) {
         Text("Business overview", style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold)
+        var months by remember(secondCompany) { mutableStateOf(6) }
+        var selectedMonth by remember(secondCompany,months) { mutableStateOf(-1) }
         Text("Illustrative financial data",style=MaterialTheme.typography.labelMedium)
         Column(Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(nav,primary)),RoundedCornerShape(16.dp)).padding(18.dp)) {
             Text("Total revenue",color=Color.White)
@@ -123,21 +129,22 @@ private fun DashboardCards(secondCompany: Boolean, primary: Color, accent: Color
         }
         Card(colors=CardDefaults.cardColors(containerColor=Color.White)) {
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                Text("Cash flow", style=MaterialTheme.typography.titleMedium, color=Color(0xFF14243B))
+                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) { Text("Cash flow",style=MaterialTheme.typography.titleMedium,modifier=Modifier.weight(1f)); FilterChip(selected=months==3,onClick={months=3},label={Text("3M")}); Spacer(Modifier.width(4.dp)); FilterChip(selected=months==6,onClick={months=6},label={Text("6M")}) }
                 Text("Income / expenditure • sample figures", style=MaterialTheme.typography.labelSmall, color=Color(0xFF475569))
                 Row(Modifier.fillMaxWidth().height(100.dp), horizontalArrangement=Arrangement.SpaceEvenly, verticalAlignment=androidx.compose.ui.Alignment.Bottom) {
-                    listOf(45 to 28,64 to 40,53 to 32,78 to 49,70 to 42,94 to 61).forEach { (income, expense) ->
-                        Row(horizontalArrangement=Arrangement.spacedBy(3.dp), verticalAlignment=androidx.compose.ui.Alignment.Bottom) {
+                    listOf(45 to 28,64 to 40,53 to 32,78 to 49,70 to 42,94 to 61).takeLast(months).forEachIndexed { index,(income, expense) ->
+                        Row(Modifier.clickable { selectedMonth=index }.semantics { contentDescription="Month ${index+1}, income ${currency.format(income*1000*factor)}, expenditure ${currency.format(expense*1000*factor)}" },horizontalArrangement=Arrangement.spacedBy(3.dp), verticalAlignment=androidx.compose.ui.Alignment.Bottom) {
                             Box(Modifier.width(12.dp).height(income.dp).background(primary,RoundedCornerShape(3.dp)))
                             Box(Modifier.width(12.dp).height(expense.dp).background(accent,RoundedCornerShape(3.dp)))
                         }
                     }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.SpaceEvenly) {
-                    listOf("Jul","Aug","Sep","Oct","Nov","Dec").forEach { Text(it,style=MaterialTheme.typography.labelSmall,color=Color(0xFF475569)) }
+                    listOf("Jul","Aug","Sep","Oct","Nov","Dec").takeLast(months).forEach { Text(it,style=MaterialTheme.typography.labelSmall,color=Color(0xFF475569)) }
                 }
             }
         }
+        if(selectedMonth>=0) { val values=listOf(45 to 28,64 to 40,53 to 32,78 to 49,70 to 42,94 to 61).takeLast(months)[selectedMonth]; Text("Selected month: income "+currency.format(values.first*1000*factor)+" / expenditure "+currency.format(values.second*1000*factor),style=MaterialTheme.typography.bodySmall) }
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             Button(onClick={navigate("Sales & CRM")},modifier=Modifier.weight(1f)) { Text("Create invoice") }
             OutlinedButton(onClick={navigate("Expenses")},modifier=Modifier.weight(1f)) { Text("Record expense") }
@@ -162,6 +169,7 @@ private fun DashIcon(name: String, tint: Color) {
             "Reports" -> {outline(3f,3f,3f,21f,22f,21f);line(8f,17f,8f,11f);line(13f,17f,13f,5f);line(18f,17f,18f,9f)}
             "Profile" -> {drawCircle(tint,4f*u,Offset(12f*u,7f*u),style=Stroke(1.8f*u));outline(4f,21f,4f,17f,8f,14f,16f,14f,20f,17f,20f,21f)}
             "Notifications" -> {outline(3f,18f,6f,14f,6f,7f,9f,3f,15f,3f,18f,7f,18f,14f,21f,18f,3f,18f);line(10f,21f,14f,21f)}
+            "Expenses" -> {outline(3f,6f,21f,6f,21f,20f,3f,20f,3f,6f);outline(21f,10f,15f,10f,15f,16f,21f,16f);line(17f,13f,18f,13f)}
             else -> {outline(5f,3f,19f,3f,19f,21f,15f,18f,12f,21f,9f,18f,5f,21f,5f,3f);line(8f,8f,16f,8f);line(8f,12f,16f,12f)}
         }
     }
