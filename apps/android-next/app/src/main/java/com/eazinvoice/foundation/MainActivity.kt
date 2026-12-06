@@ -13,9 +13,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 private val modules = listOf("Dashboard","Eazy AI","Sales & CRM","Purchases","Inventory","Financial Transactions","Accounting","Banking","Reports & Analytics","Tax & Compliance","Tasks & Approvals","Documents","Business Settings","My Account","Help & Support")
@@ -27,10 +27,16 @@ class MainActivity : ComponentActivity() {
 }
 @Composable
 private fun Foundation() {
+    val context = LocalContext.current
+    val preferences = remember { context.getSharedPreferences("foundation_preferences", 0) }
     var company by remember { mutableStateOf("Sample Company A") }
     var page by remember { mutableStateOf("Dashboard") }
     var search by remember { mutableStateOf("") }
-    var themeId by rememberSaveable { mutableStateOf("classic") }
+    var themeId by remember { mutableStateOf(preferences.getString("theme_id", "classic") ?: "classic") }
+    fun selectTheme(id: String) {
+        themeId = id
+        preferences.edit().putString("theme_id", id).apply()
+    }
     var appearance by remember { mutableStateOf(false) }
     val theme = fixtureThemes.firstOrNull { it.id == themeId } ?: fixtureThemes.first()
     MaterialTheme(colorScheme = lightColorScheme(primary=theme.primary, secondary=theme.accent, background=theme.workspace, secondaryContainer=theme.soft, onSecondaryContainer=Color(0xFF14243B))) {
@@ -44,7 +50,7 @@ private fun Foundation() {
                 }
                 Text("Synthetic fixture • No live operations")
                 TextButton(onClick={appearance=true}) { Text("Appearance: ${theme.label}") }
-                if(appearance) AlertDialog(onDismissRequest={appearance=false},title={Text("Appearance")},text={Column { fixtureThemes.forEach { option -> Row { RadioButton(selected=themeId==option.id,onClick={themeId=option.id}); TextButton(onClick={themeId=option.id}) { Text(option.label) } } } }},confirmButton={TextButton(onClick={appearance=false}) { Text("Done") }})
+                if(appearance) AlertDialog(onDismissRequest={appearance=false},title={Text("Appearance")},text={Column { fixtureThemes.forEach { option -> Row { RadioButton(selected=themeId==option.id,onClick={selectTheme(option.id)}); TextButton(onClick={selectTheme(option.id)}) { Text(option.label) } } } }},confirmButton={TextButton(onClick={appearance=false}) { Text("Done") }})
                 Row {
                     listOf("Sample Company A","Sample Company B").forEach { name ->
                         FilterChip(selected=company==name, onClick={company=name;page="Dashboard";search=""}, label={Text(name)}, modifier=Modifier.weight(1f))

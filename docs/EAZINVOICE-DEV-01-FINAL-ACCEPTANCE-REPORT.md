@@ -66,3 +66,21 @@ DEV-02 is not started.
 ## Published CI follow-up
 
 GitHub Actions run `47585615030` for commit `a8462afdceb124a874190fc128efeb0df2a5a56a` completed successfully. This confirms the hosted workflow, but does not replace local emulator or visual acceptance evidence.
+
+## Physical-device acceptance
+
+The authorized device was detected as `vivo V2037`, Android 13/API 33, through ADB over the authorized TLS transport. The checksum-verified debug fixture APK came from the Android artifact for run `47555135961` and commit `f24e650b8e915e54ac6a5d8c3de1b90b72055cb4`; package `com.eazinvoice.foundation`, launcher `MainActivity`.
+
+- Installation: PASS.
+- Launch: PASS.
+- Branding, Classic Navy & Gold dashboard, four KPI cards and cash-flow chart: PASS by screenshot/UI hierarchy.
+- Company B switch: PASS; fixture values changed and `Illustrative workspace — Sample Company B` was observed.
+- Six theme selections: PASS by six captured screenshots (`theme-classic` through `theme-graphite`).
+- No live backend indication: PASS for fixture build; package permissions showed no INTERNET grant.
+- Restart/theme persistence: FAIL. The selected theme returned to Classic after force-stop/relaunch. Source correction now persists `theme_id` through app preferences, but the correction is not locally compiled or installed because the host lacks JDK 17/API 35.
+
+Evidence screenshots and UI dumps are retained under `android-evidence/` in the isolated worktree. ADB UI dump emitted a device-vendor permission warning while still producing the hierarchy.
+
+## Current acceptance status
+
+The source correction requires hosted CI or a JDK 17/API 35-capable local build before it can be installed and re-tested. DEV-01 remains PARTIAL and is not closed.
